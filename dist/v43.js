@@ -299,7 +299,10 @@ chromeObserver.observe(journey);
 chromeObserver.observe(main);
 
 function navigate(hash,{save = false, animate = true, focus = true} = {}) {
-  const route = resolve(hash);
+  // Resolve shareable reading requests on their canonical chapter.
+  const proposal = /^proposal:(jane|field)$/.exec(hash);
+  const essay = hash === 'essay';
+  const route = resolve(proposal ? 'works-extra' : essay ? 'identity' : hash);
   if (!route) return false;
   const {target,index,openingPage,spread = 0,caseTarget,record} = route;
   const work = target.closest('.work-slot > .exhibit');
@@ -362,6 +365,20 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
     document.dispatchEvent(new CustomEvent('portfolio:opening-route',{detail:{key:ids[index],index:openingPage}}));
   }
   if (changed) document.dispatchEvent(new CustomEvent('portfolio:stage-enter', {detail: chapter.id}));
+  const modal = document.querySelector('#proposal-dialog[open],.reader[open]');
+  if(modal && modal.dataset.routeKey !== hash) modal.close();
+  if (proposal || essay) requestAnimationFrame(()=>{
+    if(location.hash !== '#'+hash) return;
+    const dialog = document.querySelector(proposal?'#proposal-dialog':'.reader');
+    if (!dialog || dialog.open) return;
+    chapter.querySelector(proposal ? '.s03-extra-cover[data-proposal="'+proposal[1]+'"]':'.rev21-scroll-cta')?.click();
+    if(!dialog.open)return;
+    dialog.dataset.routeKey=hash;
+    dialog.addEventListener('close',()=>{
+      delete dialog.dataset.routeKey;
+      if(location.hash==='#'+hash)history.replaceState(history.state,'',proposal?'#works-extra':'#identity');
+    },{once:true});
+  });
   return true;
 }
 
