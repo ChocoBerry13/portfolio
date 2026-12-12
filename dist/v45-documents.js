@@ -48,7 +48,7 @@ function setPage(value) {
   if (image.complete) fitPage();
 }
 
-function openPdf(key, trigger) {
+export function openPdf(key, trigger) {
   const meta = documents[key];
   opener = trigger;
   returnScroll = scrollY;

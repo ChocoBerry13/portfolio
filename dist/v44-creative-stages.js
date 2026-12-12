@@ -220,7 +220,7 @@ pauseChat.addEventListener('click', () => {
   else continueChat();
 });
 document.addEventListener('portfolio:stage-enter', event => {
-  if (event.detail === 'bot' && !paused) continueChat();
+  if (event.detail === 'bot' && !paused && !document.querySelector('#bot.bound')) continueChat();
 });
 document.addEventListener('portfolio:stage-leave', event => {
   if (event.detail === 'bot') stopChat();
