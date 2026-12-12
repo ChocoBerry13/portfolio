@@ -1,38 +1,21 @@
+import { bookPages, bookGroups } from './book-data.js';
+
 // Chapter movement and local reading use independent state, even for direct links.
 const main = document.querySelector('main');
-const chapters = [...main.children];
-const ids = chapters.map(chapter => chapter.id);
-const links = [...document.querySelectorAll('.chapter-links a')];
-const groups = ['map', ...links.map(link => link.hash.slice(1))];
-const groupLabels = ['월드맵', ...links.map(link => link.textContent.trim())];
-const stageLabels = {
-  works: '대표작 허브',
-  who: 'Who Am I 개요',
-  'who-design': '단서 공개 설계',
-  cats: '야옹이는 못말려!',
-  'cats-play': '플레이 경험',
-  dawn: '황금의 유산',
-  'dawn-quests': '연계 퀘스트',
-  dungeon: '던전밥',
-  tarot: '타로 창작',
-  bot: '콘셉트 봇',
-  story: '창작 캐릭터 및 스토리',
-  player: '게임 분석',
-  'player-social': '레이드 및 TRPG'
-};
-const labels = chapters.map(chapter => stageLabels[chapter.id] ?? groupLabels[groups.indexOf(chapter.id)]);
+const ids = bookPages.map(page => page.id);
+const chapters = ids.map(id => document.getElementById(id));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 const back = document.querySelector('[data-stage-back]');
 const next = document.querySelector('[data-stage-next]');
 const position = document.querySelector('[data-stage-position]');
 const readerActions = new Map();
-let active = 0;
+let active = -1;
 const openingPosition = document.querySelector('[data-v44-position]');
-let frame = 0;
+let pageAnimation;
 
 function pause(container) {
-  container.querySelectorAll('video').forEach(video => video.pause());
+  container.querySelectorAll('video, audio').forEach(video => video.pause());
 }
 
 for (const reader of document.querySelectorAll('[data-reader]')) {
@@ -165,49 +148,51 @@ function selectWork(work) {
 
 document.querySelectorAll('[data-workset]').forEach(set => selectWork(set.querySelector('.exhibit')));
 
-function update(index) {
-  const old = active;
-  active = index;
-  const group = chapters[index].dataset.stageGroup ?? ids[index];
-  const number = String(groups.indexOf(group)).padStart(2,'0');
-  document.documentElement.dataset.v44Current = ids[index];
-  openingPosition.textContent = number + ' · ' + labels[index];
-  position.textContent = index ? number + ' / 07' : '';
-  back.querySelector('b').textContent = labels[index - 1] ?? '탐사 시작';
-  next.querySelector('b').textContent = labels[index + 1] ?? labels[0];
-  back.disabled = index === 0;
-  if (ids[index] === 'who' || ids[index] === 'who-design') {
-    const part = ids[index] === 'who' ? '1·2' : '2·2';
-    openingPosition.textContent = '03-A · Who Am I / ' + part;
-  }
-  const parts = {cats:'03-B · 야옹이는 못말려! / 1·2','cats-play':'03-B · 야옹이는 못말려! / 2·2',
-    dawn:'03-C · 황금의 유산 / 1·2','dawn-quests':'03-C · 황금의 유산 / 2·2',
-    dungeon:'03-D · 던전밥',
-    tarot:'04-A · 타로 창작',bot:'04-B · 콘셉트 봇',story:'04-C · 창작 캐릭터 및 스토리',
-    player:'06 · 게임 경험 / 1·2','player-social':'06 · 게임 경험 / 2·2'};
-  if (parts[ids[index]]) openingPosition.textContent = parts[ids[index]];
-  links.forEach(link => {
-    if (link.hash === '#' + group) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-  if (old !== index) {
-    chapters[old].classList.remove('stage-current');
-    pause(chapters[old]);
-    document.dispatchEvent(new CustomEvent('portfolio:stage-leave',{detail:ids[old]}));
-  }
-  chapters[index].classList.add('stage-current');
-  if (old !== index) document.dispatchEvent(new CustomEvent('portfolio:stage-enter',{detail:ids[index]}));
+const mobileSubpages = document.querySelector('.book-mobile-subpages');
+
+function centerInRow(link) {
+  if (!link?.offsetWidth) return;
+  const row = link.parentElement;
+  row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
 }
 
-function updateFromScroll() {
-  frame = 0;
-  if (document.querySelector('dialog[open]')) return;
-  const top = innerHeight * .38;
-  const index = Math.max(0, chapters.findLastIndex(chapter => chapter.getBoundingClientRect().top <= top));
-  if (index !== active) update(index);
-}
-function queueUpdate() {
-  if (!frame) frame = requestAnimationFrame(updateFromScroll);
+function update(index) {
+  const page = bookPages[index];
+  const [, first, last] = bookGroups[page.group];
+  const previousGroup = bookPages[active]?.group;
+  active = index;
+  document.documentElement.dataset.v44Current = page.id;
+  openingPosition.textContent = page.code + ' · ' + page.label;
+  position.textContent = String(index + 1).padStart(2, '0') + ' / ' + chapters.length;
+  back.querySelector('b').textContent = bookPages[index - 1]?.short ?? '첫 페이지';
+  next.querySelector('b').textContent = bookPages[index + 1]?.short ?? '마지막 페이지';
+  back.disabled = index === 0;
+  next.disabled = index === chapters.length - 1;
+
+  for (const link of document.querySelectorAll('.book-tab')) {
+    const selected = Number(link.dataset.bookGroup) === page.group;
+    link.classList.toggle('active', selected);
+    if (selected) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  for (const row of document.querySelectorAll('.book-subpages')) {
+    row.hidden = Number(row.dataset.bookSubgroup) !== page.group;
+  }
+  if (previousGroup !== page.group) {
+    mobileSubpages.hidden = first === last;
+    mobileSubpages.replaceChildren(...(first === last ? [] : bookPages.slice(first, last + 1).map(item => {
+      const link = document.createElement('a');
+      link.href = '#' + item.id;
+      link.textContent = item.short;
+      return link;
+    })));
+  }
+  for (const link of document.querySelectorAll('.book-subpages a, .book-mobile-subpages a')) {
+    if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  centerInRow(document.querySelector('.book-mobile .book-tab.active'));
+  centerInRow(mobileSubpages.querySelector('[aria-current="page"]'));
 }
 
 function featuredRoute(hash) {
@@ -242,31 +227,19 @@ function resolve(hash) {
 }
 
 const siteHead = document.querySelector('.site-head');
-const journey = document.querySelector('.v45-journey');
+const journey = document.querySelector('.journey');
 function measureChrome() {
   const style = document.documentElement.style;
   const bottom = journey.getBoundingClientRect().height + 'px';
   style.setProperty('--pp-top', siteHead.getBoundingClientRect().height + 'px');
   style.setProperty('--pp-bottom', bottom);
+  style.setProperty('--pp-frame', main.clientHeight + 'px');
   document.body.style.setProperty('--journey-clearance', bottom);
 }
 const chromeObserver = new ResizeObserver(measureChrome);
 chromeObserver.observe(siteHead);
 chromeObserver.observe(journey);
-
-let smoothDestination = null;
-function releaseDestination() {
-  smoothDestination = null;
-}
-function settleDestination() {
-  if (!smoothDestination) return;
-  const destination = smoothDestination;
-  releaseDestination();
-  const headerBottom = document.querySelector('.site-head').getBoundingClientRect().bottom;
-  if (Math.abs(destination.getBoundingClientRect().top - headerBottom) > 2) {
-    destination.scrollIntoView({behavior:'instant', block:'start'});
-  }
-}
+chromeObserver.observe(main);
 
 function navigate(hash,{save = false, animate = true, focus = true} = {}) {
   const route = resolve(hash);
@@ -280,42 +253,109 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
   }
   pages.forEach(page => readerActions.get(page)?.());
   if (save && location.hash !== '#' + hash) history.pushState(null,'','#'+hash);
-  update(index);
-  measureChrome();
-  const destination = pages.length ? target : chapters[index];
-  const smooth = animate && !reduced.matches;
-  smoothDestination = smooth ? destination : null;
-  destination.scrollIntoView({behavior:smooth ? 'smooth' : 'instant', block:'start'});
-  if (focus) chapters[index].querySelector('h1,h2')?.focus({preventScroll:true});
+  const previous = active;
+  const chapter = chapters[index];
+  const changed = previous !== index;
+  if (changed) {
+    pageAnimation?.cancel();
+    if (previous >= 0) {
+      const oldChapter = chapters[previous];
+      pause(oldChapter);
+      document.dispatchEvent(new CustomEvent('portfolio:stage-leave', {detail: oldChapter.id}));
+    }
+    chapters.forEach((section, i) => {
+      section.hidden = i !== index;
+      section.inert = i !== index;
+      section.classList.toggle('stage-current', i === index);
+    });
+    update(index);
+    measureChrome();
+    main.scrollTop = 0;
+    chapter.scrollTop = 0;
+    if (animate && previous >= 0 && !reduced.matches) {
+      pageAnimation = chapter.animate(
+        [{opacity: .62, transform: 'translateX(' + Math.sign(index - previous) * 18 + 'px)'}, {opacity: 1, transform: 'translateX(0)'}],
+        {duration: 240, easing: 'cubic-bezier(.2,.75,.2,1)'}
+      );
+    }
+  }
+  if (pages.length) target.scrollIntoView({behavior: 'instant', block: 'start'});
+  if (focus && (changed || pages.length)) {
+    const focusTarget = pages.length ? target.querySelector('h1,h2,h3') : chapter.querySelector('.book-ribbon');
+    focusTarget?.focus({preventScroll: true});
+  }
   if (openingPage !== undefined) {
-    if (openingPage >= 5 && ids[index] === 'philosophy') destination.scrollIntoView({behavior:'instant'});
     document.dispatchEvent(new CustomEvent('portfolio:opening-route',{detail:{key:ids[index],index:openingPage}}));
   }
-  queueUpdate();
+  if (changed) document.dispatchEvent(new CustomEvent('portfolio:stage-enter', {detail: chapter.id}));
   return true;
 }
 
-back.addEventListener('click', () => {
-  if (active) navigate(ids[active - 1],{save:true});
-});
-next.addEventListener('click', () => navigate(ids[(active + 1) % chapters.length],{save:true}));
+function stepPage(direction) {
+  const target = ids[active + direction];
+  if (target) navigate(target, {save: true});
+}
+back.addEventListener('click', () => stepPage(-1));
+next.addEventListener('click', () => stepPage(1));
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  if (navigate(link.hash.slice(1),{save:true})) event.preventDefault();
+  if (navigate(link.hash.slice(1), {save: true})) event.preventDefault();
 });
-window.addEventListener('popstate', () => navigate(location.hash.slice(1)));
-window.addEventListener('scroll',queueUpdate,{passive:true});
-window.addEventListener('scrollend',settleDestination);
-for (const input of ['wheel','pointerdown','touchstart']) {
-  window.addEventListener(input,releaseDestination,{passive:true});
+function restoreRoute() {
+  navigate(location.hash.slice(1) || 'map') || navigate('map');
 }
+window.addEventListener('popstate', restoreRoute);
+window.addEventListener('hashchange', restoreRoute);
+
+const interactive = 'input,textarea,select,button,a,video,audio,summary,[role="button"],[contenteditable],[data-reader]';
 window.addEventListener('keydown', event => {
-  if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)) releaseDestination();
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.closest(interactive) || document.querySelector('dialog[open]')) return;
+  const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (!direction || !ids[active + direction]) return;
+  event.preventDefault();
+  stepPage(direction);
 });
-window.addEventListener('resize',queueUpdate);
+
+let swipeStart;
+main.addEventListener('touchstart', event => {
+  swipeStart = null;
+  if (event.touches.length !== 1 || event.target.closest(interactive + ',.cards,.atlas,.exhibit-switch')) return;
+  const {clientX, clientY} = event.touches[0];
+  swipeStart = {clientX, clientY, time: performance.now()};
+}, {passive: true});
+main.addEventListener('touchcancel', () => { swipeStart = null; }, {passive: true});
+main.addEventListener('touchend', event => {
+  const start = swipeStart;
+  swipeStart = null;
+  if (!start) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - start.clientX;
+  const dy = touch.clientY - start.clientY;
+  if (Math.abs(dx) > 75 && Math.abs(dx) > 2 * Math.abs(dy) && performance.now() - start.time < 700) {
+    stepPage(dx < 0 ? 1 : -1);
+  }
+}, {passive: true});
+
+const choiceReader = document.querySelector('#book-image-reader');
+const choiceOpen = document.querySelector('.book-image-open');
+const choiceClose = document.querySelector('#book-image-close');
+choiceOpen.addEventListener('click', () => {
+  choiceReader.showModal();
+  choiceClose.focus();
+});
+choiceClose.addEventListener('click', () => choiceReader.close());
+choiceReader.addEventListener('close', () => choiceOpen.focus({preventScroll: true}));
+document.addEventListener('portfolio:stage-leave', () => {
+  if (choiceReader.open) choiceReader.close();
+});
+
 document.documentElement.classList.add('stage-enabled');
-update(0);
-measureChrome();
-if (location.hash) requestAnimationFrame(() => navigate(location.hash.slice(1),{animate:false,focus:false}));
-queueUpdate();
+requestAnimationFrame(() => {
+  const hash = location.hash.slice(1);
+  if (!hash || !navigate(hash, {animate: false, focus: false})) {
+    history.replaceState(null, '', '#map');
+    navigate('map', {animate: false, focus: false});
+  }
+});
