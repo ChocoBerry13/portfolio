@@ -28,22 +28,6 @@ if (mapHint) {
   });
 }
 
-const mobileClaims = [
-  ['#who .right-copy .claim', '#who .who-head'],
-  ['#cats .catsclaim h2', '#cats .head'],
-  ['#cats-play .cat-grid h2', '#cats-play .scene-head']
-];
-for (const [selector, destination] of mobileClaims) {
-  const claim = find(selector);
-  if (!claim) continue;
-  const origin = document.createComment('핵심 문구 원위치');
-  claim.before(origin);
-  claim.classList.add('refine-claim');
-  const position = () => narrow.matches ? find(destination).after(claim) : origin.after(claim);
-  narrow.addEventListener('change', position);
-  position();
-}
-
 const bot = find('#bot');
 const botLayout = find('.bot-layout', bot);
 const botCopy = find('.bot-copy', bot);

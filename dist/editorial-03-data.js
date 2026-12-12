@@ -93,11 +93,11 @@ export const stage03 = {
       "imagePath": "assets/cats-exhibit/title.webp",
       "alt": "야옹이는 못말려 최종 게임 시연 이미지",
       "link": "#cats",
-      "proof": "발각 후 도주 어려움 → 회피 기능·조작 개선",
+      "proof": "초기 티플링에서 고양이와 수위로 콘셉트 전환 · 팀장 및 메인 콘셉트 기획",
       "proofLink": "#cats-play"
     },
     {
-      "title": "황금의 유산",
+      "title": "FF14 : 황금의 유산",
       "role": "유저 경험 분석 · 캐릭터·퀘스트",
       "claim": "기존 세계와 주민의 관계를 보완.",
       "meta": [

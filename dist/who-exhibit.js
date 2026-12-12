@@ -25,19 +25,25 @@ function setLine(index, force = false) {
   $('#line-note').textContent = locked ? '앞에서 형성한 공감이 마지막 판단에 어떤 영향을 주는지 살펴보세요.' : scene.note;
   $('#emotion-reply').textContent = !locked && scene.reply ? scene.replySpeaker + ' · ' + scene.reply : '';
   $('#emotion-source').textContent = locked ? '' : '실제 게임 대사 발췌';
-  emotionGate.hidden = !scene.spoiler;
+  emotionGate.hidden = emotionGate.inert || !scene.spoiler;
   emotionGate.setAttribute('aria-expanded', String(scene.spoiler && showSpoiler));
   emotionGate.textContent = showSpoiler ? '후반 대사 접기' : '후반 대사 펼치기 · 스포일러';
   $('#line-count').textContent = (index + 1) + ' / ' + emotionScenes.length;
   $('#next-label').textContent = index === emotionScenes.length - 1 ? '처음부터 ↺' : '대사 진행 ▾';
   emotionButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.line) === index)));
   if (!reduce.matches) {
-    const note = $('.investigation-note');
+    const note = $('#line-note').closest('.investigation-note');
     note.getAnimations().forEach(animation => animation.cancel());
     note.animate([{opacity:.75,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease'});
     dialogue.getAnimations().forEach(animation => animation.cancel());
     dialogue.animate([{opacity:.1,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:220});
   }
+}
+
+export function selectRecordEmotion(index, reveal) {
+  selectedEmotion = index;
+  showSpoiler = reveal;
+  setLine(index, true);
 }
 
 function selectEmotion(index) {
@@ -148,20 +154,6 @@ seal.addEventListener('click', () => {
 showRecord(finalChoiceRecord);
 const media={opening:['실제 오프닝 플레이','opening-actual.mp4','원본 녹화 00:20–00:50 · 무음 편집본 · 실제 실행 영상'],investigation:['실제 조사 플레이','investigation-actual.mp4','원본 녹화 01:55–02:20 · 무음 편집본 · 실제 실행 영상']};const modal=$('#who-video-modal'),clip=$('#clip');let trigger=null;$$('.who-stage [data-video]').forEach(b=>b.onclick=()=>{trigger=b;let v=media[b.dataset.video];$('#video-title').textContent=v[0];$('#video-caption').textContent=v[2];clip.src='assets/who-exhibit/'+v[1];modal.showModal();clip.play().catch(() => {});$('#video-close').focus();});$('#video-close').onclick=()=>modal.close();modal.addEventListener('close',()=>{clip.pause();clip.removeAttribute('src');clip.load();trigger?.focus({preventScroll:true});trigger=null;});modal.addEventListener('cancel',e=>{e.preventDefault();modal.close();});
 
-// The progress marker can move on while the visitor is still reading the lower part.
-const visibleExhibits = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) continue;
-    if (entry.target.id === 'who') {
-      selectedEmotion = 0;
-      showSpoiler = false;
-      setLine(0, true);
-    } else {
-      if (spoilers) setSealed(false);
-      pinnedRecord = finalChoiceRecord;
-      showRecord(finalChoiceRecord);
-    }
-  }
+document.addEventListener('portfolio:stage-leave', ({detail}) => {
+  if (detail === 'who' && modal.open) modal.close();
 });
-visibleExhibits.observe($('#who'));
-visibleExhibits.observe($('#who-design'));

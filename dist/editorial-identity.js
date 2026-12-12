@@ -1,5 +1,5 @@
 const skillLinks = [
-  [['황금의 유산', '#dawn'], ['창작 캐릭터', '#story']],
+  [['FF14 : 황금의 유산', '#dawn'], ['창작 캐릭터', '#story']],
   [['Who Am I', '#who-design'], ['던전밥', '#dungeon']],
   [['야옹이는 못말려!', '#cats'], ['실무 경험', '#professional']]
 ];

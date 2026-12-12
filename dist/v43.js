@@ -1,3 +1,4 @@
+import { legacyChapters, lookupRecord } from './editorial-records.js';
 import { bookPages, bookGroups } from './book-data.js';
 
 // Chapter movement and local reading use independent state, even for direct links.
@@ -243,7 +244,9 @@ function adjacentPage(direction) {
   const spreads = editorialSpreads[ids[active]];
   const inside = spreads?.[activeSpread + direction];
   if (inside) return inside;
-  const neighbor = bookPages[active + direction];
+  let neighborIndex = active + direction;
+  while (legacyChapters.has(bookPages[neighborIndex]?.id)) neighborIndex += direction;
+  const neighbor = bookPages[neighborIndex];
   if (!neighbor) return null;
   const priorSpreads = editorialSpreads[neighbor.id];
   if (direction < 0 && priorSpreads) return priorSpreads.at(-1);
@@ -273,6 +276,8 @@ function resolve(hash) {
   const targetId = /^who-page-[0-5]$/.test(hash)
     ? (['who-page-4','who-page-5'].includes(hash) ? 'who-design' : 'who')
     : featuredRoute(hash);
+  const record = lookupRecord(hash) ?? lookupRecord(targetId);
+  if (record) return {target: document.getElementById(record[0]), index: ids.indexOf(record[0]), record: record[1]};
   const target = document.getElementById(targetId || 'map');
   const chapter = target?.closest('main > section');
   return chapter ? {target, index:ids.indexOf(chapter.id)} : null;
@@ -296,7 +301,7 @@ chromeObserver.observe(main);
 function navigate(hash,{save = false, animate = true, focus = true} = {}) {
   const route = resolve(hash);
   if (!route) return false;
-  const {target,index,openingPage,spread = 0,caseTarget} = route;
+  const {target,index,openingPage,spread = 0,caseTarget,record} = route;
   const work = target.closest('.work-slot > .exhibit');
   if (work) selectWork(work);
   const pages = [];
@@ -326,6 +331,7 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
     measureChrome();
     main.scrollTop = 0;
     chapter.scrollTop = 0;
+    window.scrollTo({top: 0, behavior: 'instant'});
     if (animate && previous >= 0 && !reduced.matches) {
       pageAnimation = chapter.animate(
         [{opacity: .62, transform: 'translateX(' + Math.sign(index - previous) * 18 + 'px)'}, {opacity: 1, transform: 'translateX(0)'}],
@@ -340,6 +346,7 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
       chapter.scrollTop = 0;
     }
   }
+  if (record !== undefined) document.dispatchEvent(new CustomEvent('portfolio:record-route', {detail: {chapter: chapter.id, index: record}}));
   updateEditorialNavigation();
   const selectedCase = caseTarget ? document.getElementById(caseTarget) : null;
   if (focus && selectedCase) {

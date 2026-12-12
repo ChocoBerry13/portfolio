@@ -61,6 +61,11 @@ async function mountMap() {
     const links = [...region.querySelectorAll('.region-icon, .landmark')];
     links.forEach((link, item) => {
       link.className = 'editorial-sticker';
+      if (link.hash === '#dawn') {
+        const caption = link.querySelector('b');
+        if (caption) caption.textContent = 'FF14 : 황금의 유산';
+        link.setAttribute('aria-label', 'FF14 : 황금의 유산 · 개인 기획안');
+      }
       link.querySelector('img').src = `assets/editorial-00-02/region-${index}-${item}.webp`;
       link.querySelector('img').removeAttribute('style');
       const copy = link.getAttribute('aria-label');

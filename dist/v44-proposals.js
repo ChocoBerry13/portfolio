@@ -98,57 +98,6 @@ function bindSteps(selector, select) {
   select(0);
 }
 
-const cases = {armor:{title:'움직이는 갑옷',label:'발견 · Q10–11',items: [
-    ['../feedback-recovery/stage06/battle.webp','일반 공격의 한계','머리와 부속이 떨어져도 움직이는 적을 관찰합니다.'],
-    ['../feedback-recovery/stage06c/armor-knowledge.webp','마물 지식으로 파훼','라이오스의 전문성을 사용해 적의 정체를 파악합니다.'],
-    ['../feedback-recovery/stage06c/armor-dish.webp','적을 식재료로 전환','갑옷 안의 조개형 마물을 조리하여 공복을 해소하고 다음 지역 진입을 해금합니다.']
-  ]},
-  soap: {title:'켈피 비누',label:'동행 · Q12–13',items: [
-    ['../feedback-recovery/stage06c/kelpie.webp','동료의 과신과 위험','켈피 사건을 통해 마물에 대한 애착과 위험을 함께 드러냅니다.'],
-    ['../feedback-recovery/stage06c/soap-making.webp','재료 가공 방식 재사용','마르실 시점에서 요리 미니게임의 재료 가공 방식을 차용해 비누를 만듭니다.'],
-    ['../v46/soap-item.webp','관계 변화와 보상','센시와 마르실의 심리적 거리를 완화하고 정신력 회복 및 식사 보상으로 연결합니다.']
-  ]}};
-function openSpoiler() {
-  openDetail('구출과 재회', '미궁 공략 수첩 · 감정선',
-    `<div class="spoiler-confirm"><img src="assets/proposal-expansion/icon-book.svg" width="58" alt=""><h3>봉인된 후반부 기록</h3>
-    <p>원작 및 기획안의 주요 결말 정보가 포함되어 있습니다.</p>
-    <button class="primary" id="unseal" type="button">스포일러 포함 기록 열기</button>
-    </div>${docLinks('dungeon')}`);
-  find('#unseal').addEventListener('click', () => {
-    find('.spoiler-confirm').outerHTML = `<div class="detail-grid"><div><img class="hero" src="assets/proposal-expansion/ritual.webp" alt="부활 의식 콘셉트"><figure class="reunion-figure"><img class="hero rescue-art" src="assets/feedback-recovery/stage06d/reunion.webp" alt="미궁에서 다시 만난 일행"><figcaption>재회 · 전시용 AI 재구성 삽화 (원작 장면 캡처 아님)</figcaption></figure></div><div><h3>익숙한 루틴이 새로운 위기로</h3>
-    <p>드래곤 토벌과 해체, 금기 마법으로 긴장감을 높인 뒤 재회 식사로 안도감을 부여합니다. 수면 중 이상 징후와 이후 실종, UI 확인 불가로 다음 목표를 제시합니다.</p>
-    <div class="reveal-note"><b>경험의 방향</b><p>긴장 → 개입 → 안도 → 불안 · 목표 갱신</p>
-    </div>
-    <small>Q19–26 · 정성적 설계 의도, 실제 측정 아님.</small>
-    </div>
-    </div>`;
-    const heading = modalBody.querySelector('h3');
-    heading.tabIndex = -1;
-    heading.focus({preventScroll:true});
-  });
-}
-
-function openCase(key) {
-  const {title, label, items} = cases[key];
-  openDetail(title, '미궁 공략 수첩 · ' + label,
-    `<div class="detail-grid"><div><img class="hero" id="case-img" alt="기획서 콘셉트 삽화"><small>최종 PDF의 AI 보조 콘셉트 이미지 · 실제 구현 아님</small>
-    </div>
-    <div><h3 id="case-title"></h3>
-    <div class="step-tabs">${['발견','행동','결과'].map(t=>`<button type="button" data-case-step>${t}</button>`).join('')}</div>
-    <div class="reveal-note" id="case-text"></div>
-    </div>
-    </div>${docLinks('dungeon')}`);
-  bindSteps('[data-case-step]', index => {
-    press('[data-case-step]', index);
-    const [image, heading, note] = items[index];
-    const art = find('#case-img');
-    art.src = assetBase + image;
-    art.classList.toggle('case-item', image.endsWith('/soap-item.webp'));
-    find('#case-title').textContent = heading;
-    find('#case-text').textContent = note;
-  });
-}
-
 const janeSteps = [
   ['순간 화력 중심','피해 부담 공유','아군의 생존을 지원하는 역할을 제안. 공격 성능과 사거리를 제한해 역할을 구분합니다.'],
   ['유령 · 망각','회피 · 의존','비물질성과 온기 갈망을 외형, 내적 갈등과 짧은 사거리의 개연성으로 연결합니다.'],
@@ -278,13 +227,11 @@ function addStage03Gallery(proposal) {
 }
 
 document.addEventListener('click', event => {
-  const button = event.target.closest('#dungeon [data-case], .s03-extra-cover[data-proposal], .supp-grid [data-proposal], .folder-card [data-proposal]');
+  const button = event.target.closest('.s03-extra-cover[data-proposal], .supp-grid [data-proposal], .folder-card [data-proposal]');
   if (!button) return;
   opener = button;
-  const {case: story, proposal} = button.dataset;
-  if (story === 'emotion') openSpoiler();
-  else if (story) openCase(story);
-  else if (proposal === 'jane') openJane();
+  const {proposal} = button.dataset;
+  if (proposal === 'jane') openJane();
   else if (proposal === 'field') openField();
   if (proposal && button.matches('.s03-extra-cover')) addStage03Gallery(proposal);
 });

@@ -50,21 +50,21 @@ export const bookPages = [
   },
   {
     "id": "cats-play",
-    "label": "야옹이는 못말려! · 플레이 경험",
-    "short": "플레이 경험",
+    "label": "야옹이는 못말려! · 제작 여정",
+    "short": "제작 여정",
     "code": "03-B",
     "group": 3
   },
   {
     "id": "dawn",
-    "label": "황금의 유산",
-    "short": "황금의 유산",
+    "label": "FF14 : 황금의 유산",
+    "short": "FF14 : 황금의 유산",
     "code": "03-C",
     "group": 3
   },
   {
     "id": "dawn-quests",
-    "label": "황금의 유산 · 연계 퀘스트",
+    "label": "FF14 : 황금의 유산 · 연계 퀘스트",
     "short": "연계 퀘스트",
     "code": "03-C",
     "group": 3
