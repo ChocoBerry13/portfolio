@@ -142,3 +142,26 @@ html body.book-study.book-v51 #main > #dawn .vn .dialogue {
   }
   .book-v51 #main #cats-play .contrib-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Keep the full story card in the book scroller, including its lower action row. */
+.book-v51 #main > #story .page {
+  height: auto;
+  min-height: 100%;
+  flex: none;
+}
+.book-v51 #main > #story .story-layout {
+  min-height: max-content;
+  flex: none;
+}
+@media (max-width: 280px) {
+  .book-v51 #main > #cats-play .cat-modes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .book-v51 #main > #cats-play .cat-modes button {
+    min-width: 0;
+    padding-inline: 1px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
