@@ -24,3 +24,5 @@ function bind(scene,setup,index,theme){
 }
 import setup0 from './creative-notes.js';
 ['tarot', 'bot', 'story'].forEach((id,i)=>bind(id,setup0,i,'creative-notes'));
+import setup1 from './experience-notes.js';
+['professional','player','player-social'].forEach((id,i)=>bind(id,setup1,i,'experience-notes'));
