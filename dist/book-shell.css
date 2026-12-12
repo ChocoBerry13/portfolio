@@ -191,3 +191,12 @@ html body.book-study > .skip:not(:focus){transform:translateY(-180%)!important;t
  #main>#dungeon .record-content .journal-flow{margin-block:3px!important}
  #main>#dungeon .record-content .system-duo{padding-block:1px!important}
 }
+/* Keep the atlas independent of the dynamic guide's intrinsic text width. */
+@media(max-width:900px){
+ #main #map.editorial-ready .editorial-atlas-spread{width:100%;min-width:0;max-width:100%;align-self:stretch;justify-self:stretch}
+ #map .editorial-map-label{position:relative;touch-action:manipulation}
+ #map .editorial-map-label::before{content:"";position:absolute;inset:-10px 0 -3px}
+}
+@media(min-width:761px) and (max-width:900px){
+ #main #map.editorial-ready .editorial-atlas{max-height:none;aspect-ratio:1000/690}
+}
