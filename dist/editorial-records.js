@@ -31,6 +31,7 @@ function button(text) {
 function mount(work, configure) {
   const scene = document.getElementById(work.key);
   const band = one(scene, '.v51-titleband');
+  if (band && band.parentElement !== scene) scene.prepend(band);
   const old = [...scene.children].filter(child => child !== band);
   const root = node('div', 'edition-records');
   root.dataset.work = work.key;

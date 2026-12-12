@@ -374,10 +374,14 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
     chapter.querySelector(proposal ? '.s03-extra-cover[data-proposal="'+proposal[1]+'"]':'.rev21-scroll-cta')?.click();
     if(!dialog.open)return;
     dialog.dataset.routeKey=hash;
-    dialog.addEventListener('close',()=>{
+    // A queued close event may belong to a previous book using the same dialog.
+    const closed=new MutationObserver(()=>{
+      if(dialog.open)return;
+      closed.disconnect();
       delete dialog.dataset.routeKey;
       if(location.hash==='#'+hash)history.replaceState(history.state,'',proposal?'#works-extra':'#identity');
-    },{once:true});
+    });
+    closed.observe(dialog,{attributes:true,attributeFilter:['open']});
   });
   return true;
 }

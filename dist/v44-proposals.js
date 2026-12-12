@@ -76,6 +76,7 @@ function openDetail(title, label, content) {
 }
 closeButton.addEventListener('click', () => modal.close());
 modal.addEventListener('close', () => {
+  if (modal.open) return;
   modal.classList.remove('s03-proposal');
   modalBody.replaceChildren();
   opener?.focus({preventScroll:true});
