@@ -98,7 +98,7 @@ function mount(work, configure) {
   root.append(spread);
   scene.append(root);
   const reset = configure(scene, panels, links) ?? (() => {});
-  old.forEach(child => child.remove());
+  old.forEach(child => { if (child.parentElement === scene) child.remove(); });
   scene.classList.remove('team-handoff');
   scene.classList.add('editorial-ready', 'has-records', 'polish-stage');
 

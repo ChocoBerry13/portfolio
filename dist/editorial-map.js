@@ -62,7 +62,7 @@ async function mountMap() {
     links.forEach((link, item) => {
       link.className = 'editorial-sticker';
       if (link.hash === '#dawn') {
-        const caption = link.querySelector('b');
+        const caption = link.querySelector('span');
         if (caption) caption.textContent = 'FF14 : 황금의 유산';
         link.setAttribute('aria-label', 'FF14 : 황금의 유산 · 개인 기획안');
       }

@@ -5,15 +5,6 @@ html[data-v44-current]:is([data-v44-current="map"], [data-v44-current="identity"
   --editorial-paper: #fff7e8;
   --editorial-accent: #925238;
 }
-html[data-v44-current]:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) body.book-study.book-v51 > #main {
-  grid-row: 2 / 4;
-  padding-bottom: var(--journey-clearance, 57px)!important;
-}
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .book-index {
-  align-self: center;
-  margin-left: -7px;
-  z-index: 3;
-}
 html body.book-study.book-v51 #main > :is(#map,#identity,#philosophy,#works).editorial-ready:not([hidden]) {
   display: flex;
   flex-direction: column;
@@ -48,15 +39,13 @@ html body.book-study.book-v51 #main > :is(#map,#identity,#philosophy,#works).edi
   word-break: keep-all;
   text-wrap: pretty;
 }
-#main > :is(#map,#identity,#philosophy,#works).editorial-ready :focus-visible,
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey :focus-visible {
+#main > :is(#map,#identity,#philosophy,#works).editorial-ready :focus-visible {
   outline: 2px solid #8c563a;
   outline-offset: 2px;
 }
 
 /* C02: the current button art reserves its icon area and leaves copy live. */
-.editorial-art,
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey :is(.journey-side,.compass) {
+.editorial-art {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -70,10 +59,8 @@ html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-curre
   font-weight: 700;
   text-align: center;
 }
-.editorial-art:is(:hover,:focus-visible),
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey :is(.journey-side,.compass):is(:hover,:focus-visible) { background-image: var(--art-hover); }
-.editorial-art:active,
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey :is(.journey-side,.compass):active { background-image: var(--art-active); }
+.editorial-art:is(:hover,:focus-visible) { background-image: var(--art-hover); }
+.editorial-art:active { background-image: var(--art-active); }
 .editorial-document {
   --art-normal: url("assets/editorial-00-02/button-document-default.svg");
   --art-hover: url("assets/editorial-00-02/button-document-hover.svg");
@@ -86,35 +73,6 @@ html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-curre
   color: #fff8ed;
   min-width: 143px;
 }
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) body.book-study.book-v51 .journey {
-  grid-column: 1;
-  width: auto;
-  margin: 0 clamp(28px, 3.8vw, 55px) 11px;
-  min-height: 44px;
-  border-top: 1px solid var(--editorial-line);
-  padding: 4px 8px 1px!important;
-}
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey #prev {
-  --art-normal: url("assets/editorial-00-02/button-prev-default.svg");
-  --art-hover: url("assets/editorial-00-02/button-prev-hover.svg");
-  --art-active: url("assets/editorial-00-02/button-prev-active.svg");
-}
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey #next {
-  --art-normal: url("assets/editorial-00-02/button-next-default.svg");
-  --art-hover: url("assets/editorial-00-02/button-next-hover.svg");
-  --art-active: url("assets/editorial-00-02/button-next-active.svg");
-  padding: 6px 35px 6px 11px;
-  color: #fff8ed;
-}
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey .compass {
-  --art-normal: url("assets/editorial-00-02/button-home-default.svg");
-  --art-hover: url("assets/editorial-00-02/button-home-hover.svg");
-  --art-active: url("assets/editorial-00-02/button-home-active.svg");
-}
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey :is(#prev,#next,.compass) { min-width: 130px; min-height: 44px; }
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey .journey-side::before,
-html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey :is(.compass img, .journey-side span) { display: none; }
-
 /* C05: position HTML labels over the same viewBox as the selectable coastlines. */
 html body.book-study.book-v51 #main > #map.editorial-ready .map-head {
   text-align: center;
@@ -489,9 +447,6 @@ html body.book-study.book-v51 #main > #map.editorial-ready .map-head h1 {
   html body.book-study.book-v51 #main > :is(#map,#identity,#philosophy,#works).editorial-ready .v51-titleband { gap: 4px; }
   html body.book-study.book-v51 #main > :is(#map,#identity,#philosophy,#works).editorial-ready .book-ribbon { padding-inline: 29px!important; min-height: 49px; }
   #main > :is(#map,#identity,#philosophy,#works).editorial-ready .v51-memo { flex-direction: column; justify-content: center; gap: 0; min-height: 49px; }
-  html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) body.book-study.book-v51 .journey { margin-inline: 17px; }
-  html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey :is(#prev,#next,.compass) { min-width: 0; width: 100%; padding: 5px 7px 5px 23px; font-size: 11px; }
-  html:is([data-v44-current="map"], [data-v44-current="identity"], [data-v44-current="philosophy"], [data-v44-current="works"]) .journey #next { padding: 5px 23px 5px 7px; }
 }
 @media (max-width: 350px) {
   .editorial-map-preview { min-height: 120px; }

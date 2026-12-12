@@ -1883,3 +1883,44 @@
   #main > .has-records .spread-main { grid-template-columns: minmax(0,1fr); }
   #main > .has-records .record-nav > button { min-width: 0; white-space: normal; }
 }
+
+#main > .has-records .record-content,
+#main > .has-records .record-content > [data-panel] {
+  min-width: 0;
+  grid-template-columns: minmax(0,1fr);
+}
+#main > .has-records .record-content .choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#main > .has-records .record-content .choices button {
+  flex: 1 1 80px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#main > .has-records .record-content .system-duo { min-width: 0; }
+@media (max-width:400px) {
+  #main > .has-records .record-content > :is(.story-pair,.journal-flow,.system-duo) { grid-template-columns: minmax(0,1fr); }
+  #main > .has-records .record-content .journal-flow > div { min-width: 0; }
+  #main > .has-records .record-materials { min-width: 0; }
+}
+@media (min-width:901px) and (max-height:820px) {
+  #main > #who.has-records .record-materials { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; }
+  #main > #who.has-records .record-materials .record-action { padding-inline: 3px; }
+  #main > .has-records .record-side .record-label { margin-bottom: 2px; }
+  #main > .has-records .record-inner h2 { margin: 0 0 3px; line-height: 1.25; }
+  #main > .has-records .record-inner .record-content { gap: 4px; }
+  #main > .has-records .record-content .chronicle { gap: 3px; }
+  #main > .has-records .record-content .chron-card { padding: 3px 5px; }
+  #main > .has-records .record-content :is(.contribution-pair,.chronicle,.delivery-evidence) p { margin: 0; }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+  #main > .has-records .record-paper { padding-block: 6px 4px; }
+  #main > .has-records .record-nav { padding-top: 2px; }
+  #main > .has-records #dialogue-next { height: clamp(138px,19vh,155px); }
+  #main > .has-records .record-native-hud #dungeon-art { height: clamp(145px,19vh,156px); }
+  #main > .has-records .scrap-comparison { gap: 8px; }
+  #main > .has-records .scrap-comparison figure img { height: 101px; object-fit: contain; }
+}
