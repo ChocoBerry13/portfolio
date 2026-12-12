@@ -300,6 +300,11 @@ next.addEventListener('click', () => stepPage(1));
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (link.hash === '#main') {
+    event.preventDefault();
+    chapters[active]?.querySelector('.book-ribbon')?.focus({preventScroll: true});
+    return;
+  }
   if (navigate(link.hash.slice(1), {save: true})) event.preventDefault();
 });
 function restoreRoute() {
