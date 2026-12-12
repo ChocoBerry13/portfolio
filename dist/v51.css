@@ -78,3 +78,67 @@ html body.book-study.book-v51 main>#dawn .vn .dialogue,html body.book-study.book
 }
 .book-v51 .v51-index-arrow{min-width:26px;min-height:44px;}
 @media(prefers-reduced-motion:reduce){.book-v51 .book-tab{transition:none!important;}}
+
+/* Match the reference layout where the production scene selectors have higher specificity. */
+html body.book-study.book-v51 #main > #dawn .vn {
+  height: max-content!important;
+  min-height: max-content!important;
+  max-height: none;
+  flex: 0 0 auto;
+}
+html body.book-study.book-v51 #main > #dawn .vn .dialogue {
+  min-height: max-content;
+  height: auto;
+}
+@media (max-width: 800px) {
+  html body.book-study.book-v51 #main > #dawn .vn {
+    grid-template-rows: auto 128px max-content max-content;
+  }
+  .book-v51 #main > #dawn[data-v51-dawn=analysis] .character-scroll { display: none; }
+  .book-v51 #main > #dawn .character-scroll {
+    height: auto;
+    min-height: max-content;
+    max-height: none;
+    overflow: visible;
+  }
+  .book-v51 #main > #dungeon .game-hud {
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  .book-v51 #main > #dungeon .game-hud .hud-right { grid-area: 2 / 1; }
+  .book-v51 #main > #dungeon .game-hud > #dungeon-art {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 100%;
+    max-height: 145px;
+  }
+  .book-v51 #main > #works .work-summary .refine-work-title { min-height: 44px; }
+  .book-v51 #main > #dungeon .exhibit-switch button { min-height: 44px; }
+}
+
+@media (max-width: 280px) {
+  html body.book-study.book-v51 #main .book-ribbon {
+    min-width: 0;
+    padding-inline: 17px!important;
+  }
+  .book-v51 #main .book-ribbon .book-chapter-title { overflow-wrap: anywhere; }
+  .book-v51 #main :is(.exhibit-switch,.refine-bot-views) { flex-wrap: wrap; }
+  .book-v51 #main :is(.exhibit-switch,.refine-bot-views) > button {
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+  }
+  .book-v51 #main :is(#tarot,#bot,#story) .page {
+    width: 100%;
+    padding-inline: 0;
+    min-width: 0;
+  }
+  .book-v51 #main #bot .bot-stage { width: 100%; min-width: 0; }
+  .book-v51 #main #story #cast small { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 280px) {
+  .book-v51 #main #works .work-summary .refine-work-title {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .book-v51 #main #cats-play .contrib-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
