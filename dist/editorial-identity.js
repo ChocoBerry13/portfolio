@@ -1,0 +1,202 @@
+const skillLinks = [
+  [['황금의 유산', '#dawn'], ['창작 캐릭터', '#story']],
+  [['Who Am I', '#who-design'], ['던전밥', '#dungeon']],
+  [['야옹이는 못말려!', '#cats'], ['실무 경험', '#professional']]
+];
+
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function linkTo([text, href]) {
+  const link = make('a', 'editorial-art editorial-document', text);
+  link.href = href;
+  return link;
+}
+
+export function mountEditorialIdentity(scene, profile, openEssay) {
+  const header = scene.querySelector('.scene-head');
+  const intro = make('section', 'editorial-profile');
+  const portrait = scene.querySelector('.portrait');
+  const photo = portrait.querySelector('.photo');
+  const name = make('div', 'editorial-profile-name');
+  name.append(portrait.querySelector('h3'), portrait.querySelector('p'), portrait.querySelector('small'));
+  portrait.className = 'editorial-portrait';
+  portrait.replaceChildren(photo, name);
+  const stats = scene.querySelector('.metrics');
+  const originalStats = [...stats.children];
+  const career = originalStats[1];
+  career.className = 'editorial-metric editorial-metric-link';
+  career.removeAttribute('data-info');
+
+  function metric(label, value, summary, control = make('div', 'editorial-metric')) {
+    const stamp = make('span', 'editorial-stat');
+    stamp.append(make('small', '', label), value);
+    control.append(stamp, summary);
+    return control;
+  }
+
+  const teamCount = originalStats[0].querySelector('strong');
+  teamCount.textContent = '2건';
+  const writing = originalStats[2].querySelector('strong').textContent;
+  const summary = make('span', '', `비주얼 노벨 시나리오 집필(Who Am I ${writing}), 콘텐츠 봇 연재, 타로 등 다양한 창작 경험`);
+  const careerLength = career.querySelector('strong');
+  career.replaceChildren();
+  const history = make('div', 'editorial-experience');
+  history.append(
+    metric('제작 경험', teamCount, make('span', '', '팀 프로젝트 게임 제작 · Who Am I · 야옹이는 못말려!')),
+    metric('실무 경력', careerLength, make('span', '', '(주) 엔가든 IT 기업 재직 · 소프트웨어 기획'), career),
+    metric('창작 경험', make('strong', '', '10년 이상'), summary)
+  );
+  intro.append(header.querySelector('h2'), portrait, header.querySelector('p'), history);
+
+  const right = make('div', 'editorial-chapter');
+  const tabs = make('div', 'editorial-chapter-tabs');
+  const paper = make('div', 'editorial-chapter-paper');
+  const content = make('div', 'editorial-chapter-content');
+  const skillPanel = make('section', 'editorial-skill-panel');
+  const historyPanel = make('section', 'editorial-history-panel');
+  const skillTitle = make('h3', 'editorial-panel-title', '세 가지 기획 강점');
+  const historyTitle = make('h3', 'editorial-panel-title', '이력과 사용 도구');
+  skillPanel.append(skillTitle);
+  historyPanel.append(historyTitle);
+
+  const tabButtons = ['기획 역량', '이력과 도구'].map((label, index) => {
+    const tab = make('button', 'editorial-chapter-tab', label);
+    tab.type = 'button';
+    const panel = [skillPanel, historyPanel][index];
+    panel.id = `identity-chapter-${index}`;
+    tab.setAttribute('aria-controls', panel.id);
+    tab.addEventListener('click', () => switchChapter(index));
+    tabs.append(tab);
+    return tab;
+  });
+  tabs.setAttribute('role', 'group');
+  tabs.setAttribute('aria-label', '자기소개 챕터');
+
+  function switchChapter(index) {
+    tabButtons.forEach((button, n) => button.setAttribute('aria-pressed', String(n === index)));
+    skillPanel.hidden = index !== 0;
+    historyPanel.hidden = index !== 1;
+  }
+
+  const cards = make('div', 'editorial-skill-cards');
+  const evidence = make('div', 'editorial-evidence');
+  const originalRows = [...scene.querySelectorAll('.skill-row')];
+  const skillButtons = originalRows.map((row, index) => {
+    const card = make('button', 'editorial-skill');
+    card.type = 'button';
+    const words = row.querySelector('div');
+    const illustration = row.querySelector('img');
+    illustration.classList.remove('skill-illustration');
+    card.append(illustration, words, make('span', 'editorial-caret', '›'));
+    card.lastElementChild.setAttribute('aria-hidden', 'true');
+    card.addEventListener('click', () => chooseSkill(card.getAttribute('aria-pressed') === 'true' ? -1 : index));
+    cards.append(card);
+    return card;
+  });
+  skillPanel.append(cards, evidence);
+
+  function appendDetails(container, rows) {
+    for (const [heading, text] of rows) {
+      const row = make('div', 'editorial-detail');
+      row.append(make('b', '', heading), make('span', '', text));
+      container.append(row);
+    }
+  }
+
+  function chooseSkill(index) {
+    skillButtons.forEach((button, n) => {
+      button.setAttribute('aria-pressed', String(n === index));
+      button.lastElementChild.textContent = n === index ? '−' : '›';
+    });
+    if (index < 0) {
+      evidence.replaceChildren(make('h4', '', '기획 역량의 실제 근거'), make('p', '', '세 가지 영역을 선택하면 관련 작업과 세부 역량을 확인할 수 있습니다.'));
+      return;
+    }
+    const heading = skillButtons[index].querySelector('b').textContent;
+    evidence.replaceChildren(make('h4', '', `${heading} · 실제 근거`));
+    appendDetails(evidence, profile.skills[1].slice(index * 2, index * 2 + 2));
+    const links = make('div', 'editorial-actions');
+    links.append(...skillLinks[index].map(linkTo));
+    evidence.append(links);
+  }
+
+  const filterKeys = ['education', 'career', 'skills', 'tools'];
+  const filters = make('div', 'editorial-detail-tabs');
+  filters.setAttribute('role', 'group');
+  filters.setAttribute('aria-label', '이력 상세 분류');
+  const filterBody = make('div', 'editorial-filter-body');
+  const filterButtons = filterKeys.map(key => {
+    const source = scene.querySelector(`.identity-nav [data-info="${key}"]`);
+    const button = make('button', 'editorial-detail-tab', profile[key][0]);
+    button.type = 'button';
+    button.dataset.info = key;
+    button.title = source.querySelector('small').textContent;
+    button.addEventListener('click', () => chooseDetail(key));
+    filters.append(button);
+    return button;
+  });
+  historyPanel.append(filters, filterBody);
+
+  function chooseDetail(key) {
+    filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.info === key)));
+    const [name, rows] = profile[key];
+    filterBody.replaceChildren();
+    if (key === 'education' || key === 'career') {
+      const timeline = make('ol', 'editorial-timeline');
+      timeline.setAttribute('aria-label', `${name} 연표`);
+      for (const [date, text] of rows) {
+        const event = make('li', 'editorial-timeline-event');
+        const note = make('div', 'editorial-timeline-note');
+        note.append(make('h4', '', date), make('p', '', text));
+        event.append(note);
+        timeline.append(event);
+      }
+      filterBody.append(timeline);
+      if (key === 'career') {
+        const actions = make('div', 'editorial-actions');
+        actions.append(linkTo(['실무와 개발 협업', '#professional']));
+        filterBody.append(actions);
+      }
+    } else {
+      appendDetails(filterBody, rows);
+    }
+  }
+
+  career.addEventListener('click', () => {
+    switchChapter(1);
+    chooseDetail('career');
+  });
+  const essayArea = make('div', 'editorial-essay-area');
+  const essayButton = make('button', 'editorial-art editorial-document', '자기소개서 읽기');
+  essayButton.type = 'button';
+  essayButton.addEventListener('click', () => openEssay(essayButton));
+  const originalPDF = scene.querySelector('.essay-edge');
+  originalPDF.classList.add('editorial-original-pdf');
+  const essayActions = make('div', 'editorial-actions');
+  essayActions.append(essayButton, originalPDF);
+  essayArea.append(make('p', '', '자기소개서 원문에서 더 자세한 이야기를 확인할 수 있습니다.'), essayActions);
+  content.append(skillPanel, historyPanel);
+  paper.append(content, essayArea);
+  right.append(tabs, paper);
+
+  const spread = make('div', 'editorial-identity-spread');
+  spread.append(intro, right);
+  scene.querySelector('.identity-layout').replaceWith(spread);
+  scene.classList.add('editorial-ready');
+  chooseSkill(0);
+  chooseDetail('education');
+  switchChapter(0);
+
+  document.addEventListener('portfolio:opening-route', event => {
+    const {key, index} = event.detail;
+    if (key === 'identity' && filterKeys[index - 1]) {
+      switchChapter(1);
+      chooseDetail(filterKeys[index - 1]);
+    }
+  });
+}

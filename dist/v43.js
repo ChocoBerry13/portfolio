@@ -326,7 +326,7 @@ window.addEventListener('keydown', event => {
 let swipeStart;
 main.addEventListener('touchstart', event => {
   swipeStart = null;
-  if (event.touches.length !== 1 || event.target.closest(interactive + ',.cards,.atlas,.exhibit-switch')) return;
+  if (event.touches.length !== 1 || event.target.closest(interactive + ',.cards,.atlas,.editorial-atlas,.exhibit-switch')) return;
   const {clientX, clientY} = event.touches[0];
   swipeStart = {clientX, clientY, time: performance.now()};
 }, {passive: true});

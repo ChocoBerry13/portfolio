@@ -1,36 +1,18 @@
+import { mountEditorialIdentity } from './editorial-identity.js';
+
 const identity = document.querySelector('.v44-identity');
 const philosophy = document.querySelector('.v44-philosophy');
 const {identity: profile, essays} = JSON.parse(document.querySelector('#v44-data').textContent);
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-const skillLinks = [
-  [['황금의 유산','#dawn'],['창작 캐릭터','#story']],
-  [['Who Am I','#who-design'],['던전밥','#dungeon']],
-  [['야옹이는 못말려!','#cats'],['실무 경험','#professional']]
-];
-identity.querySelectorAll('.skill-row').forEach((row, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'skill-detail-trigger';
-  button.dataset.info = 'skill-' + index;
-  button.textContent = '›';
-  button.setAttribute('aria-label', row.querySelector('b')?.textContent + ' 근거 보기');
-  row.append(button);
-});
-const triggers = [...identity.querySelectorAll('[data-info]')];
-const paper = identity.querySelector('.identity-paper');
-const overview = identity.querySelector('.skill-overview');
-const stand = paper.parentElement;
-const paperBody = paper.querySelector('.paper-body');
-const paperTitle = paper.querySelector('h3');
 const cards = [...philosophy.querySelectorAll('.thought')];
 const reader = philosophy.querySelector('.reader');
 const readerBody = reader.querySelector('.reader-body');
 const essayLinks = [...philosophy.querySelectorAll('[data-v44-essay]')];
 const essaySteps = [...reader.querySelectorAll('[data-essay-step]')];
 
-let infoKey = null, infoPin = false, infoTrigger = null;
 let example = null, examplePin = false;
 let essayIndex = 0, returnFocus = null, returnScroll = 0;
+const readerHome = reader.parentElement;
 
 function restoreFocus(node) {
   node?.focus({preventScroll:true});
@@ -59,88 +41,6 @@ function fold(node, open, finish = () => {}, instant = false) {
     duration:open ? 260 : 200, easing:'ease-out', fill:'none'
   }).finished.then(settle).catch(() => {});
 }
-
-function openInfo(trigger, pin = false) {
-  const key = trigger.dataset.info;
-  if (key === infoKey && (pin ? infoPin : true)) {
-    if (pin) closeInfo(true);
-    return;
-  }
-  const sameInfo = key === infoKey;
-  infoKey = key;
-  infoPin = pin;
-  infoTrigger = trigger;
-  const skill = key.startsWith('skill-') ? Number(key.slice(6)) : null;
-  const [title, details] = skill === null
-    ? profile[key]
-    : [['세계관과 인물','이야기와 경험','구현과 협업'][skill], profile.skills[1].slice(2 * skill, 2 * skill + 2)];
-  paperTitle.textContent = title;
-  paperBody.dataset.type = key;
-  paperBody.replaceChildren(...details.map(([heading, summary]) => {
-    const detail = document.createElement('div');
-    const label = document.createElement('b');
-    const copy = document.createElement('p');
-    detail.className = 'detail';
-    label.textContent = heading;
-    copy.textContent = summary;
-    detail.append(label, copy);
-    return detail;
-  }));
-  if (skill !== null) {
-    const links = document.createElement('div');
-    links.className = 'paper-links';
-    for (const [label, href] of skillLinks[skill]) {
-      const link = document.createElement('a');
-      link.className = 'v44-case-link';
-      link.href = href;
-      link.textContent = label;
-      links.append(link);
-    }
-    paperBody.append(links);
-  }
-  if (key === 'career') {
-    const relevant = document.createElement('a');
-    relevant.className = 'v44-case-link';
-    relevant.href = '#professional';
-    relevant.textContent = '실무와 개발 협업';
-    paperBody.firstElementChild.append(relevant);
-  }
-  const compact = innerWidth <= 900 || matchMedia('(orientation:portrait)').matches;
-  if (compact) {
-    const anchor = trigger.classList.contains('metric') ? trigger.closest('.metrics') : trigger.closest('.skill-overview') || trigger;
-    anchor.after(paper);
-    overview.style.visibility = '';
-  } else {
-    stand.append(paper);
-    overview.style.visibility = 'hidden';
-  }
-  triggers.forEach(item => item.setAttribute('aria-expanded', String(item.dataset.info === key)));
-  if (!sameInfo || paper.hidden) fold(paper, true);
-  if (compact && pin) paper.scrollIntoView({block:'nearest',behavior:'instant'});
-}
-
-function closeInfo(restore = false, instant = false) {
-  if (!infoKey) return;
-  const trigger = infoTrigger;
-  infoPin = false;
-  infoKey = null;
-  infoTrigger = null;
-  triggers.forEach(item => item.setAttribute('aria-expanded','false'));
-  overview.style.visibility = '';
-  if (restore) restoreFocus(trigger);
-  fold(paper,false,() => {
-    if (!restore || !trigger || innerWidth > 900) return;
-    trigger.scrollIntoView({block:'nearest',behavior:'instant'});
-  },instant);
-}
-
-paper.id = 'v44-identity-paper';
-for (const trigger of triggers) {
-  trigger.setAttribute('aria-expanded','false');
-  trigger.setAttribute('aria-controls',paper.id);
-  trigger.addEventListener('click',() => openInfo(trigger,true));
-}
-paper.querySelector('.close-info').addEventListener('click',() => closeInfo(true));
 
 const thoughtSelector = document.createElement('div');
 thoughtSelector.className = 'exhibit-switch thought-selector';
@@ -231,6 +131,7 @@ function displayEssay(index) {
 }
 
 reader.addEventListener('close', () => {
+  if (reader.parentElement !== readerHome) readerHome.append(reader);
   returnFocus?.focus({preventScroll:true});
   window.scrollTo({top:returnScroll,behavior:'instant'});
   returnFocus = null;
@@ -248,25 +149,29 @@ document.addEventListener('keydown',event => {
   if (event.key !== 'Escape' || event.defaultPrevented) return;
   if (document.querySelector('dialog[open]')) return;
   if (example) closeExample(true);
-  else if (infoKey) closeInfo(true);
   else return;
   event.preventDefault();
 });
 
 document.addEventListener('portfolio:stage-leave',event => {
-  if (event.detail === 'identity' && !infoPin) closeInfo(false,true);
   if (event.detail === 'philosophy' && !examplePin) {
     closeExample(false,true);
   }
 });
 document.addEventListener('portfolio:opening-route',event => {
   const {key,index} = event.detail;
-  if (key === 'identity' && index > 0) {
-    const button = triggers.find(trigger => trigger.dataset.info === ['','education','career','skills','tools'][index]);
-    if (button) openInfo(button,true);
-  }
   if (key === 'philosophy' && index >= 5) {
     const essay = Math.min(index - 5,3);
     essayLinks[essay].click();
   } else if (key === 'philosophy' && index > 0) openExample(cards[index - 1],true);
+});
+
+// Initialize after the existing refinement module has completed its DOM adjustments.
+window.addEventListener('DOMContentLoaded', () => {
+  mountEditorialIdentity(identity, profile, trigger => {
+    returnFocus = trigger;
+    returnScroll = scrollY;
+    identity.append(reader);
+    displayEssay(0);
+  });
 });
