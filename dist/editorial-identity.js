@@ -11,6 +11,15 @@ function make(tag, className, text) {
   return element;
 }
 
+function icon(name) {
+  const image = make('img', 'rev21-icon');
+  image.src = `assets/editorial-rev21/icon-${name}.svg`;
+  image.alt = '';
+  return image;
+}
+
+const toolIcons = ['ai', 'document', 'engine', 'design', 'data', 'collab'];
+
 function linkTo([text, href]) {
   const link = make('a', 'editorial-art editorial-document', text);
   link.href = href;
@@ -86,12 +95,14 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
   const cards = make('div', 'editorial-skill-cards');
   const evidence = make('div', 'editorial-evidence');
   const originalRows = [...scene.querySelectorAll('.skill-row')];
+  const skillStickers = [];
   const skillButtons = originalRows.map((row, index) => {
     const card = make('button', 'editorial-skill');
     card.type = 'button';
     const words = row.querySelector('div');
     const illustration = row.querySelector('img');
     illustration.classList.remove('skill-illustration');
+    skillStickers.push(illustration);
     card.append(illustration, words, make('span', 'editorial-caret', '›'));
     card.lastElementChild.setAttribute('aria-hidden', 'true');
     card.addEventListener('click', () => chooseSkill(card.getAttribute('aria-pressed') === 'true' ? -1 : index));
@@ -126,13 +137,14 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
   }
 
   const filterKeys = ['education', 'career', 'skills', 'tools'];
-  const filters = make('div', 'editorial-detail-tabs');
+  const filters = make('div', 'editorial-detail-tabs rev21-filters');
   filters.setAttribute('role', 'group');
   filters.setAttribute('aria-label', '이력 상세 분류');
   const filterBody = make('div', 'editorial-filter-body');
   const filterButtons = filterKeys.map(key => {
     const source = scene.querySelector(`.identity-nav [data-info="${key}"]`);
-    const button = make('button', 'editorial-detail-tab', profile[key][0]);
+    const button = make('button', 'editorial-detail-tab rev21-label');
+    button.append(icon(key), make('span', '', profile[key][0]));
     button.type = 'button';
     button.dataset.info = key;
     button.title = source.querySelector('small').textContent;
@@ -152,7 +164,13 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
       for (const [date, text] of rows) {
         const event = make('li', 'editorial-timeline-event');
         const note = make('div', 'editorial-timeline-note');
-        note.append(make('h4', '', date), make('p', '', text));
+        note.append(make('h4', '', date));
+        const [organization, ...roles] = text.split(' · ');
+        if (key === 'career' && roles.length) {
+          note.append(make('strong', 'rev21-organization', organization), make('p', '', roles.join(' · ')));
+        } else {
+          note.append(make('p', '', text));
+        }
         event.append(note);
         timeline.append(event);
       }
@@ -162,8 +180,33 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
         actions.append(linkTo(['실무와 개발 협업', '#professional']));
         filterBody.append(actions);
       }
+    } else if (key === 'skills') {
+      const groups = make('div', 'rev21-proof-groups');
+      skillButtons.forEach((card, index) => {
+        const group = make('section', 'rev21-proof-group');
+        const heading = make('div', 'rev21-group-heading');
+        heading.append(skillStickers[index].cloneNode(), make('h4', '', card.querySelector('b').textContent));
+        group.append(heading);
+        appendDetails(group, rows.slice(index * 2, index * 2 + 2));
+        groups.append(group);
+      });
+      filterBody.append(groups);
     } else {
-      appendDetails(filterBody, rows);
+      const tools = make('div', 'rev21-tools');
+      rows.forEach(([label, text], index) => {
+        const tool = make('section', 'rev21-tool');
+        const heading = make('div', 'rev21-group-heading');
+        heading.append(icon(toolIcons[index]), make('h4', '', label));
+        const chips = make('div', 'rev21-tool-chips');
+        const entries = text.split(' · ');
+        // The operating AI and engine rows end with their usage description.
+        const usage = index === 0 || index === 2 ? entries.pop() : null;
+        chips.append(...entries.map(entry => make('span', '', entry)));
+        tool.append(heading, chips);
+        if (usage) tool.append(make('p', '', usage));
+        tools.append(tool);
+      });
+      filterBody.append(tools);
     }
   }
 
@@ -172,7 +215,8 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
     chooseDetail('career');
   });
   const essayArea = make('div', 'editorial-essay-area');
-  const essayButton = make('button', 'editorial-art editorial-document', '자기소개서 읽기');
+  const essayButton = make('button', 'rev21-label rev21-scroll-cta');
+  essayButton.append(icon('scroll'), make('span', '', '자기소개서 펼쳐보기'));
   essayButton.type = 'button';
   essayButton.addEventListener('click', () => openEssay(essayButton));
   const originalPDF = scene.querySelector('.essay-edge');
