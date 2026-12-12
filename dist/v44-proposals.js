@@ -1,3 +1,4 @@
+import { stage03 } from './editorial-03-data.js';
 const find = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const assetBase = 'assets/proposal-expansion/';
@@ -75,6 +76,7 @@ function openDetail(title, label, content) {
 }
 closeButton.addEventListener('click', () => modal.close());
 modal.addEventListener('close', () => {
+  modal.classList.remove('s03-proposal');
   modalBody.replaceChildren();
   opener?.focus({preventScroll:true});
   opener = null;
@@ -242,8 +244,41 @@ function openField() {
   }));
 }
 
+function addStage03Gallery(proposal) {
+  const item = stage03.extra.find(entry => entry.id === proposal);
+  const gallery = document.createElement('section');
+  gallery.className = 's03-gallery';
+  gallery.setAttribute('aria-label', item.title + ' 콘셉트 이미지');
+  const visible = document.createElement('img');
+  const choices = document.createElement('div');
+  choices.className = 's03-gallery-thumbs';
+  const buttons = item.gallery.map(({path}, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `콘셉트 이미지 ${index + 1}`);
+    const thumb = document.createElement('img');
+    thumb.src = path;
+    thumb.alt = '';
+    button.append(thumb);
+    choices.append(button);
+    button.addEventListener('click', () => select(index));
+    return button;
+  });
+  function select(index) {
+    visible.src = item.gallery[index].path;
+    visible.alt = `${item.title} · 콘셉트 이미지 ${index + 1}`;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
+  const caption = document.createElement('small');
+  caption.textContent = item.disclosure;
+  gallery.append(visible, choices, caption);
+  modalBody.prepend(gallery);
+  modal.classList.add('s03-proposal');
+  select(0);
+}
+
 document.addEventListener('click', event => {
-  const button = event.target.closest('#dungeon [data-case], .supp-grid [data-proposal], .folder-card [data-proposal]');
+  const button = event.target.closest('#dungeon [data-case], .s03-extra-cover[data-proposal], .supp-grid [data-proposal], .folder-card [data-proposal]');
   if (!button) return;
   opener = button;
   const {case: story, proposal} = button.dataset;
@@ -251,4 +286,5 @@ document.addEventListener('click', event => {
   else if (story) openCase(story);
   else if (proposal === 'jane') openJane();
   else if (proposal === 'field') openField();
+  if (proposal && button.matches('.s03-extra-cover')) addStage03Gallery(proposal);
 });

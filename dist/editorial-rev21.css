@@ -1,11 +1,11 @@
 /* Rev2.1 assets apply only to the identity details and their scroll reader. */
-#identity.editorial-ready {
+:is(#identity,#philosophy).editorial-ready {
   --rev21-paper: url("assets/editorial-rev21/paper-label-default.svg");
   --rev21-paper-hover: url("assets/editorial-rev21/paper-label-hover.svg");
   --rev21-paper-selected: url("assets/editorial-rev21/paper-label-active.svg");
 }
 
-#identity .rev21-label {
+:is(#identity,#philosophy .is-scroll) .rev21-label {
   appearance: none;
   display: inline-flex;
   justify-content: center;
@@ -26,14 +26,14 @@
   text-wrap: balance;
   word-break: keep-all;
 }
-#identity .rev21-label:is(:hover,:focus-visible) { background-image: var(--rev21-paper-hover); }
-#identity .rev21-label[aria-pressed="true"], #identity .rev21-label:active {
+:is(#identity,#philosophy .is-scroll) .rev21-label:is(:hover,:focus-visible) { background-image: var(--rev21-paper-hover); }
+:is(#identity,#philosophy .is-scroll) .rev21-label[aria-pressed="true"], :is(#identity,#philosophy .is-scroll) .rev21-label:active {
   background-image: var(--rev21-paper-selected);
   color: #61391f;
 }
-#identity .rev21-label[aria-pressed="true"] { box-shadow: inset 0 -3px #a56b45; }
-#identity .rev21-label:disabled { opacity: .48; }
-#identity .rev21-label:focus-visible { outline: 2px solid #8b5035; outline-offset: 2px; }
+:is(#identity,#philosophy .is-scroll) .rev21-label[aria-pressed="true"] { box-shadow: inset 0 -3px #a56b45; }
+:is(#identity,#philosophy .is-scroll) .rev21-label:disabled { opacity: .48; }
+:is(#identity,#philosophy .is-scroll) .rev21-label:focus-visible { outline: 2px solid #8b5035; outline-offset: 2px; }
 
 #identity .rev21-icon { width: 20px; height: 20px; flex: 0 0 20px; object-fit: contain; }
 #identity .rev21-filters { gap: 5px; }
@@ -73,11 +73,11 @@
   line-height: 1.25;
   white-space: nowrap;
 }
-#main > #identity.editorial-ready .rev21-tool p { margin: 4px 0 0; font-size: 12px; line-height: 1.45; }
+#main > :is(#identity,#philosophy).editorial-ready .rev21-tool p { margin: 4px 0 0; font-size: 12px; line-height: 1.45; }
 #identity .rev21-scroll-cta { min-width: min(178px,100%); max-width: 100%; }
 #identity .rev21-scroll-cta .rev21-icon { width: 24px; height: 24px; flex-basis: 24px; }
 
-#main > #identity dialog.reader.is-scroll[open] {
+#main > :is(#identity,#philosophy) dialog.reader.is-scroll[open] {
   position: fixed;
   inset: 0;
   margin: auto;
@@ -97,8 +97,8 @@
   overflow: visible;
   animation: none;
 }
-#identity dialog.reader.is-scroll::backdrop { background: #312b25a8; }
-html:has(#identity dialog.is-scroll[open]) :is(#main,#identity) { overflow-y: hidden; }
+:is(#identity,#philosophy) dialog.reader.is-scroll::backdrop { background: #312b25a8; }
+html:has(:is(#identity,#philosophy) dialog.is-scroll[open]) :is(#main,#identity,#philosophy) { overflow-y: hidden; }
 .is-scroll .rev21-scroll-roll {
   position: relative;
   z-index: 1;
@@ -121,7 +121,7 @@ html:has(#identity dialog.is-scroll[open]) :is(#main,#identity) { overflow-y: hi
   display: grid;
   grid-template-rows: auto auto minmax(0,1fr) auto;
 }
-#identity .is-scroll .reader-top { padding: 0 0 9px; border-bottom: 1px solid #c7ad84; }
+:is(#identity,#philosophy) .is-scroll .reader-top { padding: 0 0 9px; border-bottom: 1px solid #c7ad84; }
 #editorial-essay-title { font-size: 22px; color: #76492d; line-height: 1.22; text-wrap: balance; min-width: 0; }
 .is-scroll .rev21-essay-chapters {
   display: grid;
@@ -130,7 +130,7 @@ html:has(#identity dialog.is-scroll[open]) :is(#main,#identity) { overflow-y: hi
   padding: 9px 0;
   border-bottom: 1px solid #d2bb93;
 }
-#identity .is-scroll .reader-body {
+:is(#identity,#philosophy) .is-scroll .reader-body {
   min-height: 0;
   max-height: none;
   overflow: auto;
@@ -139,32 +139,32 @@ html:has(#identity dialog.is-scroll[open]) :is(#main,#identity) { overflow-y: hi
   scrollbar-color: #b79b70 #f4e7ce;
   scrollbar-width: thin;
 }
-#main > #identity.editorial-ready .is-scroll .reader-body p {
+#main > :is(#identity,#philosophy).editorial-ready .is-scroll .reader-body p {
   margin: 0 0 17px;
   font-size: 16px;
   line-height: 1.85;
   overflow-wrap: anywhere;
 }
-#identity .is-scroll .reader-bottom { border-color: #d2bb93; padding-top: 9px; gap: 5px; }
-#identity .is-scroll .close-reader { flex: 0 0 auto; }
-#identity .is-scroll .reader-bottom .rev21-label { min-width: min(85px,38%); }
+:is(#identity,#philosophy) .is-scroll .reader-bottom { border-color: #d2bb93; padding-top: 9px; gap: 5px; }
+:is(#identity,#philosophy) .is-scroll .close-reader { flex: 0 0 auto; }
+:is(#identity,#philosophy) .is-scroll .reader-bottom .rev21-label { min-width: min(85px,38%); }
 
 @media (max-width: 760px) {
   #identity .rev21-tool:first-child { grid-column: 1 / -1; }
-  #main > #identity dialog.reader.is-scroll[open] { width: calc(100vw - 12px); height: calc(100dvh - 24px); }
+  #main > :is(#identity,#philosophy) dialog.reader.is-scroll[open] { width: calc(100vw - 12px); height: calc(100dvh - 24px); }
   .is-scroll .rev21-scroll-sheet { margin-inline: 10px; padding: 12px 13px; }
   .is-scroll .rev21-scroll-roll { flex-basis: 27px; }
   .is-scroll .rev21-essay-chapters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
   #editorial-essay-title { font-size: 19px; }
-  #identity .is-scroll .reader-body { padding-right: 7px; }
-  #main > #identity.editorial-ready .is-scroll .reader-body p { font-size: 15px; line-height: 1.8; }
-  #identity .is-scroll .reader-bottom .rev21-label { font-size: 12px; padding-inline: 5px; }
+  :is(#identity,#philosophy) .is-scroll .reader-body { padding-right: 7px; }
+  #main > :is(#identity,#philosophy).editorial-ready .is-scroll .reader-body p { font-size: 15px; line-height: 1.8; }
+  :is(#identity,#philosophy) .is-scroll .reader-bottom .rev21-label { font-size: 12px; padding-inline: 5px; }
 }
 @media (max-width: 350px) {
   #identity .rev21-tools { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 260px) {
-  #identity .rev21-label { gap: 3px; padding-inline: 4px; font-size: 11px; overflow-wrap: anywhere; }
+  :is(#identity,#philosophy .is-scroll) .rev21-label { gap: 3px; padding-inline: 4px; font-size: 11px; overflow-wrap: anywhere; }
   #identity .rev21-filters .rev21-label { gap: 2px; padding-inline: 2px; font-size: 11px; }
   #identity .rev21-filters .rev21-icon { width: 13px; height: 13px; flex-basis: 13px; }
   #editorial-essay-title { font-size: 15px; }

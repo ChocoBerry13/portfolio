@@ -1,34 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const works = {
-  who: ['assets/map-refined/hotel.png', '인물의 감정과 정보를 단계적으로 전달', '여섯 객실의 정보 공개, 인물의 감정선과 세 가지 엔딩. 선택하면 실제 전시로 진입합니다.'],
-  cats: ['assets/map-refined/cats.png', '캐릭터의 역할을 플레이 감각으로', '초기 티플링에서 고양이와 수위로 콘셉트 전환.'],
-  dawn: ['assets/map-refined/dawn.png', '유저 경험을 보완하는 NPC와 퀘스트', '신규 캐릭터 두 명과 세 차례 연계 퀘스트.'],
-  dungeon: ['assets/proposal-expansion/sticker-dungeon.svg', 'IP 해석 · 시스템·퀘스트', '원작의 재미를 반복 행동과 규칙으로.'],
-};
-const hubImage = $('#hub-icon');
-const hubText = $('#hub-note');
-const defaultHubText = hubText.innerHTML;
-
-function hubNote(key) {
-  const record = works[key];
-  hubImage.src = record?.[0] ?? works.who[0];
-  if (!record) {
-    hubText.innerHTML = defaultHubText;
-    return;
-  }
-  const heading = document.createElement('b');
-  heading.textContent = record[1] + '.';
-  hubText.replaceChildren(heading, ' ' + record[2]);
-}
-
-$$('[data-work]').forEach(link => {
-  link.addEventListener('mouseenter', () => hubNote(link.dataset.work));
-  link.addEventListener('mouseleave', () => hubNote(null));
-  link.addEventListener('focus', () => hubNote(link.dataset.work));
-  link.addEventListener('blur', () => hubNote(null));
-});
 const {whoEmotions: emotionScenes} = JSON.parse($('#v44-data').textContent);
 const emotionButtons = $$('[data-line]');
 const emotionGate = $('#emotion-spoiler');

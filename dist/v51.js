@@ -11,16 +11,5 @@ const mobile=document.querySelector('.book-mobile .book-chapters');if(mobile&&!m
 })();
 /* Mobile Dawn: retain every analysis paragraph, exchange only the display slot. */
 (()=>{const s=document.querySelector('#dawn'),intro=s?.querySelector('.dawnintro');if(!intro||s.querySelector('.v51-dawn-tabs'))return;const tabs=document.createElement('div');tabs.className='v51-dawn-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','황금의 유산 전시 내용');s.dataset.v51Dawn='npc';for(const [key,label] of [['npc','인물 전시'],['analysis','유저 경험 분석']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.v51DawnTab=key;b.setAttribute('aria-pressed',String(key==='npc'));b.addEventListener('click',()=>{s.dataset.v51Dawn=key;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});tabs.append(b);}intro.before(tabs);
-// On the mobile works overview, put source descriptions of the selected work in the common evidence area, rather than stacking all four.
-// Operating V5.0 already owns the evidence dialog and its selection state.
-const works=document.querySelector('#works'), groups=works?.querySelector('.hub-groups');
-if(groups&&!works.querySelector('.v51-work-source')){
- const slot=document.createElement('div');slot.className='v51-work-source';slot.setAttribute('aria-live','polite');groups.after(slot);
- const sync=()=>{const a=works.querySelector('.work-summary:has(.refine-work-title[aria-pressed="true"])');if(!a)return;
- const lines=[...a.querySelectorAll(':scope > p,:scope > small,:scope > .meta')].map(x=>x.textContent.trim());
- slot.textContent=lines.join(' · ');works.classList.add('v51-work-source-ready');};
- new MutationObserver(sync).observe(works,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});sync();
-}
-
 })();
 (()=>{const s=document.querySelector('#dawn');const tabs=s?.querySelector('.v51-dawn-tabs'),scope=s?.querySelector('.head .meta b');if(tabs&&scope&&!s.querySelector('.v51-dawn-scope')){const p=document.createElement('p');p.className='v51-dawn-scope';p.textContent=scope.textContent;tabs.before(p);}})();

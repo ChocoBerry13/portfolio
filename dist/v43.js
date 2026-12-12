@@ -210,14 +210,66 @@ function featuredRoute(hash) {
   return Number(page) > 1 ? 'dawn-quests' : 'dawn';
 }
 
+const editorialSpreads = {
+  philosophy: [
+    ['philosophy', '기획 관점'],
+    ['philosophy-detail-1', '기획 철학 · 시나리오'],
+    ['philosophy-detail-2', '캐릭터 · 실무']
+  ],
+  works: [
+    ['works', '대표작'],
+    ['works-extra', '추가 기획안']
+  ]
+};
+let activeSpread = 0;
+
+function spreadRoute(hash) {
+  for (const [chapter, spreads] of Object.entries(editorialSpreads)) {
+    const spread = spreads.findIndex(([id]) => id === hash);
+    if (spread >= 0) return {target: document.getElementById(chapter), index: ids.indexOf(chapter), spread};
+  }
+  const match = /^philosophy-case-([1-4])$/.exec(hash);
+  if (!match) return null;
+  const caseNumber = Number(match[1]);
+  return {
+    target: document.getElementById('philosophy'),
+    index: ids.indexOf('philosophy'),
+    spread: Math.ceil(caseNumber / 2),
+    caseTarget: hash
+  };
+}
+
+function adjacentPage(direction) {
+  const spreads = editorialSpreads[ids[active]];
+  const inside = spreads?.[activeSpread + direction];
+  if (inside) return inside;
+  const neighbor = bookPages[active + direction];
+  if (!neighbor) return null;
+  const priorSpreads = editorialSpreads[neighbor.id];
+  if (direction < 0 && priorSpreads) return priorSpreads.at(-1);
+  return [neighbor.id, neighbor.short];
+}
+
+function updateEditorialNavigation() {
+  const previous = adjacentPage(-1);
+  const following = adjacentPage(1);
+  back.querySelector('b').textContent = previous?.[1] ?? '첫 페이지';
+  next.querySelector('b').textContent = following?.[1] ?? '마지막 페이지';
+}
 function resolve(hash) {
   const legacy = /^(profile|perspectives)-page-(\d+)$/.exec(hash);
   const key = legacy?.[1] === 'profile' ? 'identity' : 'philosophy';
   const collaboration = hash === 'case-perspectives-collaboration';
   if (legacy || collaboration) {
     const index = ids.indexOf(key);
-    return {target:chapters[index],index,openingPage:collaboration ? 4 : Number(legacy[2])};
+    const openingPage = collaboration ? 4 : Number(legacy[2]);
+    if (key === 'philosophy' && openingPage > 0 && openingPage < 5) {
+      return spreadRoute(`philosophy-case-${openingPage}`);
+    }
+    return {target: chapters[index], index, openingPage};
   }
+  const editorial = spreadRoute(hash);
+  if (editorial) return editorial;
   const targetId = /^who-page-[0-5]$/.test(hash)
     ? (['who-page-4','who-page-5'].includes(hash) ? 'who-design' : 'who')
     : featuredRoute(hash);
@@ -244,7 +296,7 @@ chromeObserver.observe(main);
 function navigate(hash,{save = false, animate = true, focus = true} = {}) {
   const route = resolve(hash);
   if (!route) return false;
-  const {target,index,openingPage} = route;
+  const {target,index,openingPage,spread = 0,caseTarget} = route;
   const work = target.closest('.work-slot > .exhibit');
   if (work) selectWork(work);
   const pages = [];
@@ -256,6 +308,8 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
   const previous = active;
   const chapter = chapters[index];
   const changed = previous !== index;
+  const spreadChanged = activeSpread !== spread;
+  activeSpread = spread;
   if (changed) {
     pageAnimation?.cancel();
     if (previous >= 0) {
@@ -279,8 +333,21 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
       );
     }
   }
+  if (editorialSpreads[chapter.id]) {
+    document.dispatchEvent(new CustomEvent('portfolio:editorial-spread', {detail: {chapter: chapter.id, spread}}));
+    if (spreadChanged && !changed) {
+      main.scrollTop = 0;
+      chapter.scrollTop = 0;
+    }
+  }
+  updateEditorialNavigation();
+  const selectedCase = caseTarget ? document.getElementById(caseTarget) : null;
+  if (focus && selectedCase) {
+    selectedCase.scrollIntoView({behavior: 'instant', block: 'nearest'});
+    selectedCase.focus({preventScroll: true});
+  }
   if (pages.length) target.scrollIntoView({behavior: 'instant', block: 'start'});
-  if (focus && (changed || pages.length)) {
+  if (focus && !selectedCase && (changed || pages.length)) {
     const focusTarget = pages.length ? target.querySelector('h1,h2,h3') : chapter.querySelector('.book-ribbon');
     focusTarget?.focus({preventScroll: true});
   }
@@ -292,8 +359,8 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
 }
 
 function stepPage(direction) {
-  const target = ids[active + direction];
-  if (target) navigate(target, {save: true});
+  const page = adjacentPage(direction);
+  if (page) navigate(page[0], {save: true});
 }
 back.addEventListener('click', () => stepPage(-1));
 next.addEventListener('click', () => stepPage(1));
@@ -318,7 +385,7 @@ window.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       event.target.closest(interactive) || document.querySelector('dialog[open]')) return;
   const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-  if (!direction || !ids[active + direction]) return;
+  if (!direction || !adjacentPage(direction)) return;
   event.preventDefault();
   stepPage(direction);
 });
@@ -326,7 +393,7 @@ window.addEventListener('keydown', event => {
 let swipeStart;
 main.addEventListener('touchstart', event => {
   swipeStart = null;
-  if (event.touches.length !== 1 || event.target.closest(interactive + ',.cards,.atlas,.editorial-atlas,.exhibit-switch')) return;
+  if (document.querySelector('dialog[open]') || event.touches.length !== 1 || event.target.closest(interactive + ',.cards,.atlas,.editorial-atlas,.exhibit-switch')) return;
   const {clientX, clientY} = event.touches[0];
   swipeStart = {clientX, clientY, time: performance.now()};
 }, {passive: true});
@@ -357,10 +424,10 @@ document.addEventListener('portfolio:stage-leave', () => {
 });
 
 document.documentElement.classList.add('stage-enabled');
-requestAnimationFrame(() => {
+window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => {
   const hash = location.hash.slice(1);
   if (!hash || !navigate(hash, {animate: false, focus: false})) {
     history.replaceState(null, '', '#map');
     navigate('map', {animate: false, focus: false});
   }
-});
+}));

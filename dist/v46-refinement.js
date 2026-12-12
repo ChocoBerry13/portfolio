@@ -28,97 +28,6 @@ if (mapHint) {
   });
 }
 
-const records = [
-  ['여섯 조사 공간의 단서 공개 설계', '#who-design'],
-  ['발각 후 도주 어려움 → 회피 기능·조작 개선', '#cats-play'],
-  ['신규 NPC 2종과 연계 퀘스트 3편', '#dawn-quests'],
-  ['생존 루틴과 서사적 보상의 연결', '#dungeon']
-];
-const works = find('#works');
-const summaries = [...works.querySelectorAll('.work-summary')];
-const note = find('.hub-note', works);
-const slot = document.createComment('대표작 근거');
-find('.hub-groups', works).after(slot);
-slot.after(note);
-const evidenceTitle = make('strong');
-const evidenceCopy = make('span');
-const evidenceLink = make('a', '사례 보기 →', 'refine-secondary');
-const noteText = make('div');
-noteText.append(evidenceTitle, evidenceCopy);
-note.removeAttribute('aria-live');
-note.replaceChildren(noteText, evidenceLink);
-
-const sheet = make('dialog', '', 'refine-dialog');
-const sheetTitle = make('h2', '대표작의 기획 근거');
-sheetTitle.id = 'refine-evidence-title';
-sheet.setAttribute('aria-labelledby', sheetTitle.id);
-const close = make('button', '닫기 ×', 'refine-secondary');
-close.type = 'button';
-sheet.append(sheetTitle, close);
-document.body.append(sheet);
-
-let pinned = 0;
-let opener = null;
-const titleButtons = summaries.map(summary => {
-  const heading = find('h2', summary);
-  const name = heading.textContent.trim();
-  const button = make('button', '', 'refine-work-title');
-  button.type = 'button';
-  button.dataset.name = name;
-  button.setAttribute('aria-label', name + ' 기획 근거 보기');
-  const marker = make('span', '⌄');
-  marker.setAttribute('aria-hidden', 'true');
-  button.append(name, marker);
-  heading.replaceChildren(button);
-  return button;
-});
-
-function showEvidence(index) {
-  const [copy, target] = records[index];
-  evidenceTitle.textContent = titleButtons[index].dataset.name;
-  evidenceCopy.textContent = copy;
-  evidenceLink.href = target;
-  titleButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-}
-summaries.forEach((summary, index) => {
-  const button = titleButtons[index];
-  summary.addEventListener('pointerenter', event => {
-    if (!narrow.matches && event.pointerType === 'mouse') showEvidence(index);
-  });
-  summary.addEventListener('pointerleave', () => { if (!sheet.open) showEvidence(pinned); });
-  summary.addEventListener('focusin', () => { if (!narrow.matches) showEvidence(index); });
-  summary.addEventListener('focusout', event => {
-    if (!summary.contains(event.relatedTarget) && !sheet.open) showEvidence(pinned);
-  });
-  button.addEventListener('click', () => {
-    pinned = index;
-    showEvidence(index);
-    if (narrow.matches) {
-      opener = button;
-      sheet.append(note);
-      sheet.showModal();
-      close.focus();
-    }
-  });
-});
-let followingEvidence = false;
-close.addEventListener('click', () => sheet.close());
-sheet.addEventListener('close', () => {
-  slot.after(note);
-  if (!followingEvidence) opener?.focus({preventScroll:true});
-  followingEvidence = false;
-  opener = null;
-});
-evidenceLink.addEventListener('click', () => {
-  if (sheet.open) {
-    followingEvidence = true;
-    sheet.close();
-  }
-});
-window.addEventListener('popstate', () => { if (sheet.open) sheet.close(); });
-narrow.addEventListener('change', () => { if (sheet.open) sheet.close(); });
-showEvidence(0);
-
 const mobileClaims = [
   ['#who .right-copy .claim', '#who .who-head'],
   ['#cats .catsclaim h2', '#cats .head'],
@@ -255,11 +164,6 @@ function addExhibitSwitch(host, labels, groups, name) {
   return select;
 }
 
-addExhibitSwitch(find('#works .scene-head'), ['대표작 (4)', '추가 기획 제안 (2)'], [
-  [find('#works .hub-groups'), note],
-  [find('#works .archive-label'), find('#works .supp-grid')],
-], '대표작과 추가 기획 제안');
-
 addExhibitSwitch(find('#dungeon .scene-head'), ['생존 루틴', '서사와 공략 수첩'], [
   [find('#dungeon .dungeon-left')],
   [find('#dungeon .dungeon-right')],
@@ -306,13 +210,6 @@ mapFooter.append(...[mapHint, mapStart].filter(Boolean));
 for (const section of document.querySelectorAll('#main > section[data-v44]')) {
   section.classList.add('polish-stage');
 }
-for (const cover of works.querySelectorAll('.work-card > a, .work-pair > article > a, a.work-cover, a.cover-btn')) {
-  const label = cover.querySelector('.polish-cover-action') ?? make('span', '전시 보기 ↗', 'polish-cover-action');
-  label.setAttribute('aria-hidden', 'true');
-  if (!label.parentNode) cover.append(label);
-}
-for (const button of titleButtons) button.lastElementChild.textContent = '근거 ⌄';
-
 function addRecordTabs(id, hostSelector, labels, selectors, allWidths = false) {
   const section = find('#' + id);
   const host = find(hostSelector, section);
