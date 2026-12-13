@@ -1,0 +1,83 @@
+// V53 책 연출 시범 검수용 캡처 스크립트 (로컬 전용)
+// 사용: node capture.mjs <출력폴더> [기준URL]
+// 헤드리스 Chrome을 원격 디버깅으로 실행해 라우트·뷰포트별 캡처, 콘솔 오류, 가로 넘침, 장면 텍스트를 기록
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+
+const out = process.argv[2] || 'out';
+const base = process.argv[3] || 'http://127.0.0.1:8080/';
+const chrome = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const viewports = [[1280, 800], [1440, 900], [1920, 1080]];
+const states = [
+  { id: 'works', hash: '#works', scene: 'works' },
+  { id: 'works-sel3', hash: '#works', scene: 'works', click: '#works .s03-work-name >> 3' },
+  { id: 'dungeon', hash: '#dungeon', scene: 'dungeon' },
+  { id: 'dungeon-story', hash: '#dungeon-story', scene: 'dungeon' },
+  { id: 'dungeon-cases', hash: '#dungeon-cases', scene: 'dungeon' },
+  { id: 'player-social', hash: '#player-social', scene: 'player-social' }
+];
+mkdirSync(out, { recursive: true });
+const profile = mkdtempSync(join(tmpdir(), 'v53-cdp-'));
+const proc = spawn(chrome, ['--headless=new', '--remote-debugging-port=9333', '--no-first-run',
+  '--hide-scrollbars', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function target() {
+  for (let i = 0; i < 40; i++) {
+    try {
+      const list = await (await fetch('http://127.0.0.1:9333/json')).json();
+      const page = list.find(t => t.type === 'page');
+      if (page) return page.webSocketDebuggerUrl;
+    } catch {}
+    await sleep(250);
+  }
+  throw new Error('Chrome CDP 연결 실패');
+}
+
+const ws = new WebSocket(await target());
+await new Promise(r => ws.addEventListener('open', r));
+let seq = 0; const pending = new Map(); const logs = [];
+ws.addEventListener('message', ev => {
+  const msg = JSON.parse(ev.data);
+  if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
+  if (msg.method === 'Runtime.exceptionThrown') logs.push('exception: ' + msg.params.exceptionDetails.text + ' ' + (msg.params.exceptionDetails.exception?.description || ''));
+  if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') logs.push('console.error: ' + msg.params.args.map(a => a.value ?? a.description).join(' '));
+  if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error') logs.push('log: ' + msg.params.entry.text + ' ' + (msg.params.entry.url || ''));
+});
+const send = (method, params = {}) => new Promise(r => { const id = ++seq; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+const evaluate = async expr => (await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
+await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
+
+const report = [];
+for (const [w, h] of viewports) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  for (const st of states) {
+    logs.length = 0;
+    await send('Page.navigate', { url: base + '?cap=' + Date.now() + st.hash });
+    await sleep(2200);
+    if (st.click) {
+      const [sel, n] = st.click.split(' >> ');
+      await evaluate(`document.querySelectorAll(${JSON.stringify(sel)})[${n}]?.click()`);
+      await sleep(500);
+    }
+    const info = await evaluate(`(() => {
+      const s = document.getElementById(${JSON.stringify(st.scene)});
+      const host = s && [...s.querySelectorAll('*')].find(e => e.shadowRoot);
+      const text = host ? host.shadowRoot.textContent : (s ? s.innerText : '');
+      return { hash: location.hash, innerWidth, innerHeight, dpr: devicePixelRatio,
+        overflowX: document.documentElement.scrollWidth - innerWidth,
+        sceneHeight: s ? Math.round(s.getBoundingClientRect().height) : null,
+        text };
+    })()`);
+    const name = `${w}-${st.id}`;
+    const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
+    writeFileSync(join(out, name + '.jpg'), Buffer.from(shot.result.data, 'base64'));
+    writeFileSync(join(out, name + '.txt'), info?.text || '');
+    report.push({ name, ...info, text: undefined, errors: [...logs] });
+    console.log(name, info?.hash, 'overflowX=' + info?.overflowX, 'errors=' + logs.length);
+  }
+}
+writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 2));
+ws.close(); proc.kill();
