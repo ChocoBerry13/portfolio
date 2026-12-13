@@ -212,10 +212,10 @@
 
   /* 창작 캐릭터 → 인물 사전 */
   .folio[data-work="story"] .fixed {
-    background: linear-gradient(90deg, transparent 0 12px, rgba(110, 70, 50, .5) 12px 14px, transparent 14px), #fbf6ea !important;
+    background: #fbf6ea !important;
     border: 1px solid #c7b48c !important;
   }
-  .folio[data-work="story"] .fixed::before { content: "DRAMATIS PERSONAE · 인물 사전"; color: #6b3f2c; }
+  .folio[data-work="story"] .fixed::before { content: "PERSONAE · 인물 사전"; color: #6b3f2c; }
   .folio[data-work="story"] .record-label > strong::before { content: "사전 · "; color: #6b3f2c; }
   .folio[data-work="story"] .cast-note { background: #fffdf5 !important; border: 1px solid #c7b48c !important; border-top: 3px double #6b3f2c !important; }
   .folio[data-work="story"] .cast-top > span { font-weight: 800; letter-spacing: .04em; }
