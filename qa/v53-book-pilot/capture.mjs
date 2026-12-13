@@ -17,6 +17,7 @@ const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const allStates = [
   { id: 'works', hash: '#works', scene: 'works' },
   { id: 'works-sel3', hash: '#works', scene: 'works', click: '#works .s03-work-name >> 3' },
+  { id: 'works-extra', hash: '#works-extra', scene: 'works' },
   { id: 'dungeon', hash: '#dungeon', scene: 'dungeon' },
   { id: 'dungeon-story', hash: '#dungeon-story', scene: 'dungeon' },
   { id: 'dungeon-cases', hash: '#dungeon-cases', scene: 'dungeon' },
