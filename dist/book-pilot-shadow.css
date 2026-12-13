@@ -282,3 +282,29 @@
   .mmo-hero .memo-note::before { top: 8px; left: 8px; }
   .folio .mmo-hero { padding-block: 3px !important; row-gap: 0 !important; }
 }
+/* 인물 사전: 인물 스티커와 이름표, 사건 메모 연동 */
+@media (min-width: 901px) {
+  .folio[data-work="story"] .cast-stage { background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(120, 90, 40, .09) 23px 24px), #f7efdc !important; border-radius: 3px; }
+  .folio[data-work="story"] .cast-person { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .folio[data-work="story"] .cast-person img {
+    filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 4px rgba(60, 40, 10, .35));
+    transition: transform .15s;
+  }
+  .folio[data-work="story"] .cast-person:nth-child(1) img { transform: rotate(-3deg); }
+  .folio[data-work="story"] .cast-person:nth-child(2) img { transform: rotate(2deg); }
+  .folio[data-work="story"] .cast-person:nth-child(3) img { transform: rotate(-1.5deg); }
+  .folio[data-work="story"] .cast-person b {
+    display: inline-block; margin-top: 4px; padding: 2px 12px; font-size: 15px !important; font-weight: 800;
+    background: #fffaf0; color: #3a2a1c; border: 1px solid rgba(120, 90, 40, .35); box-shadow: 0 2px 3px rgba(60, 40, 10, .18); transform: rotate(-1deg);
+  }
+  .folio[data-work="story"] .cast-person .person-tag { background: #e9dcc0 !important; color: #6b3f2c !important; font-weight: 700; }
+  .folio[data-work="story"] .cast-person[aria-pressed="true"] img { transform: rotate(0) scale(1.06); }
+  .folio[data-work="story"] .cast-person[aria-pressed="true"] b { background: #a8412b; color: #fff; border-color: #a8412b; }
+  .folio[data-work="story"] .event-detail p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #3a2a1c; }
+  .folio[data-work="story"] .event-detail .event-link { color: #8e3a25; font-weight: 700; }
+  .folio[data-work="story"] .event-detail { display: block !important; }
+  .folio[data-work="story"] .event-detail small, .folio[data-work="story"] .event-detail strong { display: inline; margin-right: 8px; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .folio[data-work="story"] .cast-person b { margin-top: 1px; padding: 0 10px; font-size: 13px !important; }
+}

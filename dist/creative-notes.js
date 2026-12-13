@@ -25,7 +25,8 @@ function showEvent(i){
  const note=i===5?DATA.creative.cases[0].body:[2,6].includes(i)?DATA.creative.cases[1].body:
    i===7?DATA.creative.events_summary:'다음 사건 · '+steps[i+1];
  detail.innerHTML='<small>공통 사건 0'+(i+1)+' / 08</small><strong>'+esc(steps[i])+'</strong>'+
-   (mobile?'<p>'+esc(note)+'</p>':'');
+   ((mobile||![2,5,6].includes(i))?'<p>'+esc(note)+'</p>':'<p class="event-link">아래 설계 메모 · '+esc(DATA.creative.cases[i===5?0:1].title)+'</p>');
+ if(!mobile&&[2,5,6].includes(i)&&q('.case-detail')){caseId=i===5?0:1;showCase(caseId)}
  (mobile?nodes[i]:q('.event-route')).after(detail);
  if(mobile && root.activeElement===nodes[i])nodes[i].scrollIntoView({block:'nearest',behavior:'instant'});
 }
