@@ -2434,3 +2434,35 @@ html body.book-v51 #main#main > #dawn .dqw-btn:hover { filter: brightness(1.1); 
   html body.book-v51 #main#main > #dawn .record-content > .dawn-quest-window { bottom: auto !important; max-height: none !important; overflow: visible !important; z-index: 20; }
 }
 @media (min-width: 1200px) and (min-height: 821px) { html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { bottom: auto !important; max-height: 94%; } }
+/* 의뢰 창 2차: 퀘스트 창 시트 배치(가운데 표식·제목, 장면 띠, 개요, 회색 상자) — 프레임은 CSS 자체 구성 */
+html body.book-v51 #main#main > #dawn .dawn-quest-window {
+  overflow: visible !important; padding-top: 22px !important; background: linear-gradient(#f4efe4, #e9e2d3) !important; color: #2e2418 !important;
+  border: 3px solid #a88238 !important; border-radius: 4px !important;
+  box-shadow: inset 0 0 0 2px #f4efe4, inset 0 0 0 3px #6e5220, inset 0 0 0 6px rgba(168, 130, 56, .35), 0 14px 30px -8px rgba(20, 10, 0, .7) !important;
+}
+html body.book-v51 #main#main > #dawn .dawn-quest-window::before, html body.book-v51 #main#main > #dawn .dawn-quest-window::after {
+  content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none;
+  background: radial-gradient(circle at 30% 30%, #f6dc8a 0 3px, transparent 3.5px), conic-gradient(from 45deg, #c9a24c, #6e5220, #c9a24c, #6e5220, #c9a24c); border-radius: 50% 2px 50% 2px;
+}
+html body.book-v51 #main#main > #dawn .dawn-quest-window::before { top: -8px; left: -8px; }
+html body.book-v51 #main#main > #dawn .dawn-quest-window::after { bottom: -8px; right: -8px; transform: rotate(180deg); }
+html body.book-v51 #main#main > #dawn .dqw-head { position: relative; justify-content: center; border-bottom: 1px solid rgba(110, 82, 32, .4) !important; padding: 2px 0 6px !important; }
+html body.book-v51 #main#main > #dawn .dqw-head .dqw-mark { position: absolute; left: 50%; top: -42px; width: 30px; height: 36px; transform: translateX(-50%); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4)); }
+html body.book-v51 #main#main > #dawn .dqw-lv { position: absolute; left: 0; top: 50%; translate: 0 -50%; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; display: grid; place-items: center; background: #2e2a26; color: #f4efe4; font: 800 10px/1 var(--font-sans, sans-serif); letter-spacing: .04em; }
+html body.book-v51 #main#main > #dawn .dqw-titles { text-align: center; }
+html body.book-v51 #main#main > #dawn .dqw-titles h4 { font-size: 17px !important; font-weight: 800; color: #2e2418 !important; }
+html body.book-v51 #main#main > #dawn .dqw-shot { margin: 0; height: 74px; overflow: hidden; border: 1px solid #8c7a5c; background: #1c2a36; }
+html body.book-v51 #main#main > #dawn .dqw-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; display: block; }
+html body.book-v51 #main#main > #dawn .dqw-label { color: #3a3024 !important; font-size: 12px !important; }
+html body.book-v51 #main#main > #dawn .dqw-label::before { width: 13px !important; height: 13px !important; background: #3a332a !important; box-shadow: none !important; }
+html body.book-v51 #main#main > #dawn .dqw-rows { margin-top: 3px; background: linear-gradient(#c9c4ba, #b9b3a7) !important; border: 1px solid #8f887a !important; border-radius: 3px !important; color: #262018; }
+html body.book-v51 #main#main > #dawn .dqw-rows .dqw-label { font-size: 11px !important; }
+html body.book-v51 #main#main > #dawn .dqw-rows .dqw-label::before { display: none; }
+html body.book-v51 #main#main > #dawn .dqw-accept { background: linear-gradient(#4b4640, #2b2824) !important; border-color: #1e1b18 !important; color: #f4efe4 !important; }
+html body.book-v51 #main#main > #dawn .dqw-close { background: linear-gradient(#4b4640, #2b2824) !important; border-color: #1e1b18 !important; color: #f4efe4 !important; }
+@media (max-width: 600px) { html body.book-v51 #main#main > #dawn .dawn-quest-window { margin-top: 32px !important; } html body.book-v51 #main#main > #dawn .dqw-shot { height: 90px; } }
+html body.book-v51 #main#main > #dawn .dqw-shot { height: 60px; }
+html body.book-v51 #main#main > #dawn .dqw-shot img { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover !important; object-position: 50% 14% !important; }
+@media (max-width: 600px) { html body.book-v51 #main#main > #dawn .dqw-shot { height: 96px; } }
+html body.book-v51 #main#main > #dawn .dqw-btn { white-space: nowrap; padding: 0 10px; }
+@media (max-width: 1199px) { html body.book-v51 #main#main > #dawn .dqw-btn { font-size: 12px; } html body.book-v51 #main#main > #dawn .dqw-close { flex: 0 0 64px; } }
