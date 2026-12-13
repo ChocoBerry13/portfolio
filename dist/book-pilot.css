@@ -464,7 +464,94 @@
     html body.book-v51 #main > #works.s03 > .s03-paper:not(.s03-extra-grid) { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); }
   }
 
+  /* ================= 2차: 손으로 만든 책 감각 (2026-12-13 승인 A~D) ================= */
+  /* A. 버튼: 손으로 자른 종이 태그 · 마스킹테이프 라벨. 가장자리 불규칙, 기울기 교차 */
+  html body.book-v51 #main > :is(#works, #dungeon) :is(.s03-label, .s03-tab, .record-nav .action, .case-note .action, .choices > button) {
+    clip-path: polygon(0 3%, 6% 0, 52% 4%, 97% 0, 100% 46%, 98% 100%, 44% 97%, 3% 100%, 0 55%);
+  }
+  html body.book-v51 #main > :is(#works, #dungeon) :is(.s03-label, .record-nav .action, .case-note .action):nth-of-type(odd) { transform: rotate(-1.2deg); }
+  html body.book-v51 #main > :is(#works, #dungeon) :is(.s03-label, .record-nav .action, .case-note .action):nth-of-type(even) { transform: rotate(1deg); }
+  html body.book-v51 #main > #works.s03 .s03-tab:first-child { transform: rotate(-.6deg); }
+  html body.book-v51 #main > #works.s03 .s03-tab:last-child { transform: rotate(.5deg); }
+  html body.book-v51 #main > #dungeon .fixed > .links > a:first-child { transform: rotate(-1.5deg); }
+  html body.book-v51 #main > #dungeon .fixed > .links > a:last-child { transform: rotate(1.2deg); }
+  /* 마스킹테이프 라벨: 생존 루틴 단계 버튼 */
+  html body.book-v51 #main > #dungeon .routine-rail > button[aria-pressed="true"] {
+    background: repeating-linear-gradient(90deg, rgba(236, 214, 160, .95) 0 8px, rgba(230, 205, 150, .95) 8px 9px) !important;
+  }
+
+  /* B. 장 리본: 기존 이미지 유지, 미세 기울기 + 끝단 가위 자국 */
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .book-ribbon {
+    transform: rotate(-1deg);
+    transform-origin: 30% 50%;
+    filter: drop-shadow(1px 3px 2px rgba(90, 50, 30, .25));
+  }
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .book-ribbon::after {
+    content: "";
+    position: absolute;
+    right: 9%;
+    top: 18%;
+    width: 18px;
+    height: 64%;
+    border-left: 2px dashed rgba(255, 245, 230, .55);
+    pointer-events: none;
+  }
+
+  /* C. 우측 갈피: 높이·색이 조금씩 다른 색인 탭, 현재 장만 더 돌출 (시범 2장을 보고 있을 때만) */
+  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab {
+    transition: transform .2s ease;
+  }
+  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab:nth-child(3n+1) { transform: translateX(3px) rotate(-.6deg); filter: saturate(1.15) hue-rotate(-6deg); }
+  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab:nth-child(3n+2) { transform: translateX(-2px) rotate(.5deg) scaleY(.94); filter: brightness(1.04); }
+  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab:nth-child(3n) { transform: translateX(5px) rotate(-.3deg) scaleY(1.05); filter: sepia(.15); }
+  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab:is([aria-current], .is-active, .active) {
+    transform: translateX(-12px) rotate(-1deg) !important;
+    filter: drop-shadow(2px 3px 3px rgba(90, 50, 30, .3)) !important;
+  }
+
+  /* D. 카드·패널: 대표작 장 = 클립, 던전밥 장 = 테이프(기존). 한 면 최대 2개 */
+  html body.book-v51 #main > #works.s03 .bp-plate { position: relative; }
+  html body.book-v51 #main > #works.s03 .bp-plate::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 28px;
+    width: 16px;
+    height: 40px;
+    border: 3px solid #8d8f93;
+    border-radius: 9px;
+    border-bottom-color: transparent;
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, .2);
+    z-index: 2;
+  }
+  html body.book-v51 #main > #works.s03 .bp-plate::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, #e9d9bb 50%, #c9b089 50%);
+    box-shadow: -1px -1px 2px rgba(90, 60, 30, .2);
+  }
+  html body.book-v51 #main > #works.s03 .s03-extra:nth-child(1) { transform: rotate(-.7deg); }
+  html body.book-v51 #main > #works.s03 .s03-extra:nth-child(2) { transform: rotate(.6deg); }
+  html body.book-v51 #main > #works.s03 .s03-extra .s03-extra-cover { position: relative; }
+  html body.book-v51 #main > #works.s03 .s03-extra .s03-extra-cover::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    right: 26px;
+    width: 14px;
+    height: 34px;
+    border: 3px solid #8d8f93;
+    border-radius: 8px;
+    border-bottom-color: transparent;
+    z-index: 2;
+  }
+  html body.book-v51 #main > #dungeon .record-paper .record-inner:not([hidden]) { transform: rotate(.3deg); }
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
+    html body.book-v51 > .book-index .book-tab { transition: none !important; }
   }
 }
