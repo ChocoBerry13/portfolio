@@ -403,3 +403,46 @@
   .folio[data-work="archive"] .shelf .book-cover { height: auto !important; min-height: 0 !important; flex: 0 0 auto !important; align-content: start !important; gap: 6px !important; padding-bottom: 8px !important; }
   .folio[data-work="archive"] .shelf .book-cover .cover-ornament { margin: 0 !important; line-height: 1 !important; }
 }
+.shelf-guide { display: none; }
+@media (min-width: 901px) {
+  /* 기록 보관소 서가 안내도 */
+  .folio[data-work="archive"] .fixed .shelf-guide {
+    display: grid; gap: 0; margin: 14px 2px 0; padding: 10px 12px 8px; background: #fbf3df; border: 1px solid #c9a874; border-top: 5px solid #6b4422;
+    box-shadow: 0 3px 6px rgba(60, 35, 10, .18); position: relative;
+  }
+  .folio[data-work="archive"] .shelf-guide-title { margin: 0 0 6px; font-size: 13px; font-weight: 900; letter-spacing: .12em; color: #6b4422; text-align: center; border-bottom: 1px double #c9a874; padding-bottom: 5px; }
+  .folio[data-work="archive"] .shelf-guide button {
+    position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; align-items: baseline; text-align: left;
+    padding: 7px 6px 7px 4px; background: none; border: 0; border-bottom: 1px dotted #c9a874; cursor: pointer; font: inherit; color: #3a2414; border-radius: 0;
+  }
+  .folio[data-work="archive"] .shelf-guide button:last-child { border-bottom: 0; }
+  .folio[data-work="archive"] .shelf-guide button:hover { background: rgba(201, 168, 116, .16); }
+  .folio[data-work="archive"] .shelf-guide .shelf-no { grid-row: 1 / 3; font-size: 15px; font-weight: 900; color: #a8412b; font-family: Georgia, serif; }
+  .folio[data-work="archive"] .shelf-guide .shelf-name { font-size: 14.5px; font-weight: 900; display: flex; gap: 8px; align-items: baseline; }
+  .folio[data-work="archive"] .shelf-guide .shelf-name small { font-size: 11.5px; font-weight: 700; color: #8a6a44; }
+  .folio[data-work="archive"] .shelf-guide .shelf-books { grid-column: 2; font-size: 12px; color: #6a5236; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .folio[data-work="archive"] .shelf-guide button[aria-current="true"] { background: rgba(168, 65, 43, .08); }
+  .folio[data-work="archive"] .shelf-guide button[aria-current="true"]::after {
+    content: ""; position: absolute; right: 8px; top: 50%; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e0705a, #8e2a18); box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .folio[data-work="archive"] .fixed .shelf-guide { margin-top: 8px; padding: 6px 10px 4px; }
+  .folio[data-work="archive"] .shelf-guide button { padding: 3px 6px 3px 4px; }
+  .folio[data-work="archive"] .shelf-guide .shelf-books { display: none; }
+  .folio[data-work="archive"] .shelf-guide .shelf-no { grid-row: 1; }
+}
+@media (min-width: 901px) and (max-height: 940px) {
+  .folio[data-work="archive"] .fixed .shelf-guide { margin-top: 10px; padding-top: 7px; padding-bottom: 4px; }
+  .folio[data-work="archive"] .shelf-guide button { padding-top: 4px; padding-bottom: 4px; }
+}
+@media (min-width: 901px) {
+  .folio[data-work="archive"] .shelf-guide button { padding-right: 24px; }
+}
+@media (min-width: 901px) and (min-height: 821px) {
+  /* 서가 안내도로 왼쪽 면이 길어진 만큼 오른쪽 표지·대출 카드 그림을 키워 높이 맞춤 */
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: none !important; height: clamp(110px, calc(100vh - 740px), 170px) !important; width: 100% !important; object-fit: cover !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book { grid-template-columns: 150px minmax(0, 1fr) !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book > img { width: 150px !important; height: 92px !important; }
+}
