@@ -398,7 +398,8 @@ function configureDawn(scene, [analysis, npc, route], links) {
     close.type = 'button';
     close.onclick = () => { closeQuest(); accept.focus({preventScroll: true}); };
     foot.append(go, close);
-    win.replaceChildren(head, ...(shot.firstChild ? [shot] : []), intro, todo, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot);
+    const credit = node('small', 'dqw-credit', '창 프레임 © SQUARE ENIX · 시트 배포 @illmok_12');
+    win.replaceChildren(head, ...(shot.firstChild ? [shot] : []), intro, todo, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot, credit);
     win.style.cssText = '';
     win.hidden = false; openIndex = i;
     if (narrowQuest.matches) stage.after(win);
