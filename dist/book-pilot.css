@@ -2544,3 +2544,9 @@ html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { margin-top: 0 !im
 html body.book-v51 #main#main > #dawn .dqw-credit { position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font-size: 10px; color: #8a7a64; letter-spacing: .02em; }
 html body.book-v51 #main#main > #dawn .vn .dqw-credit { bottom: 6px; color: #6e6658; }
 html body.book-v51 #main#main > #dawn .dawn-quest-window .dqw-credit { position: static !important; display: block; margin-top: 2px; font-size: 10px; color: #7a7266 !important; text-align: center; }
+/* 강세 별: 섬 위·스티커 아래 층, 위치는 바깥 g (2026-12-14 수정) */
+svg.bp-map .bp-stars { pointer-events: none; }
+svg.bp-map .bp-stars .bp-star path { fill: none; stroke: #d0201a; stroke-width: 1.8; stroke-linejoin: miter; stroke-linecap: round; }
+svg.bp-map .bp-stars .bp-star { transform-box: fill-box; transform-origin: center; animation: bp-star-in .35s cubic-bezier(.3, 1.6, .5, 1) calc(1.6s + var(--i) * .18s) both; }
+@keyframes bp-star-in { from { opacity: 0; transform: scale(.4) rotate(-20deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { svg.bp-map .bp-stars .bp-star { animation: none; } }

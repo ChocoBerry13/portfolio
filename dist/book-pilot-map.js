@@ -211,11 +211,32 @@ function decorate(svg) {
   doodle(svg);
   requestAnimationFrame(() => replayDoodle(svg));
   // 강세 별 (사용자 손그림 예시 2026-12-14): 한 붓 펜 별. 03 대표작 3개, 04 창작 경험 2개, 07 모아보기 1개
-  const doodles = svg.querySelector('.bp-doodle') || svg;
+  // 별 위치·층 수정 (사용자 제보 2026-12-14): 등장 애니메이션의 transform이 위치를 덮어 좌상단으로 몰리던 문제.
+  // 위치는 바깥 g, 애니메이션은 안쪽 g로 분리. 층은 섬 위·스티커 아래(마지막 섬 그룹 바로 뒤)
+  let after = regions[regions.length - 1];
+  while (after.nextElementSibling && after.nextElementSibling.tagName === 'path') after = after.nextElementSibling;
+  const doodles = el('g', {class: 'bp-stars'});
+  svg.insertBefore(doodles, after.nextElementSibling);
   const counts = {2: 3, 3: 2, 6: 1};
   const rand = rng(1214);
   let k = 0;
+  // 별 자리: 해당 섬 이름표 바로 오른쪽 (이름표는 지도 위 HTML 버튼 → 화면 좌표를 지도 좌표로 환산)
+  const host = svg.closest('.editorial-atlas') || svg.parentElement;
+  const toMap = svg.getScreenCTM() && svg.getScreenCTM().inverse();
+  const labelAt = i => {
+    const label = host && host.querySelector(`.editorial-atlas-region[data-region="${i}"] .editorial-map-label`);
+    const r = label && label.getBoundingClientRect();
+    if (!r || !r.width || !toMap) return null;
+    // 이름표 중심만 지도 좌표로 환산하고, 간격은 기준 화면(지도 1000단위≈690px) 크기로 고정 → 작은 화면에서도 지도 밖으로 나가지 않음
+    const p = svg.createSVGPoint(); p.x = r.left + r.width / 2; p.y = r.top + r.height / 2;
+    const q = p.matrixTransform(toMap);
+    const vb = svg.viewBox.baseVal;
+    const x = Math.min(Math.max(q.x + r.width * 1.45 / 2 + 24, 30), (vb.width || 1000) - 30 - (counts[i] - 1) * 34);
+    const y = Math.min(Math.max(q.y - 2, 30), (vb.height || 690) - 30);
+    return {x, y};
+  };
   centers.forEach((c, i) => {
+    const spot = labelAt(i) || {x: c.bx + 30, y: c.by + 26};
     for (let j = 0; j < (counts[i] || 0); j++) {
       const R = 19 + rand() * 5, rot = -0.35 + rand() * 0.5;
       const pts = [0, 2, 4, 1, 3, 0].map(n => {
@@ -224,7 +245,8 @@ function decorate(svg) {
       });
       pts[5] = [(+pts[5][0] + 4 + rand() * 4).toFixed(1), (+pts[5][1] + 3).toFixed(1)];
       const d = 'M' + pts.map(p => p.join(' ')).join(' L');
-      const g = el('g', {class: 'bp-doodle-x bp-star', transform: `translate(${(c.bx + 30 + j * 34).toFixed(1)} ${(c.by + 26 + (j % 2 ? -8 : 4)).toFixed(1)})`, style: `--i:${k++}`}, doodles);
+      const pos = el('g', {transform: `translate(${(spot.x + j * 34).toFixed(1)} ${(spot.y + (j % 2 ? -7 : 3)).toFixed(1)})`}, doodles);
+      const g = el('g', {class: 'bp-star', style: `--i:${k++}`}, pos);
       el('path', {d}, g);
     }
   });
