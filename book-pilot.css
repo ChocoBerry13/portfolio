@@ -1343,6 +1343,10 @@
   html body.book-v51.v51-shell-repair > footer.journey :is(#prev, #next) { width: max-content !important; min-width: clamp(124px, calc(13 * var(--vw, 1vw)), 182px) !important; max-width: 300px !important; white-space: nowrap; flex: 0 0 auto !important; box-sizing: border-box; background-size: 100% 100% !important; }
   html body.book-v51.v51-shell-repair > footer.journey :is(#prev, #next) > b { white-space: nowrap; max-width: none !important; }
 
+  /* 월드맵: 섬 이름표(흰색)만 돋보이게, 아래 항목 꼬리표는 바탕 양피지에 가깝게 엷게 */
+  html body.book-v51 #main#main > #map .editorial-sticker > span { background: rgba(240, 224, 186, .78) !important; border-color: rgba(120, 84, 44, .22) !important; box-shadow: none !important; color: #5a3d22 !important; }
+  html body.book-v51 #main#main > #map .editorial-sticker:is(:hover, :focus-visible) > span { background: #fffaf0 !important; color: #3a2414 !important; box-shadow: 0 2px 3px rgba(60, 35, 10, .2) !important; }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
