@@ -188,3 +188,15 @@ html body.v51-shell-repair > .journey .compass img{display:none!important}
  #main #map .editorial-atlas-region:has(.editorial-map-label[aria-pressed=true]) .video-region-go{margin-inline:auto;width:fit-content;padding:4px 8px;text-align:center}
  html body.v51-shell-repair > .book-index .book-tab:focus-visible{outline:3px solid #402516!important;outline-offset:-4px}
 }
+/* The desktop artwork owns column 2. Reset its explicit placement along with the track. */
+@media(min-width:301px) and (max-width:600px){
+ #main #dungeon .record-native-hud .game-hud > :is(#dungeon-art,.hud-left,.hud-right,.hud-bottom){
+   grid-area:auto / 1!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;
+ }
+ #main #dungeon .record-native-hud .game-hud > :is(.hud-left,.hud-right,.hud-bottom){
+   display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 10px;padding:6px 8px;font-size:13px!important;line-height:1.45
+ }
+ #main #dungeon .game-hud .gauge{flex:1 1 45%}
+ #main #dungeon .game-hud .hud-right > :first-child{flex-basis:100%}
+}
+@media(max-width:900px){#main #dawn .diagnoses .analysis-link>.arrow{font-size:16px;line-height:1}}
