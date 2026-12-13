@@ -791,7 +791,6 @@
   html body.book-v51 #main#main > #philosophy > .s03-heading > p { font-style: italic; }
   html body.book-v51 #main#main > #philosophy > .s03-paper {
     background:
-      linear-gradient(90deg, transparent 30px, rgba(168, 65, 43, .28) 30px 31px, transparent 31px),
       repeating-linear-gradient(0deg, transparent 0 27px, rgba(140, 110, 60, .06) 27px 28px),
       #fffaf0 !important;
   }
@@ -818,7 +817,6 @@
   /* FF14 : 황금의 유산 → 퀘스트 대본 */
   html body.book-v51 #main#main > #dawn .fixed {
     background:
-      linear-gradient(90deg, transparent 22px, rgba(168, 65, 43, .3) 22px 23px, transparent 23px),
       repeating-linear-gradient(0deg, transparent 0 25px, rgba(110, 90, 50, .08) 25px 26px),
       #f8f0dc !important;
     border: 1px solid #cdb986 !important;

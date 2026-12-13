@@ -223,7 +223,6 @@
   /* 게임 경험 → 플레이 일지 */
   .folio[data-work="player"] .fixed {
     background:
-      linear-gradient(90deg, transparent 26px, rgba(168, 65, 43, .3) 26px 27px, transparent 27px),
       repeating-linear-gradient(0deg, transparent 0 25px, rgba(70, 100, 140, .1) 25px 26px), #fdfaf0 !important;
     border: 1px solid #c9b48a !important;
   }
