@@ -1348,9 +1348,9 @@
   html body.book-v51 #main#main > #map .editorial-sticker:is(:hover, :focus-visible) > span { background: #fffaf0 !important; color: #3a2414 !important; box-shadow: 0 2px 3px rgba(60, 35, 10, .2) !important; }
 
   /* 월드맵: 넓은 화면에서 지도·안내서가 책 안을 채우도록 648px 상한 해제 */
-  html body.book-v51.v51-shell-repair #main #map .editorial-atlas { max-height: clamp(360px, calc(100 * var(--vh, 1vh) - 356px), 1400px) !important; }
+  html body.book-v51.v51-shell-repair #main #map .editorial-atlas { max-height: clamp(360px, calc(100 * var(--vh, 1vh) - 368px), 1400px) !important; }
   @media (min-width: 901px) {
-    html body.book-v51.v51-shell-repair #main #map .editorial-atlas-spread { width: 100% !important; max-width: none !important; justify-self: stretch !important; justify-content: center; grid-template-columns: minmax(0, calc((100 * var(--vh, 1vh) - 356px) * 1000 / 690)) minmax(300px, 400px) !important; }
+    html body.book-v51.v51-shell-repair #main #map .editorial-atlas-spread { width: 100% !important; max-width: none !important; justify-self: stretch !important; justify-content: center; grid-template-columns: minmax(0, calc((100 * var(--vh, 1vh) - 368px) * 1000 / 690)) minmax(300px, 400px) !important; }
   }
 
   /* 자기소개 인용: 닫는 따옴표 */
@@ -2672,3 +2672,7 @@ html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry:not([aria-pres
   html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) { html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window { padding-top: 50px !important; z-index: 30 !important; } }
+/* 우측 목차 깜빡임 방지 (사용자 제보 2026-12-14): 지도 SVG 메모의 무한 흔들림이 큰 지도를 매 프레임 다시 그리게 해
+   고정 목차 합성이 흔들릴 수 있음 → 흔들림 2회 후 정지, 목차는 별도 합성 레이어로 분리 */
+svg.bp-map .bp-doodle-note { animation-iteration-count: 2 !important; }
+html body.book-v51 > .book-index { transform: translateZ(0); backface-visibility: hidden; isolation: isolate; }
