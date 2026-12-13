@@ -29,7 +29,23 @@ function showEvent(i){
  if(!mobile&&[2,5,6].includes(i)&&q('.case-detail')){caseId=i===5?0:1;showCase(caseId)}
  (mobile?nodes[i]:q('.event-route')).after(detail);
  if(mobile && root.activeElement===nodes[i])nodes[i].scrollIntoView({block:'nearest',behavior:'instant'});
+ requestAnimationFrame(eventThread);
 }
+function eventThread(){
+ const route=q('.event-route'),detail=q('.event-detail');if(!route||!detail)return;
+ const box=route.parentElement;let svg=box.querySelector(':scope > svg.event-thread');
+ if(phoneEvents.matches||innerWidth<=900){svg?.remove();return}
+ if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','event-thread');svg.setAttribute('aria-hidden','true');box.prepend(svg)}
+ const b=box.getBoundingClientRect(),z=b.width/box.offsetWidth||1;svg.setAttribute('width',box.offsetWidth);svg.setAttribute('height',box.offsetHeight);
+ const pin=e=>{const r=e.getBoundingClientRect();return[(r.left+r.width/2-b.left)/z,(r.top-b.top)/z+9]};
+ const nodes=qa('[data-act=event]'),pts=nodes.map(pin),sel=nodes.findIndex(n=>n.getAttribute('aria-pressed')==='true');
+ const sag=(a,c)=>{const mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2+Math.min(10,Math.hypot(c[0]-a[0],c[1]-a[1])*.06);return`M${a[0]} ${a[1]} Q${mx} ${my} ${c[0]} ${c[1]}`};
+ let d='';for(let k=1;k<pts.length;k++){const a=pts[k-1],c=pts[k];if(Math.abs(c[0]-a[0])<20){const r=nodes[k-1].getBoundingClientRect(),x=(r.right-b.left)/z+9;d+=`M${a[0]} ${a[1]} Q${x} ${a[1]} ${x} ${a[1]+14} L${x} ${c[1]-14} Q${x} ${c[1]} ${c[0]} ${c[1]}`}else d+=sag(a,c)}
+ if(sel>=0){const nr=nodes[sel].getBoundingClientRect(),dr=detail.getBoundingClientRect();detail.style.setProperty('--ex',Math.max(16,(nr.left+nr.width/2-dr.left)/z-9)+'px')}
+ svg.innerHTML=`<path class="thread" d="${d}"/>${pts.map((p,k)=>`<circle class="pin${k===sel?' pin-on':''}" cx="${p[0]}" cy="${p[1]}" r="${k===sel?6.5:5}"/>`).join('')}`;
+}
+addEventListener('resize',()=>requestAnimationFrame(eventThread));
+
 function showCase(i){qa('[data-act=case]').forEach((b,k)=>b.setAttribute('aria-pressed',selected(i,k)));let c=DATA.creative.cases[i];q('.case-detail').innerHTML=`<h3>${esc(c.title)}</h3><p>${esc(c.body)}</p>`}
 function action(b){let a=b.dataset.act,i=+b.dataset.i;if(a==='question'){ti=i;if(ri!==0){renderRecord(0);b.focus({preventScroll:true})}else showTarot(i)}else if(a==='card'){if(ri===0){ti=DATA.tarot.questions.findIndex(x=>x.label===DATA.tarot.cards[i].position);showTarot(ti)}else{relation=i;showTarot(i)}}else if(a==='account'){account=i;shown=1;renderRecord(ri,false);if(ri===0&&!reduce())play();q(`[data-act=account][data-i="${i}"]`).focus({preventScroll:true})}else if(a==='next'){stop();shown=shown>=DATA.bot.scenes[account].messages.length?1:shown+1;updateChat()}else if(a==='play'){timer?stop():play()}else if(a==='replay'){shown=1;updateChat();play()}else if(a==='person'){person=i;showPerson(i)}else if(a==='event'){eventId=i;showEvent(i)}else if(a==='case'){caseId=i;showCase(i)}}
 root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.work!==undefined)renderWork(+b.dataset.work);else if(b.dataset.tab!==undefined){renderRecord(+b.dataset.tab);b.focus({preventScroll:true})}else if(b.dataset.act)action(b);else if(b.classList.contains('record-prev'))renderRecord(ri-1);else if(b.classList.contains('record-next'))renderRecord(ri+1);else if(b.classList.contains('workprev'))renderWork(wi-1);else if(b.classList.contains('worknext'))renderWork(wi+1)});
