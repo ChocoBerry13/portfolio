@@ -184,3 +184,61 @@
   .folio[data-work="tarot"] .reading-table { background: #f6f1e4 !important; border: 1px dashed #b9a57c !important; }
   .folio[data-work="tarot"] .reading-table .section-label::before { content: "도감 수록 · "; font-family: "BP Hand", cursive; font-size: 17px; color: #5d4a78; }
 }
+
+/* ===== 3차 3묶음 (2026-12-13 승인) ===== */
+@media (min-width: 901px) {
+  .folio:is([data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed {
+    position: relative; padding-top: 26px !important;
+    box-shadow: 3px 4px 8px rgba(70, 55, 30, .18) !important;
+  }
+  .folio:is([data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed::before {
+    position: absolute; top: 4px; right: 14px;
+    font-family: "BP Hand", cursive; font-size: 19px; line-height: 1;
+  }
+  .folio:is([data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .record-label > strong::before {
+    font-family: "BP Hand", cursive; font-size: 19px; font-weight: 400;
+  }
+
+  /* 콘셉트 봇 → 스크랩북: 크라프트지 + 붙인 대화 캡처 */
+  .folio[data-work="bot"] .fixed { background: #efe3c8 !important; border: 1px solid #c8b083 !important; }
+  .folio[data-work="bot"] .fixed::before { content: "SCRAPBOOK · 스크랩북"; color: #6b4a26; }
+  .folio[data-work="bot"] .record-label > strong::before { content: "스크랩 · "; color: #8e3a25; }
+  .folio[data-work="bot"] .bot-stage { position: relative; transform: rotate(-.6deg); box-shadow: 3px 4px 8px rgba(70, 55, 30, .2) !important; }
+  .folio[data-work="bot"] .bot-stage::before {
+    content: ""; position: absolute; top: -9px; left: 40px; z-index: 3;
+    width: 70px; height: 18px; background: rgba(226, 200, 140, .85); transform: rotate(-4deg);
+  }
+  .folio[data-work="bot"] .account-options > button { border-style: dashed !important; }
+
+  /* 창작 캐릭터 → 인물 사전 */
+  .folio[data-work="story"] .fixed {
+    background: linear-gradient(90deg, transparent 0 12px, rgba(110, 70, 50, .5) 12px 14px, transparent 14px), #fbf6ea !important;
+    border: 1px solid #c7b48c !important;
+  }
+  .folio[data-work="story"] .fixed::before { content: "DRAMATIS PERSONAE · 인물 사전"; color: #6b3f2c; }
+  .folio[data-work="story"] .record-label > strong::before { content: "사전 · "; color: #6b3f2c; }
+  .folio[data-work="story"] .cast-note { background: #fffdf5 !important; border: 1px solid #c7b48c !important; border-top: 3px double #6b3f2c !important; }
+  .folio[data-work="story"] .cast-top > span { font-weight: 800; letter-spacing: .04em; }
+
+  /* 게임 경험 → 플레이 일지 */
+  .folio[data-work="player"] .fixed {
+    background:
+      linear-gradient(90deg, transparent 26px, rgba(168, 65, 43, .3) 26px 27px, transparent 27px),
+      repeating-linear-gradient(0deg, transparent 0 25px, rgba(70, 100, 140, .1) 25px 26px), #fdfaf0 !important;
+    border: 1px solid #c9b48a !important;
+  }
+  .folio[data-work="player"] .fixed::before { content: "PLAY JOURNAL · 플레이 일지"; color: #3f5a7a; }
+  .folio[data-work="player"] .record-label > strong::before { content: "일지 · "; color: #3f5a7a; }
+  .folio[data-work="player"] .lens-detail { background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(70, 100, 140, .08) 25px 26px), #fffdf5 !important; border-left: 4px solid #3f5a7a !important; }
+
+  /* 레이드·TRPG → 세션 로그 */
+  .folio[data-work="player-social"] .fixed { background: #f4efe2 !important; border: 1px solid #b9a982 !important; border-top: 8px solid #4d5a4a !important; }
+  .folio[data-work="player-social"] .fixed::before { content: "SESSION LOG · 세션 로그"; top: 6px; color: #4d5a4a; }
+  .folio[data-work="player-social"] .record-label > strong::before { content: "로그 · "; color: #4d5a4a; }
+  .folio[data-work="player-social"] .raid-note { background: #fffdf5 !important; border: 1px solid #b9a982 !important; border-left: 4px solid #4d5a4a !important; font-variant-numeric: tabular-nums; }
+
+  /* 서재: 소폭 손질 — 열람 카드 라벨 */
+  .folio[data-work="archive"] .fixed { background: #f7f0de !important; border: 1px solid #c7b48c !important; }
+  .folio[data-work="archive"] .fixed::before { content: "열람 카드"; color: #6b4a26; }
+  .folio[data-work="archive"] .record-label > strong::before { content: "서가 · "; color: #8e3a25; }
+}

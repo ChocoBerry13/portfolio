@@ -830,6 +830,18 @@
   html body.book-v51 #main#main > #dawn .record-paper { background-color: #fbf5e6 !important; }
   html body.book-v51 #main#main > #dawn .observation-slip { border-left: 3px solid rgba(168, 65, 43, .5) !important; }
 
+  /* 월드맵: 소폭 손질 — 안내서를 테이프로 붙인 탐사 수첩 */
+  html body.book-v51 #main#main > #map .editorial-guide {
+    position: relative;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(140, 110, 60, .07) 25px 26px), #fbf5e4 !important;
+    box-shadow: 3px 4px 8px rgba(70, 55, 30, .18) !important;
+    transform: rotate(.6deg);
+  }
+  html body.book-v51 #main#main > #map .editorial-guide::before {
+    content: ""; position: absolute; top: -9px; left: 50%; z-index: 3;
+    width: 74px; height: 18px; margin-left: -37px; background: rgba(226, 200, 140, .85); transform: rotate(-3deg);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
