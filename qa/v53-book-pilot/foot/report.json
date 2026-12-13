@@ -1,0 +1,70 @@
+[
+  {
+    "name": "1024-phil-2",
+    "hash": "#philosophy-detail-1",
+    "innerWidth": 1024,
+    "innerHeight": 768,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 658,
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
+    ]
+  },
+  {
+    "name": "1024-phil-3",
+    "hash": "#philosophy-detail-2",
+    "innerWidth": 1024,
+    "innerHeight": 768,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 658,
+    "errors": []
+  },
+  {
+    "name": "1440-phil-2",
+    "hash": "#philosophy-detail-1",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1440-phil-3",
+    "hash": "#philosophy-detail-2",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1920-phil-2",
+    "hash": "#philosophy-detail-1",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 913,
+    "errors": []
+  },
+  {
+    "name": "1920-phil-3",
+    "hash": "#philosophy-detail-2",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 913,
+    "errors": []
+  }
+]

@@ -1339,6 +1339,10 @@
     html body.book-v51 #main#main > section > .scene-head.s03-heading > p { font-size: 20px !important; }
   }
 
+  /* 하단 이전·다음: 긴 장 이름이 버튼 밖으로 넘치지 않게 폭을 글자에 맞춤 */
+  html body.book-v51.v51-shell-repair > footer.journey :is(#prev, #next) { width: max-content !important; min-width: clamp(124px, calc(13 * var(--vw, 1vw)), 182px) !important; max-width: 300px !important; white-space: nowrap; flex: 0 0 auto !important; box-sizing: border-box; background-size: 100% 100% !important; }
+  html body.book-v51.v51-shell-repair > footer.journey :is(#prev, #next) > b { white-space: nowrap; max-width: none !important; }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
