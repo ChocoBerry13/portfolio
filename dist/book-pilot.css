@@ -842,6 +842,62 @@
     width: 74px; height: 18px; margin-left: -37px; background: rgba(226, 200, 140, .85); transform: rotate(-3deg);
   }
 
+  /* 낮은 화면(높이 820px 이하: 1024x768, 1280x720 등): 장식 높이를 줄여 본문이 넘치지 않게 */
+  @media (max-height: 820px) {
+    html body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-title { font-size: 40px !important; }
+    html body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-no { font-size: 28px !important; }
+    html body.book-v51 #main#main > section[id] .v51-titleband > .book-ribbon { padding: 3px 30px 2px 24px !important; }
+    html body.book-v51 #main#main > section[id] .v51-titleband > .v51-memo { top: -30px; min-height: 120px !important; padding: 12px 14px 10px !important; }
+    html body.book-v51 #main#main > section[id] .v51-memo strong { font-size: 16px !important; }
+    html body.book-v51 #main#main > :is(#who, #cats, #dawn) .fixed { margin-top: 12px; padding-top: 22px !important; }
+    html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: 170px !important; min-height: 170px !important; }
+    html body.book-v51 #main > #dungeon > .edition-records { margin-top: 10px !important; }
+  }
+
+  /* 좁은 PC(901~1199px): 대표작 차례 열을 넓히고 행을 압축 (1024x768 넘침 해소) */
+  @media (max-width: 1199px), (max-height: 760px) {
+    html body.book-v51 #main#main > #works .s03-paper { grid-template-columns: 2fr 1fr !important; }
+    html body.book-v51 #main#main > #works .s03-work { grid-template-columns: 72px auto auto 1fr 28px !important; row-gap: 0 !important; }
+    html body.book-v51 #main#main > #works .s03-work p { font-size: 13px !important; line-height: 1.35 !important; }
+    html body.book-v51 #main#main > #works .s03-work .s03-meta { font-size: 11.5px !important; }
+    html body.book-v51 #main#main > #works .s03-work .bp-folio { height: 24px !important; min-height: 0 !important; line-height: 24px !important; }
+    html body.book-v51 #main#main > #works .s03-work-name { min-height: 0 !important; padding-block: 0 !important; }
+    html body.book-v51 #main#main > #works .s03-heading > h1 { font-size: 26px !important; white-space: nowrap; }
+  }
+  @media (max-height: 820px) {
+    html body.book-v51 #main#main > #philosophy > .s03-heading > h2::before { display: inline; margin: 0 10px 0 0; font-size: 20px; }
+    html body.book-v51 #main#main > :is(#who, #cats, #dawn) .fixed { margin-top: 6px; padding-top: 18px !important; }
+    html body.book-v51 #main#main > :is(#who, #cats, #dawn) .fixed::before { top: -12px; font-size: 16px; padding: 2px 12px 1px; }
+  }
+
+  /* 좁은 PC(901~1199px): 강조 쪽지를 낮게 줄여 오른쪽 단 라벨과 겹치지 않게(가로로 비키지 않음) */
+  @media (max-width: 1199px), (max-height: 760px) {
+    html body.book-v51 #main#main > section[id] .v51-titleband > .v51-memo { width: 204px !important; min-height: 0 !important; top: -36px !important; padding: 9px 12px 8px !important; gap: 3px !important; }
+    html body.book-v51 #main#main > section[id] .v51-memo strong { font-size: 15px !important; line-height: 1.35 !important; }
+    html body.book-v51 #main#main > section[id] .v51-memo .v51-memo-kicker { font-size: 13px !important; }
+    html body.book-v51 #main#main > section[id] .record-side > .record-label,
+    html body.book-v51 #main#main > section[id] > :is(.scene-head, .map-head),
+    html body.book-v51 #main#main > section[id] .editorial-chapter-tabs,
+    html body.book-v51 #main#main > #dungeon .record-side > .record-label { padding-right: 0 !important; }
+  }
+
+  /* 기록 라벨 앞 손글씨 표기가 줄 높이를 키우지 않도록 */
+  html body.book-v51 #main#main > section[id] .record-side > .record-label > strong::before { font-size: 16px !important; line-height: 1 !important; }
+  @media (max-width: 1199px), (max-height: 760px) {
+    html body.book-v51 #main#main > #works .s03-work { padding-block: 2px !important; }
+    html body.book-v51 #main#main > #works .s03-work :is(p, .s03-role, .s03-meta) { line-height: 1.25 !important; margin: 0 !important; }
+    html body.book-v51 #main#main > #works .s03-work-group > :first-child { margin-bottom: 2px !important; }
+    html body.book-v51 #main > #dungeon > .edition-records { margin-top: 0 !important; }
+  }
+
+  /* 1440x900 등 중간 높이: Who Am I 증거물 봉투·장면 높이 소폭 축소 */
+  @media (max-height: 940px) {
+    html body.book-v51 #main#main > #who .fixed { padding-top: 12px !important; }
+    html body.book-v51 #main#main > #who .fixed > .links { padding: 10px 8px 8px !important; margin: 10px 0 6px !important; }
+    html body.book-v51 #main#main > #who .fixed > .links::before { font-size: 17px; top: -11px; left: auto; right: 10px; padding: 0 6px; background: #d9bd86; border-radius: 3px; }
+    html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: 166px !important; min-height: 166px !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }

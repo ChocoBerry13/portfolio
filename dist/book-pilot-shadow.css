@@ -242,3 +242,44 @@
   .folio[data-work="archive"] .fixed::before { content: "열람 카드"; color: #6b4a26; }
   .folio[data-work="archive"] .record-label > strong::before { content: "서가 · "; color: #8e3a25; }
 }
+
+/* 테두리를 단 왼쪽 면 카드: 글자가 가장자리에 붙지 않도록 안쪽 여백 확보 */
+@media (min-width: 901px) {
+  .folio:is([data-work="professional"], [data-work="tarot"], [data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed {
+    padding-left: 18px !important; padding-right: 16px !important; padding-bottom: 14px !important;
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .folio .top { min-height: 52px; }
+  .folio .top > .ribbon { font-size: 38px !important; padding: 3px 30px 2px 24px !important; margin-top: 2px !important; }
+  .folio .top > .memo { top: -30px; min-height: 120px !important; padding: 12px 14px 10px !important; font-size: 16px !important; }
+  .folio:is([data-work="professional"], [data-work="tarot"], [data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed { padding-top: 18px !important; padding-bottom: 6px !important; }
+  .folio .fixed::before { font-size: 16px !important; top: 3px !important; }
+}
+@media (min-width: 901px) and (max-width: 1199px), (min-width: 901px) and (max-height: 760px) {
+  .folio .top > .memo { width: 204px !important; min-height: 0 !important; top: -36px !important; padding: 9px 12px 8px !important; font-size: 15px !important; line-height: 1.35 !important; }
+  .folio .top > .memo small { font-size: 13px !important; margin-bottom: 3px !important; }
+  .folio .record-side > :is(.record-label, .tab-preview) { padding-right: 0 !important; }
+  .folio:is([data-work="professional"], [data-work="tarot"], [data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed { padding: 16px 4px 2px 6px !important; }
+  .folio .fixed::before { font-size: 15px !important; top: 2px !important; }
+}
+@media (min-width: 901px) {
+  .folio .record-label > strong::before { font-size: 16px !important; line-height: 1 !important; }
+}
+@media (min-width: 901px) and (max-width: 1199px), (min-width: 901px) and (max-height: 760px) {
+  .folio[data-work="professional"] .project-sheet > button { padding: 2px 10px !important; }
+  .folio[data-work="professional"] .project-sheet > button strong { font-size: 13px !important; }
+  .folio[data-work="professional"] .project-sheet::before { padding: 2px 10px !important; }
+  .folio[data-work="professional"] .fixed .photo img { max-height: 150px !important; object-fit: contain; }
+  .folio .fixed .memo-note { padding: 6px 10px !important; }
+  .folio .fixed .memo-note span { font-size: 13px !important; line-height: 1.35 !important; }
+}
+@media (min-width: 901px) and (max-height: 940px) {
+  .folio .fixed .memo-note { padding: 6px 10px !important; }
+  .folio .fixed .memo-note span { font-size: 13px !important; line-height: 1.35 !important; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .folio .mmo-hero .memo-note { display: inline-flex !important; flex-direction: row !important; align-items: baseline; gap: 8px; padding: 3px 10px 3px 22px !important; max-width: none !important; white-space: nowrap; margin-top: 2px !important; }
+  .mmo-hero .memo-note::before { top: 8px; left: 8px; }
+  .folio .mmo-hero { padding-block: 3px !important; row-gap: 0 !important; }
+}

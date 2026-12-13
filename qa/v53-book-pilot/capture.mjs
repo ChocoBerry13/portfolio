@@ -77,7 +77,7 @@ for (const [w, h] of viewports) {
       const host = s && [...s.querySelectorAll('*')].find(e => e.shadowRoot);
       const text = host ? host.shadowRoot.textContent : (s ? s.innerText : '');
       return { hash: location.hash, innerWidth, innerHeight, dpr: devicePixelRatio,
-        overflowX: document.documentElement.scrollWidth - innerWidth,
+        overflowX: document.documentElement.scrollWidth - innerWidth, overflowY: document.documentElement.scrollHeight - innerHeight,
         sceneHeight: s ? Math.round(s.getBoundingClientRect().height) : null,
         text };
     })()`);
@@ -86,7 +86,7 @@ for (const [w, h] of viewports) {
     writeFileSync(join(out, name + '.jpg'), Buffer.from(shot.result.data, 'base64'));
     writeFileSync(join(out, name + '.txt'), info?.text || '');
     report.push({ name, ...info, text: undefined, errors: [...logs] });
-    console.log(name, info?.hash, 'overflowX=' + info?.overflowX, 'errors=' + logs.length);
+    console.log(name, info?.hash, 'overflowX=' + info?.overflowX, 'overflowY=' + info?.overflowY, 'errors=' + logs.length);
   }
 }
 writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 2));

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "390-works",
+    "hash": "#works",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 1512,
+    "sceneHeight": 2215,
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
+    ]
+  },
+  {
+    "name": "390-ch-who",
+    "hash": "#who",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 649,
+    "sceneHeight": 1352,
+    "errors": []
+  },
+  {
+    "name": "390-ch-tarot",
+    "hash": "#tarot",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 1226,
+    "sceneHeight": 1929,
+    "errors": []
+  },
+  {
+    "name": "768-works",
+    "hash": "#works",
+    "innerWidth": 768,
+    "innerHeight": 1024,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 430,
+    "sceneHeight": 1234,
+    "errors": []
+  },
+  {
+    "name": "768-ch-who",
+    "hash": "#who",
+    "innerWidth": 768,
+    "innerHeight": 1024,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 720,
+    "sceneHeight": 1524,
+    "errors": []
+  },
+  {
+    "name": "768-ch-tarot",
+    "hash": "#tarot",
+    "innerWidth": 768,
+    "innerHeight": 1024,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 614,
+    "sceneHeight": 1418,
+    "errors": []
+  }
+]
