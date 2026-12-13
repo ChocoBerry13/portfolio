@@ -346,16 +346,88 @@ function configureDawn(scene, [analysis, npc, route], links) {
     plate.setAttribute('aria-hidden', 'true');
     stage.append(bubble, plate);
   });
+  // 퀘스트 의뢰 창 (사용자 요청 2026-12-14): 아래로 펼치던 설명 카드 대신, 머리 위 퀘스트 표식 → 무대 위 의뢰 창
   const accept = one(stage, '.quest-accept');
+  const panels = all(npc, '[data-panel="npc"]');
+  const cutouts = all(stage, '.dawn-cutout');
+  const qmarkSvg = '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2C9.5 2 3 9.6 3 19c0 11 10.5 17.6 17 27 6.5-9.4 17-16 17-27C37 9.6 30.5 2 20 2z" fill="#f4c64e" stroke="#6b3d10" stroke-width="2.4"/><path d="M20 6.5c-7.6 0-12.6 5.6-12.6 12.6 0 7.8 7 13 12.6 20.2 5.6-7.2 12.6-12.4 12.6-20.2 0-7-5-12.6-12.6-12.6z" fill="#fff3c4" opacity=".55"/><rect x="17" y="9.5" width="6" height="15" rx="3" fill="#7a2c12"/><circle cx="20" cy="30" r="3.4" fill="#7a2c12"/></svg>';
+  const win = node('section', 'dawn-quest-window');
+  win.setAttribute('role', 'dialog');
+  win.setAttribute('aria-label', '인물 의뢰');
+  win.hidden = true;
+  stage.append(win);
+  let openIndex = -1;
+  const narrowQuest = matchMedia('(max-width: 600px)');
+  const compactQuest = matchMedia('(max-width: 1199px), (max-height: 820px)');
+  function closeQuest() {
+    win.hidden = true; openIndex = -1;
+    stage.classList.remove('quest-open', 'quest-open-l', 'quest-open-r');
+    accept.setAttribute('aria-expanded', 'false');
+  }
+  function openQuest(i) {
+    const panel = panels[i];
+    if (!panel) return;
+    cutouts[i] && cutouts[i].click();
+    const head = node('header', 'dqw-head');
+    const mark = node('span', 'dqw-mark'); mark.innerHTML = qmarkSvg;
+    const titles = node('div', 'dqw-titles');
+    titles.append(node('small', '', '신규 NPC 의뢰'), node('h4', '', one(panel, '.npc-name').textContent));
+    head.append(mark, titles);
+    const intro = node('div', 'dqw-sec');
+    intro.append(node('b', 'dqw-label', '개요'), node('p', '', one(panel, '.npc-intro').textContent));
+    const rows = node('div', 'dqw-rows');
+    all(panel, '.field-notes .notes > article').forEach(article => {
+      const row = node('div', 'dqw-row');
+      const label = article.firstElementChild;
+      row.append(node('b', 'dqw-label', label ? label.textContent : ''), node('p', '', [...article.children].slice(1).map(x => x.textContent).join(' ')));
+      rows.append(row);
+    });
+    const note = one(panel, '.portrait-leaf > small');
+    const foot = node('footer', 'dqw-foot');
+    const go = node('button', 'dqw-btn dqw-accept', '수락 · 연계 퀘스트 보기');
+    go.type = 'button';
+    go.onclick = () => { closeQuest(); const tab = all(scene, '[role="tab"]')[2]; if (tab) tab.click(); };
+    const close = node('button', 'dqw-btn dqw-close', '닫기');
+    close.type = 'button';
+    close.onclick = () => { closeQuest(); accept.focus({preventScroll: true}); };
+    foot.append(go, close);
+    win.replaceChildren(head, intro, rows, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot);
+    win.style.cssText = '';
+    win.hidden = false; openIndex = i;
+    if (narrowQuest.matches) stage.after(win);
+    else if (compactQuest.matches) {
+      stage.after(win);
+      const box = win.offsetParent || stage.parentElement;
+      const inset = stage.offsetWidth * .03;
+      win.style.top = (stage.offsetTop + 8) + 'px';
+      win.style.width = Math.round(stage.offsetWidth * .64) + 'px';
+      if (i === 0) win.style.right = (box.clientWidth - stage.offsetLeft - stage.offsetWidth + inset) + 'px';
+      else win.style.left = (stage.offsetLeft + inset) + 'px';
+    } else stage.append(win);
+    stage.classList.add('quest-open');
+    stage.classList.toggle('quest-open-l', i === 1);
+    stage.classList.toggle('quest-open-r', i === 0);
+    accept.setAttribute('aria-expanded', 'true');
+    go.focus({preventScroll: true});
+  }
+  cutouts.forEach((cutout, i) => {
+    const mark = node('button', `dawn-qmark dawn-qmark-${i ? 'r' : 'l'}`);
+    mark.type = 'button';
+    mark.innerHTML = qmarkSvg;
+    mark.setAttribute('aria-label', one(panels[i], '.npc-name').textContent + ' 의뢰 보기');
+    mark.onclick = event => { event.stopPropagation(); openIndex === i ? closeQuest() : openQuest(i); };
+    stage.append(mark);
+    cutout.addEventListener('click', () => { if (openIndex >= 0 && openIndex !== i) setTimeout(() => openQuest(i)); });
+  });
+  win.addEventListener('keydown', event => { if (event.key === 'Escape') { closeQuest(); accept.focus({preventScroll: true}); } });
   accept.setAttribute('role', 'button');
   accept.setAttribute('aria-expanded', 'false');
+  accept.textContent = '의뢰 받기 ›';
   accept.addEventListener('click', event => {
     event.preventDefault();
-    const open = npc.classList.toggle('dawn-accepted');
-    accept.setAttribute('aria-expanded', String(open));
-    accept.textContent = open ? '기획 설명 접기 ‹' : '기획 설명 보기 ›';
-    const card = all(npc, '[data-panel="npc"]').find(item => !item.hidden);
-    if (open && card) card.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block: 'nearest'});
+    if (openIndex >= 0) { closeQuest(); return; }
+    const active = cutouts.findIndex(c => c.classList.contains('active'));
+    openQuest(active < 0 ? 0 : active);
   });
   // 01 NPC 카드 재구성 (사용자 문구 2026-12-14): 보완법 → 역할 한 줄 → 신규 NPC·이름·특징
   const npcTraits = ['건국왕의 오른팔이자 왕궁 실무자', '도시의 주민 · 소문으로 들은 모험가에게 먼저 다가감'];
