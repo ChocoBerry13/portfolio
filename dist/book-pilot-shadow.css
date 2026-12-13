@@ -162,3 +162,25 @@
   .folio[data-work="professional"] .project-detail > small::before { content: "업무 서식 · "; font-family: "BP Hand", cursive; font-size: 17px; color: #4f6b5a; }
   .folio[data-work="professional"] .record-label > strong::before { content: "장부 · "; font-family: "BP Hand", cursive; font-size: 19px; font-weight: 400; color: #4f6b5a; }
 }
+
+/* ===== 3차 2묶음: 타로 창작 → 카드 도감 (2026-12-13 승인) ===== */
+@media (min-width: 901px) {
+  .folio[data-work="tarot"] .fixed {
+    position: relative;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(90, 70, 120, .07) 25px 26px), #fbf8ef !important;
+    border: 1px solid #c7b48c !important;
+    box-shadow: 3px 4px 8px rgba(70, 55, 30, .18) !important;
+    padding-top: 26px !important;
+  }
+  .folio[data-work="tarot"] .fixed::before {
+    content: "CARD CATALOGUE · 카드 도감";
+    position: absolute; top: 4px; right: 14px;
+    font-family: "BP Hand", cursive; font-size: 19px; color: #5d4a78; line-height: 1;
+  }
+  .folio[data-work="tarot"] .record-label > strong::before { content: "도감 · "; font-family: "BP Hand", cursive; font-size: 19px; font-weight: 400; color: #5d4a78; }
+  .folio[data-work="tarot"] .question-note {
+    background: #fffdf5 !important; border: 1px solid #c7b48c !important; border-left: 4px solid #5d4a78 !important;
+  }
+  .folio[data-work="tarot"] .reading-table { background: #f6f1e4 !important; border: 1px dashed #b9a57c !important; }
+  .folio[data-work="tarot"] .reading-table .section-label::before { content: "도감 수록 · "; font-family: "BP Hand", cursive; font-size: 17px; color: #5d4a78; }
+}
