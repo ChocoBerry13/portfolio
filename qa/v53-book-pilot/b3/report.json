@@ -1,20 +1,31 @@
 [
   {
-    "name": "1280-player-mmo",
-    "hash": "#player",
-    "innerWidth": 1280,
-    "innerHeight": 800,
+    "name": "1024-ch-map",
+    "hash": "#map",
+    "innerWidth": 1024,
+    "innerHeight": 768,
     "dpr": 1,
     "overflowX": 0,
     "overflowY": 0,
-    "sceneHeight": 690,
+    "sceneHeight": 658,
     "errors": [
       "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
     ]
   },
   {
-    "name": "1280-ch-philosophy",
-    "hash": "#philosophy",
+    "name": "1280-ch-map",
+    "hash": "#map",
+    "innerWidth": 1280,
+    "innerHeight": 720,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 610,
+    "errors": []
+  },
+  {
+    "name": "1280-ch-map",
+    "hash": "#map",
     "innerWidth": 1280,
     "innerHeight": 800,
     "dpr": 1,
@@ -24,14 +35,25 @@
     "errors": []
   },
   {
-    "name": "1280-ch-dawn",
-    "hash": "#dawn",
-    "innerWidth": 1280,
-    "innerHeight": 800,
+    "name": "1440-ch-map",
+    "hash": "#map",
+    "innerWidth": 1440,
+    "innerHeight": 900,
     "dpr": 1,
     "overflowX": 0,
     "overflowY": 0,
-    "sceneHeight": 690,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1920-ch-map",
+    "hash": "#map",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 925,
     "errors": []
   }
 ]

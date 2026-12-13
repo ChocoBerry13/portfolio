@@ -896,6 +896,13 @@
     html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: 166px !important; min-height: 166px !important; }
   }
 
+  /* 월드맵 쪽지: 요약 두 줄이 한 줄씩 들어가도록 폭 확장 (사용자 지정 문구) */
+  html body.book-v51 #main#main > #map .v51-titleband > .v51-memo { width: 318px !important; }
+  html body.book-v51 #main#main > #map .v51-memo .v51-memo-line { white-space: nowrap; }
+  @media (max-width: 1199px), (max-height: 760px) {
+    html body.book-v51 #main#main > #map .v51-titleband > .v51-memo { width: 272px !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
