@@ -982,17 +982,40 @@
     box-shadow: 0 2px 3px rgba(60, 35, 10, .2); transform: rotate(-1.2deg); text-shadow: none !important; word-break: keep-all;
   }
   html body.book-v51 #main#main > #map .editorial-sticker:nth-child(even) > span { transform: rotate(1deg); }
-  /* 여정의 안내서: 선택 경로만 닳은 종이조각, 나머지는 바탕 글씨 */
+  /* 여정의 안내서 v2: 제목 종이 조각 + 퀘스트 선택 카드 */
   html body.book-v51 #main#main > #map .editorial-map-preview { display: none !important; }
+  html body.book-v51 #main#main > #map .editorial-guide { display: flex !important; flex-direction: column; }
+  html body.book-v51 #main#main > #map .editorial-guide > h2 {
+    align-self: flex-start; margin: 4px 0 6px -6px !important; padding: 8px 22px 8px 16px !important; font-size: 26px !important; font-weight: 900 !important; color: #3a2414 !important;
+    background: #fff6dc; transform: rotate(-1.5deg); filter: drop-shadow(0 3px 3px rgba(60, 35, 10, .3));
+    clip-path: polygon(0 8%, 6% 0, 20% 6%, 38% 1%, 55% 7%, 72% 0, 88% 6%, 100% 2%, 98% 50%, 100% 96%, 84% 100%, 66% 94%, 48% 100%, 30% 95%, 14% 100%, 0 94%, 2% 50%);
+  }
+  html body.book-v51 #main#main > #map .editorial-guide-kicker { color: #8e3a25 !important; font-weight: 800 !important; }
+  html body.book-v51 #main#main > #map .editorial-routes { display: grid !important; gap: 10px !important; margin-top: 6px !important; }
   html body.book-v51 #main#main > #map .editorial-route {
-    background: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; opacity: .82;
+    position: relative; display: grid !important; grid-template-columns: 58px minmax(0, 1fr) !important; align-items: center !important; gap: 12px !important;
+    min-height: 70px; padding: 8px 12px 8px 8px !important; text-align: left;
+    background: linear-gradient(90deg, rgba(90, 58, 28, .08), transparent 40%), #f3e6c6 !important; border: 1.5px solid #b98a5a !important; border-radius: 6px !important;
+    box-shadow: inset 0 0 0 3px #f9f0d8, 0 2px 0 #8e6a40 !important; clip-path: none !important; opacity: .78; transform: none !important; filter: none !important;
+    transition: transform .15s, box-shadow .15s, opacity .15s;
   }
+  html body.book-v51 #main#main > #map .editorial-route > img { display: none !important; }
+  html body.book-v51 #main#main > #map .editorial-route::before {
+    content: ""; width: 58px; height: 54px; border-radius: 4px; background: center / 120% auto no-repeat, #e7d6ae; border: 2px solid #8e6a40; box-shadow: inset 0 0 0 2px #fff6dc;
+  }
+  html body.book-v51 #main#main > #map .editorial-route:nth-child(1)::before { background-image: url("assets/editorial-00-02/region-0-0.webp"); }
+  html body.book-v51 #main#main > #map .editorial-route:nth-child(2)::before { background-image: url("assets/editorial-00-02/region-2-0.webp"); }
+  html body.book-v51 #main#main > #map .editorial-route:nth-child(3)::before { background-image: url("assets/editorial-00-02/region-4-0.webp"); }
+  html body.book-v51 #main#main > #map .editorial-route-words b { display: block; font-size: 15px !important; font-weight: 900 !important; color: #3a2414 !important; }
+  html body.book-v51 #main#main > #map .editorial-route-words small { display: inline-block; margin-top: 3px; padding: 1px 8px; font-size: 11.5px !important; font-weight: 700; color: #6b3f2c !important; background: #fffaf0; border: 1px solid rgba(120, 90, 40, .35); border-radius: 2px 10px 10px 2px; }
+  html body.book-v51 #main#main > #map .editorial-route-status { position: absolute; top: -9px; right: 10px; padding: 1px 8px; font-size: 11px !important; font-weight: 900; color: #fff !important; background: #a8412b; border-radius: 3px; }
+  html body.book-v51 #main#main > #map .editorial-route-status:empty { display: none; }
+  html body.book-v51 #main#main > #map .editorial-route:hover { opacity: .95; }
   html body.book-v51 #main#main > #map .editorial-route[aria-pressed="true"] {
-    opacity: 1; background: #fff3cf !important; transform: rotate(-.8deg); padding: 8px 10px !important;
-    clip-path: polygon(0 6%, 4% 0, 12% 5%, 22% 1%, 34% 6%, 47% 0, 60% 5%, 72% 1%, 84% 6%, 95% 1%, 100% 8%, 98% 40%, 100% 72%, 97% 100%, 85% 95%, 72% 100%, 58% 94%, 44% 100%, 30% 95%, 17% 100%, 5% 95%, 0 100%, 2% 60%) !important;
-    filter: drop-shadow(0 2px 2px rgba(60, 35, 10, .3));
+    opacity: 1; background: linear-gradient(90deg, rgba(214, 170, 60, .18), transparent 50%), #fff6dc !important; border-color: #c08a2a !important;
+    box-shadow: inset 0 0 0 3px #fff6dc, 0 0 0 2px #d9b35a, 0 6px 10px -4px rgba(60, 35, 10, .45) !important; transform: translateY(-2px) !important;
   }
-  html body.book-v51 #main#main > #map .editorial-route[aria-pressed="true"] b { color: #8e3a25 !important; }
+  html body.book-v51 #main#main > #map .editorial-guide-actions { margin-top: 12px !important; display: flex; align-items: center; gap: 10px; }
 
   /* 오른쪽 갈피: 글자 길이에 맞춰 폭 축소 */
   html body.book-v51 > nav.book-index { width: 118px !important; }
@@ -1102,6 +1125,15 @@
     html body.book-v51 #main#main > #identity .editorial-portrait .photo img { max-height: 66px !important; }
     html body.book-v51 #main#main > #identity .editorial-profile > p { margin-top: 4px !important; margin-bottom: 4px !important; }
     html body.book-v51 #main#main > #identity .editorial-experience > * { padding-top: 4px !important; padding-bottom: 4px !important; }
+  }
+
+  @media (max-width: 1199px), (max-height: 760px) {
+    html body.book-v51 #main#main > #map .editorial-guide > h2 { font-size: 20px !important; padding: 5px 16px 5px 12px !important; }
+    html body.book-v51 #main#main > #map .editorial-routes { gap: 7px !important; }
+    html body.book-v51 #main#main > #map .editorial-route { min-height: 0; grid-template-columns: 40px minmax(0, 1fr) !important; gap: 8px !important; padding: 5px 8px 5px 5px !important; }
+    html body.book-v51 #main#main > #map .editorial-route::before { width: 40px; height: 38px; }
+    html body.book-v51 #main#main > #map .editorial-route-words b { font-size: 13px !important; }
+    html body.book-v51 #main#main > #map .editorial-guide-actions { margin-top: 8px !important; }
   }
 
   @media (prefers-reduced-motion: reduce) {
