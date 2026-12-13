@@ -17,7 +17,7 @@
 }
 
 .s03-heading :is(h1,h2) {
-  font-size:clamp(21px,2vw,28px);
+  font-size:clamp(21px,calc(2 * var(--vw, 1vw)),28px);
   margin:0 0 3px;
   line-height:1.25;
   letter-spacing:-.03em;
@@ -950,7 +950,7 @@
 .s03-gallery > img {
   display: block;
   width: 100%;
-  height: min(42dvh,325px);
+  height: min(calc(42 * var(--vh, 1dvh)),325px);
   object-fit: contain;
   border: 1px solid #d5bd98;
   background: #f4e7d0;
@@ -982,7 +982,7 @@
   .s03 .s03-region-title { padding-inline: 12px; }
 }
 @media (min-width: 1000px) and (max-height: 760px) {
-  #works.s03 .s03-cover img { height: min(8.1vw,103px); }
+  #works.s03 .s03-cover img { height: min(calc(8.1 * var(--vw, 1vw)),103px); }
   #works.s03 .s03-extra-cover img { height: 163px; }
 }
 @media (max-width: 260px) {

@@ -1,11 +1,11 @@
 /* Stage 1: shared geometry, preserve genre-specific internal layouts. */
 html[data-v44-current] #main{width:min(100%,1440px);max-width:none;margin-inline:auto}
-html:not(.fixed-stage) #main > section[data-v44]{box-sizing:border-box;width:100%;max-width:none;margin-inline:0;padding:clamp(24px,3vw,44px) clamp(18px,4vw,64px) 40px;min-height:calc(100svh - var(--v45-head,64px) - var(--v45-foot,76px));height:auto;overflow:visible;scroll-margin-top:var(--v45-head,64px)}
+html:not(.fixed-stage) #main > section[data-v44]{box-sizing:border-box;width:100%;max-width:none;margin-inline:0;padding:clamp(24px,calc(3 * var(--vw, 1vw)),44px) clamp(18px,calc(4 * var(--vw, 1vw)),64px) 40px;min-height:calc(calc(100 * var(--vh, 1svh)) - var(--v45-head,64px) - var(--v45-foot,76px));height:auto;overflow:visible;scroll-margin-top:var(--v45-head,64px)}
 #main > section[data-v44] > :is(.page,.scene-head,.head,.who-head,.map-head,.identity-layout,.thoughts,.hub-groups,.who-grid,.clue-grid,.catslayout,.dungeon-main,.library,.game-grid,.work-grid,.social-grid,.cat-grid,.questpath,.questdetail,.vn){width:100%;max-width:none;min-width:0;margin-inline:0;box-sizing:border-box}
 #main > section[data-v44] > *{min-width:0}
 #main > section[data-v44] .page{height:auto;overflow:visible}
 #main > section[data-v44] :is(h1,h2){text-wrap:balance;overflow-wrap:break-word}
-#main > section[data-v44] :is(.scene-head,.head,.who-head,.page > header) :is(h1,h2){font-size:clamp(28px,3vw,42px);line-height:1.24}
+#main > section[data-v44] :is(.scene-head,.head,.who-head,.page > header) :is(h1,h2){font-size:clamp(28px,calc(3 * var(--vw, 1vw)),42px);line-height:1.24}
 #main > .stage-current > :is(.scene-head,.map-head,.head,.intro,.who-head){animation:none}
 @media(max-width:600px){html:not(.fixed-stage) #main > section[data-v44]{padding:24px 18px 32px;min-height:auto}}
 @media(prefers-reduced-motion:reduce){#main *, .v45-journey *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -26,7 +26,7 @@ html:not(.fixed-stage) #main > section[data-v44]{box-sizing:border-box;width:100
 
 /* Stage 2: preserve original copy, improve reading hierarchy. */
 #identity .skill-row{display:flex;align-items:center;gap:16px;min-width:0}
-#identity .skill-row .skill-illustration{width:clamp(64px,8vw,110px);height:clamp(64px,8vw,110px);object-fit:contain;flex:none}
+#identity .skill-row .skill-illustration{width:clamp(64px,calc(8 * var(--vw, 1vw)),110px);height:clamp(64px,calc(8 * var(--vw, 1vw)),110px);object-fit:contain;flex:none}
 #identity .identity-nav .topic{position:relative;padding-right:24px}
 #identity .expand-mark{position:absolute;right:6px;top:5px;color:#a95743;font-weight:bold}
 #identity .topic[aria-expanded=true] .expand-mark{transform:rotate(45deg)}

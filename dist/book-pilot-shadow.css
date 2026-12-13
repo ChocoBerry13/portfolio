@@ -442,7 +442,7 @@
 }
 @media (min-width: 901px) and (min-height: 821px) {
   /* 서가 안내도로 왼쪽 면이 길어진 만큼 오른쪽 표지·대출 카드 그림을 키워 높이 맞춤 */
-  .folio[data-work="archive"] .shelf .book-cover img { max-height: none !important; height: clamp(110px, calc(100vh - 740px), 170px) !important; width: 100% !important; object-fit: cover !important; }
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: none !important; height: clamp(110px, calc(calc(100 * var(--vh, 1vh)) - 740px), 170px) !important; width: 100% !important; object-fit: cover !important; }
   .folio[data-work="archive"] .record-content .book-detail .reading-book { grid-template-columns: 150px minmax(0, 1fr) !important; }
   .folio[data-work="archive"] .record-content .book-detail .reading-book > img { width: 150px !important; height: 92px !important; }
 }

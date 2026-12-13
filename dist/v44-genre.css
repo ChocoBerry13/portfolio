@@ -4,7 +4,7 @@
 #main > .v44-map .atlas .region .ribbon:hover, #main > .v44-map .atlas .region .ribbon:focus-visible { transform:rotate(-2deg) }
 #main > .v44-map .atlas .region-icon, #main > .v44-map .atlas .landmark { gap:1px }
 #main > .v44-map .atlas .landmarks { align-items:start }
-#main > .v44-map .atlas .region-icon img, #main > .v44-map .atlas .landmark img { width:clamp(67px,7.7vw,112px);height:clamp(67px,7.7vw,112px) }
+#main > .v44-map .atlas .region-icon img, #main > .v44-map .atlas .landmark img { width:clamp(67px,calc(7.7 * var(--vw, 1vw)),112px);height:clamp(67px,calc(7.7 * var(--vw, 1vw)),112px) }
 @media(min-width:901px) { #main > .v44-map .atlas .r-identity { top:6% }
 #main > .v44-map .atlas .r-philosophy { top:7% }
 #main > .v44-map .atlas .r-works { top:4% }
@@ -13,10 +13,10 @@
 #main > .v44-map .atlas .r-player { top:54% }
 #main > .v44-map .atlas .r-archive { top:53% }
 #main > .v44-map .atlas .region-icon>span, #main > .v44-map .atlas .landmark>span { font-size:11px;padding:3px 6px } }
-@media(min-width:901px) and (max-height:830px) { #main > .v44-map .atlas .region-icon img, #main > .v44-map .atlas .landmark img { height:clamp(46px,9.8vh,78px);width:clamp(46px,9.8vh,78px) }
+@media(min-width:901px) and (max-height:830px) { #main > .v44-map .atlas .region-icon img, #main > .v44-map .atlas .landmark img { height:clamp(46px,calc(9.8 * var(--vh, 1vh)),78px);width:clamp(46px,calc(9.8 * var(--vh, 1vh)),78px) }
 #main > .v44-map .atlas .region .ribbon { padding:5px 15px 8px }
 #main > .v44-map .atlas .region-icon>span, #main > .v44-map .atlas .landmark>span { font-size:10px;padding:2px 4px } }
-@media(max-width:900px) { #main > .v44-map .atlas .region-icon img, #main > .v44-map .atlas .landmark img { width:clamp(53px,16vw,84px);height:clamp(53px,16vw,84px) } }
+@media(max-width:900px) { #main > .v44-map .atlas .region-icon img, #main > .v44-map .atlas .landmark img { width:clamp(53px,calc(16 * var(--vw, 1vw)),84px);height:clamp(53px,calc(16 * var(--vw, 1vw)),84px) } }
 #main > #philosophy .thought-2 .thought-media img { object-fit:cover;object-position:50% 50% }
 @media(prefers-reduced-motion:reduce) { #main > .v44-map .atlas .region .ribbon { transition:none;transform:none!important } }
 
@@ -24,8 +24,8 @@
 #main > #works .work.fan .art img:first-child { object-fit:cover }
 #main > #works .work.fan .art .sticker { position:absolute;width:33%;height:auto;right:6px;bottom:5px;object-fit:contain;transform-origin:bottom center;transition:transform .24s }
 #main > #works .work.fan:hover .sticker, #main > #works .work.fan:focus-visible .sticker { transform:rotate(-5deg) translateY(-3px) }
-#main > .who-stage .dawn-subtitle { font-size:clamp(13px,1.25vw,18px);font-weight:800;line-height:1.3;margin:0 0 5px }
-#main > #works .work.fan h2 { font-size:clamp(19px,2vw,27px) }
+#main > .who-stage .dawn-subtitle { font-size:clamp(13px,calc(1.25 * var(--vw, 1vw)),18px);font-weight:800;line-height:1.3;margin:0 0 5px }
+#main > #works .work.fan h2 { font-size:clamp(19px,calc(2 * var(--vw, 1vw)),27px) }
 #main > #who .right-copy { align-content:start }
 #main > .who-stage .investigation-note { border:1px solid #d7bea2;background:#fff9ed;box-shadow:2px 3px 0 #e7d9c5;padding:10px 13px;position:relative;border-radius:3px }
 #main > .who-stage .clue-label { display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#a95743 }
@@ -34,7 +34,7 @@
 #main > #who .reveal-note { border:0;padding:5px 0;margin:0;font-size:13px }
 #main > .who-stage .investigation-note .emotion-reply { font-size:11px }
 #main > .who-stage .role-evidence { display:flex;gap:15px;align-items:center;margin-top:6px }
-#main > .who-stage .role-evidence .number { flex:none;font-size:clamp(23px,2.2vw,32px);line-height:1.2 }
+#main > .who-stage .role-evidence .number { flex:none;font-size:clamp(23px,calc(2.2 * var(--vw, 1vw)),32px);line-height:1.2 }
 #main > .who-stage .role-evidence .number small { display:block;color:#76685b;font-size:11px;letter-spacing:0 }
 #main > .who-stage .role-tags { display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px;font-weight:600 }
 #main > .who-stage .role-tags span { border-bottom:1px dotted #d9c3a7;padding:3px 0 }
@@ -94,7 +94,7 @@
 #main > #who .role-evidence { gap:8px;margin-top:3px }
 #main > #who .role-tags span { padding:1px 0 }
 #main > #who .investigation-note { padding:5px 9px }
-#main > #who .claim { font-size:clamp(21px,2.1vw,29px) }
+#main > #who .claim { font-size:clamp(21px,calc(2.1 * var(--vw, 1vw)),29px) }
 #main > #who .who-head, #main > #who-design .who-head { margin-bottom:3px }
 #main > #who .vn-screen { max-height:220px }
 #main > #who-design .clue-figure img { max-height:180px }
@@ -122,9 +122,9 @@
 #main > .cd-scene .improvements img { max-height:100px;object-fit:cover }
 #main > .cd-scene .improvements button { min-width:0 }
 #main > .cd-scene .improvements b { font-size:12px }
-#main > .cd-scene .bigplay { max-height:42vh }
-#main > #dawn .head h1 { font-size:clamp(23px,3vw,39px) }
-#main > .cd-scene .vn { height:clamp(245px,40vh,380px);overflow:hidden }
+#main > .cd-scene .bigplay { max-height:calc(42 * var(--vh, 1vh)) }
+#main > #dawn .head h1 { font-size:clamp(23px,calc(3 * var(--vw, 1vw)),39px) }
+#main > .cd-scene .vn { height:clamp(245px,calc(40 * var(--vh, 1vh)),380px);overflow:hidden }
 #main > .cd-scene .standing { height:86%;bottom:2%;width:32% }
 #main > .cd-scene .vntag { background:url(assets/ribbon-refined.svg) center/100% 100% no-repeat;border:0;padding:10px 23px 14px;font-size:12px }
 #main > .cd-scene .dialogue { width:auto;min-height:0;max-width:35%;top:22%;bottom:auto;left:24%;right:auto;background:#fff8e8;color:#3e3027;border:1px solid #b18b65;border-radius:14px 14px 14px 3px;padding:9px 13px;box-shadow:2px 3px 0 #b2947466;text-align:left;transform-origin:bottom left }
@@ -132,7 +132,7 @@
 #main > .cd-scene .dialogue:after { content:"";position:absolute;left:-9px;bottom:8px;width:12px;height:12px;background:#fff8e8;border-left:1px solid #b18b65;border-bottom:1px solid #b18b65;transform:rotate(45deg) }
 #main > .cd-scene .dialogue[data-side=right]:after { left:auto;right:-9px;transform:rotate(225deg) }
 #main > .cd-scene .dialogue b { color:#a95743;font-size:11px;margin:0 }
-#main > .cd-scene .dialogue span { font-size:clamp(12px,1.25vw,17px);line-height:1.45 }
+#main > .cd-scene .dialogue span { font-size:clamp(12px,calc(1.25 * var(--vw, 1vw)),17px);line-height:1.45 }
 #main > .cd-scene .dialogue small { font-size:10px;color:#816147 }
 #main > .cd-scene .character-scroll { position:relative;margin:7px auto 0;width:min(100%,950px);padding:8px 24px;text-align:center;background:linear-gradient(90deg,#dfc39c 0,#f8ebd1 4%,#fff7e5 50%,#f8ebd1 96%,#dfc39c 100%);border-top:1px solid #b89a73;border-bottom:1px solid #b89a73;border-radius:5px;box-shadow:0 2px 3px #b99a7033;transform-origin:center top }
 #main > .cd-scene .scroll-title { display:block;color:#795238;font-size:14px;font-weight:800 }
@@ -151,13 +151,13 @@
 #main > .cd-scene .quest-rewards b { font-size:13px;color:#795138 }
 #main > .cd-scene .quest-rewards p { font-size:13px;margin:3px 0;line-height:1.4 }
 @keyframes journeyRise { from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none} }
-@media(min-width:1000px) and (max-height:790px) { #main > .cd-scene .vn { height:36vh }
+@media(min-width:1000px) and (max-height:790px) { #main > .cd-scene .vn { height:calc(36 * var(--vh, 1vh)) }
 #main > .cd-scene .character-scroll { padding:5px 15px }
 #main > .cd-scene .character-scroll p { font-size:12px }
 #main > .cd-scene .play-journey { margin:6px 0 }
 #main > .cd-scene .improvements img { max-height:75px }
 #main > .cd-scene .contribution-map { margin:5px 0 }
-#main > .cd-scene .bigplay { max-height:35vh } }
+#main > .cd-scene .bigplay { max-height:calc(35 * var(--vh, 1vh)) } }
 @media(max-width:999px) { #main > .cd-scene .vn { height:390px }
 #main > .cd-scene .standing { height:66%;bottom:12%;width:49% }
 #main > .cd-scene .standing.left { left:-1% }

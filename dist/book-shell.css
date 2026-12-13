@@ -1,11 +1,11 @@
 /* V5.1 C12: load AFTER every existing style. Production adapter for the historical
    direct-body #main / .book-index / .journey structure. Do not add to other DOMs blindly. */
 html body.book-study.book-v51.v51-shell-repair {
-  --shell-max:1920px; --shell-margin:max(12px,calc((100vw - var(--shell-max))/2));
-  --shell-rail:clamp(138px,9vw,174px); --shell-insert:8px;
+  --shell-max:1920px; --shell-margin:max(12px,calc((calc(100 * var(--vw, 1vw)) - var(--shell-max))/2));
+  --shell-rail:clamp(138px,calc(9 * var(--vw, 1vw)),174px); --shell-insert:8px;
   --shell-edge-x:24px; --shell-edge-top:14px; --shell-edge-bottom:19px;
-  --shell-safe:clamp(15px,1.5vw,28px); --shell-in:calc(var(--shell-edge-x) + var(--shell-safe));
-  box-sizing:border-box; width:100%; max-width:none!important; height:auto!important; min-height:100dvh!important;
+  --shell-safe:clamp(15px,calc(1.5 * var(--vw, 1vw)),28px); --shell-in:calc(var(--shell-edge-x) + var(--shell-safe));
+  box-sizing:border-box; width:100%; max-width:none!important; height:auto!important; min-height:calc(100 * var(--vh, 1dvh))!important;
   margin:0!important; padding:0 var(--shell-margin) 6px!important;
   display:grid!important; grid-template-columns:minmax(0,1fr) var(--shell-rail)!important;
   grid-template-rows:auto minmax(min-content,1fr) auto!important; gap:0!important;
@@ -42,7 +42,7 @@ html body.book-study.book-v51.v51-shell-repair > .book-index {
   grid-column: 2;
   grid-row: 1 / -1;
   position: fixed !important;
-  inset: clamp(16px,calc((100svh - 450px)/2),240px) var(--shell-margin) auto auto !important;
+  inset: clamp(16px,calc((calc(100 * var(--vh, 1svh)) - 450px)/2),240px) var(--shell-margin) auto auto !important;
   width: calc(var(--shell-rail) + var(--shell-insert)) !important;
   min-width: 0;
   max-width: none !important;
@@ -67,7 +67,7 @@ html body.book-study.book-v51.v51-shell-repair > .journey {
 }
 .v51-shell-repair > .journey :is(#prev,#next,.compass){
   box-sizing:border-box; min-width:0!important; min-height:44px!important;max-width:100%!important;
-  width:clamp(124px,13vw,182px);display:flex!important;align-items:center!important;justify-content:center!important;
+  width:clamp(124px,calc(13 * var(--vw, 1vw)),182px);display:flex!important;align-items:center!important;justify-content:center!important;
   border:0!important;border-radius:0!important;background:var(--nav-art) center/100% 100% no-repeat!important;
   padding:6px 14px 6px 40px!important;box-shadow:none!important;line-height:1.25;text-align:center!important;
   color:#624731!important;white-space:normal;word-break:keep-all;overflow-wrap:break-word; text-decoration:none;
@@ -81,7 +81,7 @@ html body.book-study.book-v51.v51-shell-repair > .journey {
 .v51-shell-repair > .journey .journey-side::before{display:none!important;content:none!important}
 .v51-shell-repair > .journey .compass img[alt=""]{display:none!important}
 .v51-shell-repair > .journey .journey-side > span{position:absolute!important;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.v51-shell-repair > .journey .journey-side > b{font-size:clamp(12px,1vw,15px);color:inherit!important;max-width:100%;line-height:1.25}
+.v51-shell-repair > .journey .journey-side > b{font-size:clamp(12px,calc(1 * var(--vw, 1vw)),15px);color:inherit!important;max-width:100%;line-height:1.25}
 .v51-shell-repair > .journey .nav-mid{display:grid;justify-items:center;gap:2px;min-width:0}
 .v51-shell-repair > .journey :is(#prev,#next):is(:disabled,[aria-disabled=true]){opacity:.42}
 .v51-shell-repair > .journey :is(button,a):focus-visible{outline:2px solid #824b35;outline-offset:2px}
@@ -92,13 +92,13 @@ html body.book-study.book-v51.v51-shell-repair #main .v51-titleband{
 }
 html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > .book-ribbon{
   background:url('assets/book51/ribbon.png') center/100% 100% no-repeat!important;
-  width:100%!important;max-width:none!important;min-width:0;min-height:clamp(58px,6.8vh,76px)!important;
+  width:100%!important;max-width:none!important;min-width:0;min-height:clamp(58px,calc(6.8 * var(--vh, 1vh)),76px)!important;
   padding:9px 17% 13px!important;justify-content:center!important;align-items:center!important;text-align:center!important;
   color:#fff7e8!important;line-height:1.2!important;gap:8px;overflow:visible;
 }
 .v51-shell-repair #main .v51-titleband > .book-ribbon :is(.book-chapter-no,.book-chapter-title){color:#fff7e8!important;word-break:keep-all}
 html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > .v51-memo{
-  min-width:0;width:100%;min-height:clamp(58px,6.8vh,76px);padding:12px 10% 9px!important;
+  min-width:0;width:100%;min-height:clamp(58px,calc(6.8 * var(--vh, 1vh)),76px);padding:12px 10% 9px!important;
   align-items:center;justify-content:center;text-align:center;
 }
 @media (max-width:900px){
@@ -123,7 +123,7 @@ html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > .v51-memo{
  .v51-shell-repair > .top .book-mobile-subpages[hidden]{display:none!important}
 }
 @media(min-width:901px) and (max-height:1100px){
- .v51-shell-repair #map .editorial-atlas{max-height:clamp(360px,calc(100svh - 360px),648px)!important}
+ .v51-shell-repair #map .editorial-atlas{max-height:clamp(360px,calc(calc(100 * var(--vh, 1svh)) - 360px),648px)!important}
 }
 @media(min-width:901px) and (max-height:860px){
  .v51-shell-repair #main .s03-index-art img{max-height:174px;object-fit:contain}
@@ -179,7 +179,7 @@ html body.book-study > .skip:not(:focus){transform:translateY(-180%)!important;t
  html body.book-study.book-v51.v51-shell-repair > .top > div{min-height:32px!important;padding-block:0!important;height:auto!important}
  #main > #dungeon .record-native-hud .game-hud{padding:5px;gap:4px;grid-template-rows:auto auto auto!important;min-height:0!important}
  #main > #dungeon .record-native-hud .game-hud :is(.hud-left,.hud-right,.hud-bottom){padding:4px 7px;gap:2px}
- #main > #dungeon .record-native-hud .game-hud #dungeon-art{height:clamp(166px,23vh,207px)!important;max-height:100%;object-fit:contain!important}
+ #main > #dungeon .record-native-hud .game-hud #dungeon-art{height:clamp(166px,calc(23 * var(--vh, 1vh)),207px)!important;max-height:100%;object-fit:contain!important}
  #main > #dungeon .record-native-hud .loop-caption{padding:4px 7px}
 }
 @media(min-width:901px) and (max-height:820px){
