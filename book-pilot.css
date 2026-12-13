@@ -2511,3 +2511,33 @@ html body.book-v51 #main#main .edition-records .record-nav.bp-turn > button.acti
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%) !important; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15) !important;
 }
 html body.book-v51 #main#main .edition-records .record-nav.bp-turn > button.action:first-child { padding: 6px 2px !important; }
+/* ===== 의뢰 창 3차: 배포 시트(포스타입 rnrndia, @illmok_12) 원본 금장 프레임 조각으로 구성 — 아이디 표기 유지 ===== */
+html body.book-v51 #main#main > #dawn .dawn-quest-window {
+  --qf: url(assets/quest-frame/);
+  border: 0 !important; border-radius: 0 !important; box-shadow: 0 16px 30px -10px rgba(20, 10, 0, .65) !important;
+  padding: 50px 30px 30px !important; overflow: visible !important; margin-top: 30px;
+  background:
+    url(assets/quest-frame/qf-tl.png) left top no-repeat, url(assets/quest-frame/qf-tr.png) right top no-repeat, url(assets/quest-frame/qf-tm.png) left top repeat-x,
+    url(assets/quest-frame/qf-bl.png) left bottom no-repeat, url(assets/quest-frame/qf-br.png) right bottom no-repeat, url(assets/quest-frame/qf-bm.png) left bottom repeat-x,
+    url(assets/quest-frame/qf-l.png) left top repeat-y, url(assets/quest-frame/qf-r.png) right top repeat-y,
+    linear-gradient(#efece6, #e6e1d8) content-box, #ebe7df !important;
+  background-origin: border-box !important; min-width: 330px; min-height: 180px;
+}
+html body.book-v51 #main#main > #dawn .dawn-quest-window::before {
+  content: "" !important; position: absolute !important; top: -26px !important; left: 50% !important; width: 80px !important; height: 72px !important; translate: -50% 0;
+  background: url(assets/quest-frame/mark.png) center top / contain no-repeat !important; border-radius: 0 !important; z-index: 2;
+}
+html body.book-v51 #main#main > #dawn .dawn-quest-window::after {
+  content: "" !important; position: absolute !important; top: -22px !important; right: 14px !important; bottom: auto !important; left: auto !important; width: 59px !important; height: 20px !important; transform: none !important;
+  background: url(assets/quest-frame/qf-credit.png) center / contain no-repeat !important; border-radius: 3px !important;
+}
+html body.book-v51 #main#main > #dawn .dawn-quest-window .dqw-head .dqw-mark { display: none; }
+html body.book-v51 #main#main > #dawn .dawn-quest-window .dqw-head { border-bottom: 1px solid #9a948a !important; margin-top: -26px; padding-bottom: 8px !important; }
+html body.book-v51 #main#main > #dawn .dqw-lv { background: #26231f !important; font-size: 10px !important; }
+html body.book-v51 #main#main > #dawn .dqw-titles h4 { font-size: 18px !important; font-weight: 600 !important; color: #1f1b16 !important; }
+html body.book-v51 #main#main > #dawn .dqw-shot { border: 0 !important; height: 64px; }
+html body.book-v51 #main#main > #dawn .dqw-foot { border-top: 1px solid #9a948a; padding-top: 8px !important; margin-top: 6px; }
+html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { top: 34px !important; }
+@media (min-width: 1200px) and (min-height: 821px) { html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { max-height: calc(100% - 44px) !important; } }
+@media (max-width: 600px) { html body.book-v51 #main#main > #dawn .dawn-quest-window { margin-top: 40px !important; padding: 48px 26px 28px !important; min-width: 0; } }
+html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { margin-top: 0 !important; top: 28px !important; }
