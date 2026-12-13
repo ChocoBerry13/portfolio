@@ -22,6 +22,8 @@ const allStates = [
   { id: 'who-clue', hash: '#who-clue', scene: 'who' },
   { id: 'who-clue-open', hash: '#who-clue', scene: 'who', click: '#who .room-reveal >> 0' },
   { id: 'dawn-a', hash: '#dawn-problems', scene: 'dawn' },
+  { id: 'tarot-core2', hash: '#tarot', scene: 'tarot', pre: '#tarot', real: `(() => { const h=[...document.querySelectorAll('#tarot *')].find(e=>e.shadowRoot); const bs=h.shadowRoot.querySelectorAll('[data-act=question]'); bs[3].click(); const b=bs[0]; const r=b.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height-6]; })()` },
+  { id: 'tarot-core', hash: '#tarot', scene: 'tarot', real: `(() => { const h=[...document.querySelectorAll('#tarot *')].find(e=>e.shadowRoot); const b=h.shadowRoot.querySelector('[data-act=question]'); const r=b.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2]; })()` },
   { id: 'dawn-b', hash: '#dawn-chaicha', scene: 'dawn' },
   { id: 'dawn-b-open', hash: '#dawn-chaicha', scene: 'dawn', click: '#dawn .quest-accept >> 0' },
   { id: 'dawn-c', hash: '#dawn-route', scene: 'dawn' },
@@ -89,6 +91,15 @@ for (const [w, h] of viewports) {
       const [sel, n] = st.click.split(' >> ');
       await evaluate(`document.querySelectorAll(${JSON.stringify(sel)})[${n}]?.click()`);
       await sleep(500);
+    }
+    if (st.real) {
+      const pt = await evaluate(st.real);
+      if (pt) {
+        await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pt[0], y: pt[1] });
+        await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt[0], y: pt[1], button: 'left', clickCount: 1 });
+        await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt[0], y: pt[1], button: 'left', clickCount: 1 });
+        for (const [k, ms] of [[0, 30], [1, 120], [2, 300], [3, 700]]) { await sleep(ms); const fr = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); writeFileSync(join(out, `${w}-${st.id}-f${k}.jpg`), Buffer.from(fr.result.data, 'base64')); }
+      }
     }
     const info = await evaluate(`(() => {
       const s = document.getElementById(${JSON.stringify(st.scene)});
