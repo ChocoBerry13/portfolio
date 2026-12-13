@@ -486,23 +486,95 @@
     background: repeating-linear-gradient(90deg, rgba(236, 214, 160, .95) 0 8px, rgba(230, 205, 150, .95) 8px 9px) !important;
   }
 
-  /* B. 장 리본: 기존 이미지 유지, 미세 기울기 + 끝단 가위 자국 */
+  /* B. 장 리본 → 마스킹테이프 제목(3안, 1.5배). 폭은 제목 길이에 맞춤 (2026-12-13 승인) */
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband { position: relative; align-items: center !important; }
   html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .book-ribbon {
-    transform: rotate(-1deg);
-    transform-origin: 30% 50%;
-    filter: drop-shadow(1px 3px 2px rgba(90, 50, 30, .25));
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 10px, rgba(255, 255, 255, .18) 10px 11px),
+      rgba(226, 200, 140, .9) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    justify-self: start !important;
+    display: inline-flex !important;
+    align-items: baseline !important;
+    gap: 12px !important;
+    padding: 6px 36px 4px 30px !important;
+    clip-path: polygon(0 6%, 2% 0, 4% 9%, 6% 1%, 94% 0, 96% 8%, 98% 0, 100% 7%, 99% 50%, 100% 93%, 98% 100%, 96% 92%, 94% 100%, 6% 99%, 4% 91%, 2% 100%, 0 94%, 1% 50%);
+    transform: rotate(-2deg);
+    box-shadow: none !important;
+    filter: drop-shadow(0 2px 1px rgba(90, 60, 30, .18));
   }
-  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .book-ribbon::after {
-    content: "";
-    position: absolute;
-    right: 9%;
-    top: 18%;
-    width: 18px;
-    height: 64%;
-    border-left: 2px dashed rgba(255, 245, 230, .55);
-    pointer-events: none;
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .book-ribbon::after { display: none !important; }
+  html body.book-v51 #main > :is(#works, #dungeon) .book-ribbon .book-chapter-no {
+    color: #a8412b !important;
+    font-family: "BP Hand", cursive !important;
+    font-size: 36px !important;
+    font-weight: 400 !important;
+  }
+  html body.book-v51 #main > :is(#works, #dungeon) .book-ribbon .book-chapter-no::after { content: none !important; display: none !important; }
+  html body.book-v51 #main > :is(#works, #dungeon) .book-ribbon .book-chapter-title {
+    color: #4a3326 !important;
+    font-family: "BP Hand", cursive !important;
+    font-size: 56px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    text-shadow: none !important;
   }
 
+  /* 노란 강조 메모 → 3:2 두 줄 쪽지. 리본 줄 오른쪽 끝, 아래 빈 공간에 걸침(줄 높이 불변) */
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .v51-memo {
+    position: absolute !important;
+    right: 6px;
+    top: -14px;
+    z-index: 6;
+    width: 204px !important;
+    height: 136px !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 16px 16px 12px !important;
+    background: linear-gradient(170deg, #fbeea0, #f3dd78) !important;
+    border: 0 !important;
+    box-shadow: 2px 5px 8px rgba(90, 70, 30, .28) !important;
+    transform: rotate(2deg) !important;
+    text-align: left !important;
+  }
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .v51-memo::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -9px; left: 50%;
+    width: 74px; height: 20px;
+    margin-left: -37px;
+    background: rgba(226, 200, 140, .85) !important;
+    transform: rotate(-3deg);
+  }
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-memo .v51-memo-kicker {
+    display: block !important;
+    font-family: "BP Hand", cursive;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    color: #a8412b !important;
+    line-height: 1 !important;
+  }
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-memo strong {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    color: #3f2c20 !important;
+    word-break: keep-all;
+  }
+  /* 쪽지에 가려지는 오른쪽 작은 표기는 쪽지 왼쪽으로 이동 */
+  html body.book-v51 #main > #works.s03 > .s03-heading { padding-right: 232px !important; }
+  html body.book-v51 #main > #dungeon .record-side > .record-label { padding-right: 222px !important; }
+  /* 던전밥은 기록 탭이 쪽지 바로 아래라 본문을 한 줄 내림 */
+  html body.book-v51 #main > #dungeon > .edition-records { margin-top: 26px !important; }
   /* C. 우측 갈피: 높이·색이 조금씩 다른 색인 탭, 현재 장만 더 돌출 (시범 2장을 보고 있을 때만) */
   html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab {
     transition: transform .2s ease;

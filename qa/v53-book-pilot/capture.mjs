@@ -64,6 +64,7 @@ for (const [w, h] of viewports) {
     logs.length = 0;
     await send('Page.navigate', { url: base + '?cap=' + Date.now() + st.hash });
     await sleep(Number(process.env.WAIT || 2200));
+    if (process.env.INJECT_CSS) { const css = (await import('node:fs')).readFileSync(process.env.INJECT_CSS, 'utf8'); await evaluate(`(() => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(css)}; document.head.append(s); })()`); await sleep(500); }
     if (st.js) { await evaluate(st.js); await sleep(600); }
     if (st.click) {
       const [sel, n] = st.click.split(' >> ');

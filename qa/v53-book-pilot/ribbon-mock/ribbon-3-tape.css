@@ -1,0 +1,33 @@
+/* 시안 3안: 마스킹테이프 제목 (캡처 주입용, dist 미반영) */
+html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband { align-items: center !important; }
+html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .book-ribbon {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .0) 0 10px, rgba(255, 255, 255, .18) 10px 11px),
+    rgba(226, 200, 140, .88) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  justify-self: start !important;
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 10px !important;
+  padding: 6px 30px 4px 26px !important;
+  clip-path: polygon(0 6%, 2% 0, 4% 9%, 6% 1%, 94% 0, 96% 8%, 98% 0, 100% 7%, 99% 50%, 100% 93%, 98% 100%, 96% 92%, 94% 100%, 6% 99%, 4% 91%, 2% 100%, 0 94%, 1% 50%);
+  transform: rotate(-2deg) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 1px rgba(90, 60, 30, .18));
+}
+html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .book-ribbon::after { display: none !important; }
+html body.book-v51 #main > :is(#works, #dungeon) .book-ribbon .book-chapter-no {
+  color: #a8412b !important;
+  font-family: "BP Hand", cursive !important;
+  font-size: 24px !important; font-weight: 400 !important;
+}
+html body.book-v51 #main > :is(#works, #dungeon) .book-ribbon .book-chapter-no::after { content: none !important; display: none !important; }
+html body.book-v51 #main > :is(#works, #dungeon) .book-ribbon .book-chapter-title {
+  color: #4a3326 !important;
+  font-family: "BP Hand", cursive !important;
+  font-size: 38px !important; font-weight: 400 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+  text-shadow: none !important;
+}

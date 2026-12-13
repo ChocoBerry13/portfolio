@@ -1,0 +1,24 @@
+[
+  {
+    "name": "1440-works",
+    "hash": "#works",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 778,
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
+    ]
+  },
+  {
+    "name": "1440-dungeon",
+    "hash": "#dungeon",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 778,
+    "errors": []
+  }
+]
