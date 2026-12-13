@@ -13,8 +13,30 @@
     ]
   },
   {
+    "name": "1024-ch-who",
+    "hash": "#who",
+    "innerWidth": 1024,
+    "innerHeight": 768,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 658,
+    "errors": []
+  },
+  {
     "name": "1280-ch-map",
     "hash": "#map",
+    "innerWidth": 1280,
+    "innerHeight": 720,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 610,
+    "errors": []
+  },
+  {
+    "name": "1280-ch-who",
+    "hash": "#who",
     "innerWidth": 1280,
     "innerHeight": 720,
     "dpr": 1,
