@@ -218,7 +218,7 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
         const entries = text.split(' · ');
         // The operating AI and engine rows end with their usage description.
         const usage = index === 0 || index === 2 ? entries.pop() : null;
-        chips.append(...entries.map(entry => make('span', '', entry)));
+        chips.append(...entries.map(entry => { const chip = make('span', '', entry); chip.dataset.tool = entry.toLowerCase().replace(/[^a-z0-9]+/g, '-'); return chip; }));
         tool.append(heading, chips);
         if (usage) tool.append(make('p', '', usage));
         tools.append(tool);
