@@ -362,3 +362,38 @@
   .folio[data-work="archive"] .fixed .photo > figcaption::after { left: 212px; background-image: url("assets/feedback-recovery/stage06/meal.webp"); }
   .folio[data-work="archive"] .fixed .photo > figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-size: 11px; text-align: center; }
 }
+/* 기록 보관소: 서가 아래 대출 카드 */
+@media (min-width: 901px) {
+  .folio[data-work="archive"] .record-content .book-detail {
+    position: relative; margin: 12px 0 0 !important; padding: 10px 14px 10px 16px !important;
+    background: repeating-linear-gradient(0deg, transparent 0 21px, rgba(120, 90, 40, .14) 21px 22px), #fbf4dc !important;
+    border: 1px solid #b98a5a !important; border-left: 6px solid #a8412b !important; border-radius: 2px !important; box-shadow: 0 4px 8px -5px rgba(60, 35, 10, .4) !important;
+  }
+  .folio[data-work="archive"] .record-content .book-detail::before {
+    content: ""; position: absolute; top: -9px; left: var(--loan-x, 40px); width: 16px; height: 16px; background: #fbf4dc;
+    border-left: 1px solid #b98a5a; border-top: 1px solid #b98a5a; transform: rotate(45deg);
+  }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book { display: grid !important; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book > img { width: 150px !important; height: 92px !important; object-fit: cover !important; border: 3px solid #fff; box-shadow: 0 2px 4px rgba(60, 35, 10, .3); }
+  .folio[data-work="archive"] .record-content .book-detail small { color: #8e3a25 !important; font-weight: 800; }
+  .folio[data-work="archive"] .record-content .book-detail small::before { content: "대출 카드 · "; }
+}
+@media (min-width: 901px) {
+  .folio[data-work="archive"] .record-content .book-detail { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 12px 8px 14px !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book { grid-template-columns: 112px minmax(0, 1fr) !important; gap: 12px !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book > img { width: 112px !important; height: 70px !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book h3 { margin: 2px 0 0 !important; font-size: 16px !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book p { margin: 0 !important; font-size: 12.5px !important; }
+  .folio[data-work="archive"] .record-content .book-detail > .links { display: flex !important; flex-direction: column !important; gap: 5px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  .folio[data-work="archive"] .record-content .book-detail > .links > * { height: 30px !important; width: 100% !important; justify-content: flex-start !important; }
+  .folio[data-work="archive"] .record-content + .fine, .folio[data-work="archive"] .record-content > .fine { display: none; }
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: 150px; }
+}
+@media (min-width: 901px) and (max-height: 940px) {
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: 110px; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .folio[data-work="archive"] .shelf .book-cover img { max-height: 78px; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book > img { display: none !important; }
+  .folio[data-work="archive"] .record-content .book-detail .reading-book { grid-template-columns: 1fr !important; }
+}
