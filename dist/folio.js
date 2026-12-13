@@ -7,6 +7,7 @@ function bind(scene,setup,index,theme){
  host.className='folio-host';
  const root=host.attachShadow({mode:'open'});
  root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><link rel="stylesheet" href="video-editorial-shadow.css"><link rel="stylesheet" href="book-pilot-shadow.css"><div class="folio">'+layout+'</div>';
+ splitMemoLines(root.querySelector('.memo'));
  section.append(host);
  const activate=setup(root,index);
  root.addEventListener('keydown',event=>{
@@ -36,3 +37,12 @@ import setup0 from './creative-notes.js';
 ['tarot', 'bot', 'story'].forEach((id,i)=>bind(id,setup0,i,'creative-notes'));
 import setup1 from './experience-notes.js';
 ['professional','player','player-social','archive'].forEach((id,i)=>bind(id,setup1,i,'experience-notes'));
+// 강조 쪽지 문구를 의미 단위 두 줄로 나눔(문구 불변, 줄 구분 span만 추가)
+function splitMemoLines(memo){
+ if(!memo)return;
+ const run=()=>{const d=memo.querySelector(':scope > div');if(!d||d.dataset.split)return;
+  const nodes=[...d.childNodes].filter(n=>n.nodeType===3);const text=nodes.map(n=>n.textContent).join('').trim();const words=text.split(/\s+/);if(words.length<2)return;
+  let best=1,score=1e9;for(let i=1;i<words.length;i++){const left=words.slice(0,i).join(' ');const s=Math.abs(left.length-text.length/2)-(/(과|와|을|를|에서|으로|의|·)$/.test(words[i-1])?4:0);if(s<score){score=s;best=i}}
+  d.dataset.split='1';nodes.forEach(n=>n.remove());const a=document.createElement('span'),b=document.createElement('span');a.className=b.className='memo-line';a.textContent=words.slice(0,best).join(' ');b.textContent=words.slice(best).join(' ');d.append(a,' ',b)};
+ new MutationObserver(run).observe(memo,{childList:true,subtree:true});run();
+}

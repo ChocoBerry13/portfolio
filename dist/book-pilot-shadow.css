@@ -46,3 +46,61 @@
 @media (max-width: 600px) {
   .memo-note { max-width: none; transform: none; }
 }
+
+/* 전체 장 확산(2026-12-13 승인): 마스킹테이프 장 제목 + 3:2 강조 쪽지. PC 901px 이상만 */
+@font-face {
+  font-family: "BP Hand";
+  src: url("assets/fonts/Nanum_Pen_Script/NanumPenScript-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@media (min-width: 901px) {
+  .folio .top { position: relative !important; display: block !important; min-height: 74px; border: 0 !important; }
+  .folio .top > .ribbon {
+    display: inline-block !important;
+    width: auto !important; height: auto !important; min-height: 0 !important;
+    margin: 4px 0 0 4px !important;
+    padding: 6px 36px 4px 30px !important;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 10px, rgba(255, 255, 255, .18) 10px 11px),
+      rgba(226, 200, 140, .9) !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    clip-path: polygon(0 6%, 2% 0, 4% 9%, 6% 1%, 94% 0, 96% 8%, 98% 0, 100% 7%, 99% 50%, 100% 93%, 98% 100%, 96% 92%, 94% 100%, 6% 99%, 4% 91%, 2% 100%, 0 94%, 1% 50%);
+    transform: rotate(-2deg);
+    filter: drop-shadow(0 2px 1px rgba(90, 60, 30, .18));
+    color: #4a3326 !important;
+    font-family: "BP Hand", cursive !important;
+    font-size: 50px !important; font-weight: 400 !important; line-height: 1 !important;
+    white-space: nowrap; text-shadow: none !important;
+  }
+  .folio .top > .ribbon::before, .folio .top > .ribbon::after { display: none !important; }
+  .folio .top > .memo {
+    position: absolute !important; right: 6px; top: -38px; z-index: 6;
+    width: 228px !important; height: auto !important; min-height: 136px !important;
+    display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 16px 16px 12px !important;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 40%, rgba(255, 250, 225, .35), transparent 70%),
+      linear-gradient(to top left, rgba(150, 120, 60, .14), transparent 22%),
+      #efdf9e !important;
+    border: 1px solid rgba(170, 140, 70, .25) !important;
+    box-shadow: 1px 3px 4px rgba(90, 70, 30, .18), 6px 9px 10px -8px rgba(90, 70, 30, .35) !important;
+    transform: rotate(2deg);
+    text-align: left !important;
+    color: #3f2c20 !important;
+    font-size: 18px !important; font-weight: 800 !important; line-height: 1.4 !important;
+    word-break: keep-all;
+  }
+  .folio .top > .memo::before {
+    content: ""; position: absolute; top: -9px; left: 50%;
+    width: 74px; height: 20px; margin-left: -37px;
+    background: rgba(226, 200, 140, .85); transform: rotate(-3deg);
+  }
+  .folio .top > .memo small {
+    display: block !important; margin-bottom: 6px;
+    font-size: 15px !important; font-weight: 800 !important; letter-spacing: .02em;
+    color: #8e3a25 !important; line-height: 1 !important;
+  }
+  .folio .top > .memo .memo-line { display: block; }
+  .folio .record-side > :is(.record-label, .tab-preview) { padding-right: 240px !important; }
+}

@@ -22,7 +22,8 @@ const allStates = [
   { id: 'dungeon-cases', hash: '#dungeon-cases', scene: 'dungeon' },
   { id: 'player-social', hash: '#player-social', scene: 'player-social' },
   { id: 'professional', hash: '#professional', scene: 'professional' },
-  { id: 'player-mmo', hash: '#player', scene: 'player', js: `[...document.querySelectorAll('#player *')].find(e => e.shadowRoot).shadowRoot.querySelectorAll('[data-tab]')[1].click()` }
+  { id: 'player-mmo', hash: '#player', scene: 'player', js: `[...document.querySelectorAll('#player *')].find(e => e.shadowRoot).shadowRoot.querySelectorAll('[data-tab]')[1].click()` },
+  ...['map','identity','philosophy','who','cats','dawn','tarot','bot','story','archive'].map(id => ({ id: 'ch-' + id, hash: '#' + id, scene: id })),
 ];
 const states = only ? allStates.filter(s => only.includes(s.id)) : allStates;
 mkdirSync(out, { recursive: true });
