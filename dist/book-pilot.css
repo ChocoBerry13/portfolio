@@ -1058,6 +1058,15 @@
   html body.book-v51 #main#main > #philosophy .s03-index-art, html body.book-v51 #main#main > #cats .polaroid { background: linear-gradient(135deg, #8e6a40 0 9px, transparent 9px) top left / 18px 18px no-repeat, linear-gradient(225deg, #8e6a40 0 9px, transparent 9px) top right / 18px 18px no-repeat, linear-gradient(45deg, #8e6a40 0 9px, transparent 9px) bottom left / 18px 18px no-repeat, linear-gradient(315deg, #8e6a40 0 9px, transparent 9px) bottom right / 18px 18px no-repeat, radial-gradient(rgba(120, 90, 40, .16) 1px, transparent 1.4px) 0 0 / 10px 10px, #f1e5c8 !important; }
   html body.book-v51 #main#main > #philosophy .s03-index-art img, html body.book-v51 #main#main > #cats .polaroid img { background: transparent !important; }
 
+  html body.book-v51 #main#main > #who .fixed > .links { flex-wrap: nowrap !important; }
+  html body.book-v51 #main#main > #who .fixed > .links > :is(a, button) { flex: 1 1 auto !important; min-width: 0 !important; height: 30px !important; padding: 0 7px 0 19px !important; font-size: 12px !important; }
+  html body.book-v51 #main#main > #who .fixed > .links > :is(a, button)::before { left: 6px !important; width: 7px !important; height: 7px !important; margin-top: -3.5px !important; }
+
+  @media (max-width: 1199px) {
+    html body.book-v51 #main#main > #who .fixed > .links { display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px !important; }
+    html body.book-v51 #main#main > #who .fixed > .links > :is(a, button) { height: 26px !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
