@@ -397,3 +397,9 @@
   .folio[data-work="archive"] .record-content .book-detail .reading-book > img { display: none !important; }
   .folio[data-work="archive"] .record-content .book-detail .reading-book { grid-template-columns: 1fr !important; }
 }
+@media (min-width: 901px) {
+  /* 기록 보관소 책 표지: 그림 아래 빈 세로 공간 줄이기 */
+  .folio[data-work="archive"] .shelf [data-act="book"] { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; }
+  .folio[data-work="archive"] .shelf .book-cover { height: auto !important; min-height: 0 !important; flex: 0 0 auto !important; align-content: start !important; gap: 6px !important; padding-bottom: 8px !important; }
+  .folio[data-work="archive"] .shelf .book-cover .cover-ornament { margin: 0 !important; line-height: 1 !important; }
+}
