@@ -1,19 +1,19 @@
-:root{--book-paper:#fffcf6;--book-cover:#e9dfcd;--book-line:#d8c8ae;--book-rust:#a54d3d;--book-ink:#352e28;--book-side:152px;--book-inset:18px;--book-pad:clamp(18px,2.2vw,38px)}
+:root{--book-paper:#fffcf6;--book-cover:#e9dfcd;--book-line:#d8c8ae;--book-rust:#a54d3d;--book-ink:#352e28;--book-side:152px;--book-inset:18px;--book-pad:clamp(18px,calc(2.2 * var(--vw, 1vw)),38px)}
 html{height:100%;scroll-padding:0!important;background:#f3eee4}
-html body.book-study{height:100dvh;min-height:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) var(--book-side);grid-template-rows:auto minmax(0,1fr) auto;column-gap:0;padding:0 var(--book-inset);overflow:hidden;background:#f3eee4;color:var(--book-ink)}
+html body.book-study{height:calc(100 * var(--vh, 1dvh));min-height:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) var(--book-side);grid-template-rows:auto minmax(0,1fr) auto;column-gap:0;padding:0 var(--book-inset);overflow:hidden;background:#f3eee4;color:var(--book-ink)}
 html body.book-study .top{grid-column:1/-1;grid-row:1;position:relative;top:auto;background:transparent;min-height:0;border-bottom:0;z-index:20}
 html body.book-study .top>div{max-width:none;height:43px;padding:0 7px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
 .book-study #position{font-size:12px;color:#796f62;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .book-study .top>div>a:first-child b{font-size:17px}.book-study .top>div>a:last-child{font-size:12px}
 html body.book-study>main{grid-column:1;grid-row:2;position:relative;min-width:0;min-height:0;max-width:none;width:100%;height:100%;margin:0;padding:0!important;border:1px solid var(--book-line);border-left:5px solid #cebda4;border-radius:5px 12px 8px 4px;background:linear-gradient(90deg,#eee5d6 0,#fffcf6 16px,#fffcf6 98%,#f9f2e5 100%);box-shadow:0 3px 0 #e5d8c4,0 6px 0 -1px #f7efdf,0 8px 0 -1px #cdbca3,0 12px 24px #6e563011;overflow:hidden;isolation:isolate}
-html body.book-study main>.polish-stage:not([hidden]){height:100%!important;min-height:0!important;max-height:100%;width:100%;max-width:none;padding:12px var(--book-pad)!important;margin:0!important;gap:clamp(6px,1vh,12px)!important;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d0bda1 transparent;align-content:start;scroll-margin:0;display:flex;flex-direction:column}
+html body.book-study main>.polish-stage:not([hidden]){height:100%!important;min-height:0!important;max-height:100%;width:100%;max-width:none;padding:12px var(--book-pad)!important;margin:0!important;gap:clamp(6px,calc(1 * var(--vh, 1vh)),12px)!important;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d0bda1 transparent;align-content:start;scroll-margin:0;display:flex;flex-direction:column}
 html body.book-study main>.polish-stage[hidden]{display:none!important}
 html body.book-study main>#map.polish-stage:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;}
 /* Ribbon is the highest type level, with real chapter name, not just project classification. */
-html body.book-study main .book-ribbon{display:inline-flex!important;align-items:center;justify-content:flex-start;align-self:flex-start;gap:10px;flex-shrink:0;width:fit-content;max-width:100%;min-width:0;min-height:44px;padding:6px 25px!important;margin:0 0 3px!important;background:url('assets/ribbon-refined.svg') center/100% 100% no-repeat;border:0;color:#65462f;line-height:1.18;font-weight:800;text-align:left;word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(29px,2.55vw,36px)!important;letter-spacing:-.045em;}
+html body.book-study main .book-ribbon{display:inline-flex!important;align-items:center;justify-content:flex-start;align-self:flex-start;gap:10px;flex-shrink:0;width:fit-content;max-width:100%;min-width:0;min-height:44px;padding:6px 25px!important;margin:0 0 3px!important;background:url('assets/ribbon-refined.svg') center/100% 100% no-repeat;border:0;color:#65462f;line-height:1.18;font-weight:800;text-align:left;word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(29px,calc(2.55 * var(--vw, 1vw)),36px)!important;letter-spacing:-.045em;}
 .book-chapter-no{font-size:.62em;letter-spacing:0;color:#875e43;white-space:nowrap;align-self:center}.book-chapter-title{min-width:0;overflow-wrap:anywhere}
-html body.book-study main>.polish-stage :is(.head,.who-head,.scene-head,.heading,.map-head) :is(h1,h2){font-size:clamp(20px,1.9vw,26px)!important;line-height:1.25;letter-spacing:-.035em;margin:3px 0!important;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
-html body.book-study main>#map .map-head h1{font-size:clamp(22px,2vw,28px)!important;line-height:1.28}
+html body.book-study main>.polish-stage :is(.head,.who-head,.scene-head,.heading,.map-head) :is(h1,h2){font-size:clamp(20px,calc(1.9 * var(--vw, 1vw)),26px)!important;line-height:1.25;letter-spacing:-.035em;margin:3px 0!important;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+html body.book-study main>#map .map-head h1{font-size:clamp(22px,calc(2 * var(--vw, 1vw)),28px)!important;line-height:1.28}
 html body.book-study main .book-repeated-title{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
 html body.book-study main>.polish-stage :is(.head,.who-head,.scene-head,.heading) :is(p,.meta,.lead){font-size:14px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
 html body.book-study main>.polish-stage :is(.head,.who-head,.scene-head,.heading){margin-bottom:0;gap:4px;}
@@ -119,13 +119,13 @@ html body.book-study main>#player .bottom-note{min-width:0}
 .book-study .book-subpages a.book-detail-link{padding-left:14px;color:#7f7060}.book-study .book-subpages a.book-detail-link[aria-current=page]{color:#a54d3d}
 .book-study #map .start img{transform:none!important}
 .book-study .book-image-open{display:inline-flex;align-items:center;justify-content:center;min-height:36px;border:1px solid #bfa382;background:#f7eddf;color:#785137;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;margin:3px 0;}
-.book-study #book-image-reader{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #c4ae8f;border-radius:9px;background:#fffcf6;color:#352e28;overflow:hidden;box-shadow:0 10px 40px #32251b33;}
+.book-study #book-image-reader{width:min(920px,calc(calc(100 * var(--vw, 1vw)) - 24px));max-height:calc(calc(100 * var(--vh, 1dvh)) - 24px);padding:0;border:1px solid #c4ae8f;border-radius:9px;background:#fffcf6;color:#352e28;overflow:hidden;box-shadow:0 10px 40px #32251b33;}
 .book-study #book-image-reader::backdrop{background:#2820189c}
 .book-image-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #ded1be;}
 .book-image-head h2{margin:0;font-size:22px;line-height:1.25}.book-image-head p{font-size:12px;margin:3px 0 0;color:#766757}
 #book-image-close{min-width:72px;min-height:44px;border:1px solid #b99d7d;background:#f3e7d3;border-radius:4px;font-weight:700;white-space:nowrap}
-.book-image-body{padding:14px 16px;max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain}
-.book-image-body>img{width:100%;max-height:47vh;object-fit:contain;background:#201b18;border-radius:3px}
+.book-image-body{padding:14px 16px;max-height:calc(calc(100 * var(--vh, 1dvh)) - 120px);overflow:auto;overscroll-behavior:contain}
+.book-image-body>img{width:100%;max-height:calc(47 * var(--vh, 1vh));object-fit:contain;background:#201b18;border-radius:3px}
 .book-image-body section{margin-top:12px;padding:12px 16px;background:#f3ecdf;border-left:3px solid #a54d3d;line-height:1.6;min-height:0}
 .book-image-body h3{font-size:15px;color:#99523e;margin:0 0 4px}.book-image-body p{margin:0 0 6px;font-weight:700}.book-image-body ol{margin:0;padding-inline-start:1.5em}.book-image-body li{padding-left:.25em;margin:4px 0;overflow-wrap:anywhere;word-break:keep-all}.book-image-body small{display:block;color:#77695c;margin-top:8px;line-height:1.5}
 @media(max-width:800px){.book-study .book-image-open{min-height:44px}.book-image-head h2{font-size:20px}.book-image-body{padding:12px}.book-image-body section{padding:10px 12px;font-size:14px}}

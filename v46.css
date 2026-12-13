@@ -1,6 +1,6 @@
 /* V4.6 exhibit controls, illustration treatments and reader layout. */
 .v45-journey :is(.prev,.next) { min-inline-size:44px; }
-#main > #dawn .dawnintro h3 { margin:0; color:#794934; font-size:clamp(13px,1.25vw,17px); }
+#main > #dawn .dawnintro h3 { margin:0; color:#794934; font-size:clamp(13px,calc(1.25 * var(--vw, 1vw)),17px); }
 #main > :is(#dawn,#tarot,#story) :is(.standing,.tarot-card,.cast-person)::after { content:none; }
 #main > #dawn .standing { transition:transform 210ms ease,filter 210ms ease; }
 #main > #dawn.stage-current .standing { animation:none; }
@@ -38,7 +38,7 @@
 #character-note :is(b,span) { display:block; }
 #character-note span { color:#81513e;font-size:.85rem; }
 #character-note p { margin:0; }
-#main > #dawn-quests .questpath { gap:clamp(5px,1.5vw,22px); isolation:isolate; }
+#main > #dawn-quests .questpath { gap:clamp(5px,calc(1.5 * var(--vw, 1vw)),22px); isolation:isolate; }
 #main > #dawn-quests .questpath::before { background:#b87561;left:16.67%;right:16.67%;top:25%;z-index:-1; }
 #main > #dawn-quests .questpoint {
   min-width:0;
@@ -85,12 +85,12 @@
 #main > #story .cast-person { transition:transform 210ms ease; }
 #main > #story .cast-person[aria-pressed=true] { transform:translateY(-5px); }
 #main > #story .cast-person[aria-pressed=true] b { color:#984935; }
-#portfolio-reader .game-log-scroll { max-block-size:48dvh;overflow:auto;border:1px solid var(--line);border-radius:5px; }
+#portfolio-reader .game-log-scroll { max-block-size:calc(48 * var(--vh, 1dvh));overflow:auto;border:1px solid var(--line);border-radius:5px; }
 #portfolio-reader .game-log-scroll th { position:sticky;top:0;background:#fff5e5;z-index:1; }
 #archive .book-visual { aspect-ratio:16/9; }
-#archive .folder-cover { grid-template-columns:clamp(50px,6vw,75px) minmax(0,1fr); }
-#archive .folder-cover img { width:100%;height:clamp(55px,6vw,76px); }
-#archive .note-cover img { width:100%;height:clamp(52px,6vw,68px); }
+#archive .folder-cover { grid-template-columns:clamp(50px,calc(6 * var(--vw, 1vw)),75px) minmax(0,1fr); }
+#archive .folder-cover img { width:100%;height:clamp(55px,calc(6 * var(--vw, 1vw)),76px); }
+#archive .note-cover img { width:100%;height:clamp(52px,calc(6 * var(--vw, 1vw)),68px); }
 #archive .drawer-stack { padding:4px;background:#e8d6bc;border:1px solid #c8ad88;border-radius:4px; }
 #archive .drawer-stack .drawer { border:0;box-shadow:none; }
 @media(max-width:620px) {
@@ -109,7 +109,7 @@
     animation:none!important;transition:none;transform:none;
   }
 }
-#main > #dawn .dawnintro { grid-template-columns:1fr 1fr 1fr;column-gap:clamp(8px,1.6vw,22px);row-gap:5px; }
+#main > #dawn .dawnintro { grid-template-columns:1fr 1fr 1fr;column-gap:clamp(8px,calc(1.6 * var(--vw, 1vw)),22px);row-gap:5px; }
 #main > #dawn .dawnintro h2 { grid-column:1;grid-row:1/3; }
 #main > #dawn .dawnintro h3 { grid-column:2/-1; }
 .v45-journey .journey-side span::before {

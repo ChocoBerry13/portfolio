@@ -81,8 +81,8 @@
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(840px,calc(100vw - 40px));
-  height: calc(100dvh - 24px);
+  width: min(840px,calc(calc(100 * var(--vw, 1vw)) - 40px));
+  height: calc(calc(100 * var(--vh, 1dvh)) - 24px);
   max-width: none;
   max-height: none;
   padding: 0;
@@ -151,7 +151,7 @@ html:has(:is(#identity,#philosophy) dialog.is-scroll[open]) :is(#main,#identity,
 
 @media (max-width: 760px) {
   #identity .rev21-tool:first-child { grid-column: 1 / -1; }
-  #main > :is(#identity,#philosophy) dialog.reader.is-scroll[open] { width: calc(100vw - 12px); height: calc(100dvh - 24px); }
+  #main > :is(#identity,#philosophy) dialog.reader.is-scroll[open] { width: calc(calc(100 * var(--vw, 1vw)) - 12px); height: calc(calc(100 * var(--vh, 1dvh)) - 24px); }
   .is-scroll .rev21-scroll-sheet { margin-inline: 10px; padding: 12px 13px; }
   .is-scroll .rev21-scroll-roll { flex-basis: 27px; }
   .is-scroll .rev21-essay-chapters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }

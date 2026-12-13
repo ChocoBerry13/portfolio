@@ -1,4 +1,4 @@
-:root { --refine-gutter:clamp(18px,4vw,64px); }
+:root { --refine-gutter:clamp(18px,calc(4 * var(--vw, 1vw)),64px); }
 .stage-enabled .v45-journey { padding-inline:calc(max(0px,(100% - 1440px)/2) + var(--refine-gutter)); }
 .stage-enabled .v45-journey nav { grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr); }
 #main > section[data-v44] .doc-chip { min-height:44px; }
@@ -18,7 +18,7 @@
 }
 #works .hub-note > div,.refine-dialog .hub-note > div { display:flex; flex-wrap:wrap; gap:6px 12px; }
 .refine-dialog {
-  width:min(440px,calc(100% - 32px)); max-height:85svh; padding:18px;
+  width:min(440px,calc(100% - 32px)); max-height:calc(85 * var(--vh, 1svh)); padding:18px;
   border:1px solid #b69b7b; border-radius:8px; background:#faf8f1; color:#312c27;
 }
 .refine-dialog::backdrop { background:#27231d88; }
@@ -26,7 +26,7 @@
 #identity .skill-row { position:relative; padding-inline-end:24px; }
 #identity .skill-detail-trigger { position:absolute; inset:0; width:100%; text-align:right; color:#984935; padding-right:5px; }
 #philosophy .thought-media:is(:hover,:focus-visible) { outline:2px solid #a54d3d; outline-offset:2px; }
-#who .dialogue { background:#201a15ed; color:#fffdf7; font-size:clamp(15px,1.2vw,17px); }
+#who .dialogue { background:#201a15ed; color:#fffdf7; font-size:clamp(15px,calc(1.2 * var(--vw, 1vw)),17px); }
 #who .dialogue b { color:#efd2a4; }
 #dungeon .game-hud > #dungeon-art { width:100%; height:230px; object-fit:scale-down; }
 #dungeon .system-duo > .refine-related { border-color:#a54d3d; box-shadow:inset 0 -2px #a54d3d; }
@@ -112,7 +112,7 @@ details[open] .refine-survey-summary { display:none; }
 #main > #philosophy .thoughts .thought .thought-copy { grid-column:2; grid-row:1; }
 #main > #philosophy .thoughts .thought .thought-reveal { grid-column:1/-1; }
 #main > #philosophy .thoughts .thought .thought-media img { height:auto; aspect-ratio:16/10; width:100%; object-fit:contain; }
-#main > #philosophy .thoughts .thought-0 .origin-quote { font-size:clamp(17px,1.65vw,23px); }
+#main > #philosophy .thoughts .thought-0 .origin-quote { font-size:clamp(17px,calc(1.65 * var(--vw, 1vw)),23px); }
 #main > #bot .account[aria-pressed=true] { background:#dbeee3; color:#244b40; border-color:#246852; box-shadow:inset 3px 0 #246852; }
 #main > #bot .account[aria-pressed=true] small { color:#285b4b; }
 #main > #bot .account[aria-pressed=true]::after { color:#246852; }
@@ -236,7 +236,7 @@ body:has(.v45-journey) {
     background: #fbf5e7;
     border: 1px solid #d7c1a4;
     border-radius: 8px;
-    --map-icon-size: clamp(42px,14vw,67px);
+    --map-icon-size: clamp(42px,calc(14 * var(--vw, 1vw)),67px);
   }
   #main > #map .atlas .region {
     position: relative;
@@ -275,13 +275,13 @@ body:has(.v45-journey) {
 .team-handoff > .exhibit-switch { display: none; }
 @media (min-width:1000px) and (min-height:700px) {
   #main > #map {
-    min-height: calc(100dvh - 134px);
+    min-height: calc(calc(100 * var(--vh, 1dvh)) - 134px);
     padding-block: 14px;
   }
   #main > #map .atlas {
-    width: min(100%, 1230px, calc((100dvh - 335px) * 1600 / 650));
+    width: min(100%, 1230px, calc((calc(100 * var(--vh, 1dvh)) - 335px) * 1600 / 650));
   }
-  #main > #map .atlas { --map-icon-size: clamp(54px, 10vh, 104px); }
+  #main > #map .atlas { --map-icon-size: clamp(54px, calc(10 * var(--vh, 1vh)), 104px); }
 }
 @media (max-width:800px) {
   .team-handoff > .exhibit-switch { display: flex; gap: 4px; }
@@ -315,7 +315,7 @@ body:has(.v45-journey) {
     padding: 5px 6px;
   }
   #main > #map .map-head h1 {
-    font-size: clamp(21px,4.5vw,32px);
+    font-size: clamp(21px,calc(4.5 * var(--vw, 1vw)),32px);
     line-height: 1.26;
   }
   #main > #map .map-head .eyebrow { margin-block: 0 5px; }

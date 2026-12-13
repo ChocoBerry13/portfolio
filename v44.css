@@ -23,14 +23,14 @@ small { display:inline; }
 :scope {
   position:absolute;
   inset:0;
-  padding:25px 5.5vw 15px;
+  padding:25px calc(5.5 * var(--vw, 1vw)) 15px;
   background:var(--paper);
   overflow:auto;
   overscroll-behavior:contain}
 :scope:before {
   content:'';
   position:absolute;
-  inset:10px 2.3vw;
+  inset:10px calc(2.3 * var(--vw, 1vw));
   pointer-events:none;
   background:linear-gradient(var(--line),var(--line)) left top/36px 1px no-repeat,linear-gradient(var(--line),var(--line)) left top/1px 36px no-repeat,linear-gradient(var(--line),var(--line)) right bottom/36px 1px no-repeat,linear-gradient(var(--line),var(--line)) right bottom/1px 36px no-repeat}
 .scene-head {
@@ -46,11 +46,11 @@ small { display:inline; }
   text-align:center;
   line-height:1.2}
 .scene-head h2 {
-  font-size:clamp(28px,3.1vw,45px);
+  font-size:clamp(28px,calc(3.1 * var(--vw, 1vw)),45px);
   margin:16px 0 8px;
   letter-spacing:-.045em}
 .scene-head p {
-  font-size:clamp(15px,1.45vw,20px);
+  font-size:clamp(15px,calc(1.45 * var(--vw, 1vw)),20px);
   line-height:1.6;
   color:var(--muted)}
 :scope.v44-map {
@@ -68,7 +68,7 @@ small { display:inline; }
   letter-spacing:.05em;
   margin:0 0 12px}
 :scope.v44-map h1 {
-  font-size:clamp(26px,3.15vw,46px);
+  font-size:clamp(26px,calc(3.15 * var(--vw, 1vw)),46px);
   line-height:1.24;
   letter-spacing:-.05em}
 .map-sub {
@@ -248,7 +248,7 @@ small { display:inline; }
   flex-direction:column;
   gap:7px}
 .metrics strong {
-  font-size:clamp(27px,3.3vw,46px);
+  font-size:clamp(27px,calc(3.3 * var(--vw, 1vw)),46px);
   letter-spacing:-.04em;
   color:var(--accent);
   line-height:1.15}
@@ -484,7 +484,7 @@ small { display:inline; }
   inset:0;
   z-index:6;
   background:#fffdf8;
-  padding:24px 5.5vw;
+  padding:24px calc(5.5 * var(--vw, 1vw));
   display:grid;
   grid-template-rows:auto minmax(0,1fr) auto;
   gap:12px;
@@ -546,9 +546,9 @@ to {
 .identity-content {
   min-height:205px}
 :scope.v44-map h1 {
-  font-size:clamp(26px,2.8vw,40px)}
+  font-size:clamp(26px,calc(2.8 * var(--vw, 1vw)),40px)}
 .atlas {
-  width:min(100%,calc((100dvh - 330px)*1600/650))}
+  width:min(100%,calc((calc(100 * var(--vh, 1dvh)) - 330px)*1600/650))}
 .portrait .photo {
   max-width:210px}
 .metrics {
@@ -559,13 +559,13 @@ to {
 
 @media(max-width:900px) {
   :scope {
-  padding:20px 5vw 20px}
+  padding:20px calc(5 * var(--vw, 1vw)) 20px}
 :scope:before {
-  inset:8px 2vw}
+  inset:8px calc(2 * var(--vw, 1vw))}
 .map-head {
   max-width:600px}
 :scope.v44-map h1 {
-  font-size:clamp(25px,5vw,38px);
+  font-size:clamp(25px,calc(5 * var(--vw, 1vw)),38px);
   line-height:1.3}
 .map-sub {
   display:block;
@@ -647,7 +647,7 @@ to {
   gap:8px;
   padding:5px 0 15px}
 .metrics strong {
-  font-size:clamp(21px,5.3vw,33px)}
+  font-size:clamp(21px,calc(5.3 * var(--vw, 1vw)),33px)}
 .metrics span {
   font-size:12px;
   line-height:1.4}
@@ -716,7 +716,7 @@ to {
   min-height:0;
   overflow:visible}
 .reader {
-  padding:18px 5vw}
+  padding:18px calc(5 * var(--vw, 1vw))}
 .reader-body {
   padding:0 4px 12px}
 .reader-body h2 {
@@ -824,10 +824,10 @@ to {
 .reader {
   position:sticky;
   top:0;
-  height:calc(100dvh - var(--head) - var(--foot));
+  height:calc(calc(100 * var(--vh, 1dvh)) - var(--head) - var(--foot));
   inset:auto}
 .reader {
-  padding:18px 5vw}
+  padding:18px calc(5 * var(--vw, 1vw))}
 }
 
 
@@ -836,7 +836,7 @@ to {
 /* V4.4 chrome is shown only while one of the first three scenes is active. */
 [data-v44-current] .site-head { background:#fffcf6; border-color:#d9c9b5; }
 [data-v44-current] .site-head > div {
-  display:flex; max-width:none; padding:0 4.5vw;
+  display:flex; max-width:none; padding:0 calc(4.5 * var(--vw, 1vw));
   min-height:63px; font-family:'NanumSquare','Malgun Gothic',Arial,sans-serif;
 }
 [data-v44-current] .site-head :is(.chapter-links,.utility), [data-v44-current] .map-return { display:none; }
@@ -850,7 +850,7 @@ to {
 .v44-mapback img { width:28px; height:28px; }
 [data-v44-current="map"] .v44-mapback { visibility:hidden; }
 [data-v44-current] .stage-footer {
-  padding:0 5.5vw; min-height:58px; background:#fffcf6; border-color:#d9c9b5;
+  padding:0 calc(5.5 * var(--vw, 1vw)); min-height:58px; background:#fffcf6; border-color:#d9c9b5;
   font-family:'NanumSquare','Malgun Gothic',Arial,sans-serif;
 }
 [data-v44-current] .stage-footer button { font-size:15px; font-weight:800; color:#a95743; padding:10px 0; }
@@ -862,24 +862,24 @@ to {
   width:min(calc(100% - 4.4rem),1400px); margin-inline:auto;
 }
 .fixed-stage #main > [data-v44] {
-  inset:0; padding:25px 5.5vw 15px; overflow:clip;
+  inset:0; padding:25px calc(5.5 * var(--vw, 1vw)) 15px; overflow:clip;
 }
 .fixed-stage #main > .v44-map { padding-top:20px; }
 .fixed-stage #main > .v44-philosophy .reader { --head:64px; --foot:58px; }
 .fixed-stage #main > .v44-map .atlas {
-  width:min(100%,1230px,calc((100dvh - 338px)*1600/650));
+  width:min(100%,1230px,calc((calc(100 * var(--vh, 1dvh)) - 338px)*1600/650));
   height:auto; aspect-ratio:1600/650;
 }
 @media (max-height:830px) {
   .fixed-stage #main > [data-v44] { padding-top:15px; }
   .fixed-stage #main > .v44-map .atlas {
-    width:min(100%,1230px,calc((100dvh - 360px)*1600/650));
+    width:min(100%,1230px,calc((calc(100 * var(--vh, 1dvh)) - 360px)*1600/650));
     margin-top:10px;
   }
 }
 html:not(.fixed-stage)[data-v44-current] #main { width:100%; margin:0; }
 html:not(.fixed-stage) #main > [data-v44] {
-  position:relative; inset:auto; overflow:visible; min-height:calc(100dvh - 122px);
+  position:relative; inset:auto; overflow:visible; min-height:calc(calc(100 * var(--vh, 1dvh)) - 122px);
 }
 #main > [data-v44] { isolation:isolate; }
 #main > [data-v44] .atlas .ribbon { background:#ead7bc; color:#684b35; padding:8px 16px; font-weight:800; }
@@ -901,20 +901,20 @@ html:not(.fixed-stage) #main > [data-v44] {
   [data-v44-current] .site-head .brand { font-size:17px; }
   [data-v44-current] .site-head .brand span { font-size:12px; }
   [data-v44-current] .v44-position { display:none; }
-  [data-v44-current] .stage-footer { min-height:54px; padding:0 4vw; }
+  [data-v44-current] .stage-footer { min-height:54px; padding:0 calc(4 * var(--vw, 1vw)); }
   [data-v44-current] .stage-footer button { font-size:13px; }
   [data-v44-current] .stage-footer span { font-size:11px; }
-  html:not(.fixed-stage) #main > [data-v44] { min-height:calc(100dvh - 110px); }
+  html:not(.fixed-stage) #main > [data-v44] { min-height:calc(calc(100 * var(--vh, 1dvh)) - 110px); }
   #main > [data-v44] .atlas .ribbon { padding:5px 9px; }
   #main > [data-v44] .reader-body h2 { font-size:25px; }
   #main > .v44-identity .identity-paper { grid-column:1/-1; }
   #main > .v44-map h1 br { display:initial; }
 }
 html:not(.fixed-stage) #main > [data-v44] .reader[open] {
-  position:relative; inset:auto; height:calc(100dvh - 122px); min-height:0;
+  position:relative; inset:auto; height:calc(calc(100 * var(--vh, 1dvh)) - 122px); min-height:0;
 }
 @media (max-width:900px),(orientation:portrait) {
-  html:not(.fixed-stage) #main > [data-v44] .reader[open] { height:calc(100dvh - 110px); }
+  html:not(.fixed-stage) #main > [data-v44] .reader[open] { height:calc(calc(100 * var(--vh, 1dvh)) - 110px); }
 }
 #main > [data-v44] .paper-body .detail b { overflow-wrap:anywhere; }
 #main > :is(.v44-map,.v44-identity,.v44-philosophy) :is(h1,h2)[tabindex="-1"]:focus { outline:none; }
@@ -974,7 +974,7 @@ html:not(.fixed-stage) #main > [data-v44] .reader[open] {
 
 /* V4.4 map refinement sizes apply to all eleven stickers, including grouped works. */
 #main > .v44-map .atlas {
-  --map-icon-size: clamp(76px,9.05vw,130px);
+  --map-icon-size: clamp(76px,calc(9.05 * var(--vw, 1vw)),130px);
 }
 #main > .v44-map :is(.region-icon,.landmark) img {
   width:var(--map-icon-size);
@@ -982,13 +982,13 @@ html:not(.fixed-stage) #main > [data-v44] .reader[open] {
   max-width:none;
 }
 @media (min-width:901px) and (max-height:830px) {
-  #main > .v44-map .atlas { --map-icon-size:clamp(62px,12vh,104px); }
+  #main > .v44-map .atlas { --map-icon-size:clamp(62px,calc(12 * var(--vh, 1vh)),104px); }
   #main > .v44-map .atlas .ribbon { font-size:13px; padding:6px 12px; }
   #main > .v44-map :is(.region-icon span,.atlas .landmark) { font-size:11px; }
   #main > .v44-map .map-sub { margin-top:7px; }
 }
 @media (max-width:900px) {
-  #main > .v44-map .atlas { --map-icon-size:clamp(72px,20vw,112px); }
+  #main > .v44-map .atlas { --map-icon-size:clamp(72px,calc(20 * var(--vw, 1vw)),112px); }
 }
 @media (max-width:430px) {
   #main > .v44-map .region:has(.region-icon) { gap:0; }

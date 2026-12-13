@@ -6,18 +6,18 @@
 #main > .creative-stage button:focus-visible, #main > .creative-stage a:focus-visible { outline:2px solid #ad624a;outline-offset:4px }
 #main > .creative-stage button { border:0;background:none }
 #main > .creative-stage .fine { font-size:11px;color:var(--muted) }
-#main > .creative-stage { display:grid;place-items:center;padding:16px 3vw }
-#main > .creative-stage .page { width:min(100%,1510px);min-height:100%;background:var(--paper);padding:clamp(18px,2.3vw,34px);position:relative;display:flex;flex-direction:column;gap:15px;border:1px solid #e4d9c8 }
+#main > .creative-stage { display:grid;place-items:center;padding:16px calc(3 * var(--vw, 1vw)) }
+#main > .creative-stage .page { width:min(100%,1510px);min-height:100%;background:var(--paper);padding:clamp(18px,calc(2.3 * var(--vw, 1vw)),34px);position:relative;display:flex;flex-direction:column;gap:15px;border:1px solid #e4d9c8 }
 #main > .creative-stage .page:before, #main > .creative-stage .page:after { content:'';position:absolute;width:24px;height:24px;pointer-events:none;border-color:#bc9a77;border-style:solid }
 #main > .creative-stage .page:before { top:8px;left:8px;border-width:1px 0 0 1px }
 #main > .creative-stage .page:after { bottom:8px;right:8px;border-width:0 1px 1px 0 }
 #main > .creative-stage .ribbon { align-self:flex-start;padding:5px 27px;color:#704e35;font-weight:800;background:linear-gradient(180deg,#f4ddbd,#dcb994);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);font-size:13px;letter-spacing:.05em }
 #main > .creative-stage .heading { display:flex;justify-content:space-between;align-items:end;gap:25px;border-bottom:1px solid var(--line);padding-bottom:12px }
-#main > .creative-stage .heading h1 { font-size:clamp(27px,3vw,48px);line-height:1.2;letter-spacing:-.045em;margin:0 0 7px }
+#main > .creative-stage .heading h1 { font-size:clamp(27px,calc(3 * var(--vw, 1vw)),48px);line-height:1.2;letter-spacing:-.045em;margin:0 0 7px }
 #main > .creative-stage .heading p, #main > .creative-stage .meta, #main > .creative-stage p { margin:0;color:var(--muted) }
 #main > .creative-stage .meta { text-align:right;font-size:12px;white-space:nowrap }
 #main > .creative-stage em { font-style:normal;color:var(--accent) }
-#main > .creative-stage h2 { font-size:clamp(19px,1.8vw,28px);line-height:1.35;margin:0;letter-spacing:-.035em }
+#main > .creative-stage h2 { font-size:clamp(19px,calc(1.8 * var(--vw, 1vw)),28px);line-height:1.35;margin:0;letter-spacing:-.035em }
 #main > .creative-stage .section-label { font-size:12px;color:var(--accent);font-weight:800;letter-spacing:.04em;margin-bottom:8px }
 #main > .creative-stage footer { display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid var(--line);padding-top:11px;margin-top:auto;font-size:13px;color:var(--muted) }
 #main > .creative-stage .tarot-layout, #main > .creative-stage .bot-layout, #main > .creative-stage .story-layout { display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;flex:1;align-items:center;min-width:0 }
@@ -37,13 +37,13 @@
 #main > .creative-stage .reading-table { background:radial-gradient(ellipse at 50% 40%,#f8eddb,#ede1cb);padding:21px 22px 14px;border-radius:42% 42% 4px 4px / 6% 6% 4px 4px;position:relative;border:1px solid #d9c3a5 }
 #main > .creative-stage .table-top { display:flex;align-items:end;justify-content:space-between;gap:9px }
 #main > .creative-stage .textlink { color:var(--accent);font-size:12px;text-decoration:underline;text-underline-offset:4px;padding:5px 0 }
-#main > .creative-stage .cards { display:flex;gap:clamp(10px,2vw,26px);align-items:start;justify-content:center;margin:18px 0 12px;perspective:900px }
+#main > .creative-stage .cards { display:flex;gap:clamp(10px,calc(2 * var(--vw, 1vw)),26px);align-items:start;justify-content:center;margin:18px 0 12px;perspective:900px }
 #main > .creative-stage .tarot-card { flex:1;min-width:0;max-width:155px;padding:0;animation:deal .45s both;transform-origin:center bottom;transition:transform .23s;display:flex;flex-direction:column;gap:5px;align-items:center }
 #main > .creative-stage .tarot-card:nth-child(1) { --tilt:-5deg }
 #main > .creative-stage .tarot-card:nth-child(2) { --tilt:0deg }
 #main > .creative-stage .tarot-card:nth-child(3) { --tilt:5deg }
 #main > .creative-stage .tarot-card:nth-child(4) { --tilt:7deg }
-#main > .creative-stage .tarot-card img { width:100%;height:clamp(105px,17.5vh,220px);object-fit:contain;filter:drop-shadow(0 4px 4px #68503230);transform:rotate(var(--tilt,0deg));transition:transform .25s,filter .25s }
+#main > .creative-stage .tarot-card img { width:100%;height:clamp(105px,calc(17.5 * var(--vh, 1vh)),220px);object-fit:contain;filter:drop-shadow(0 4px 4px #68503230);transform:rotate(var(--tilt,0deg));transition:transform .25s,filter .25s }
 #main > .creative-stage .tarot-card:hover img, #main > .creative-stage .tarot-card.active img { transform:translateY(-8px) rotate(0deg) rotateY(-8deg);filter:drop-shadow(0 9px 7px #68503245) }
 #main > .creative-stage .tarot-card b { font-size:13px;color:#624a37 }
 #main > .creative-stage .tarot-card small { color:var(--muted);font-size:11px }
@@ -53,7 +53,7 @@
 #main > .creative-stage .reading-result .keyword { font-size:12px;color:var(--accent);font-weight:800;margin-bottom:4px }
 #main > .creative-stage .reading-table .fine { margin-top:6px }
 #main > .creative-stage .bot-layout { grid-template-columns:1.25fr .75fr;gap:30px }
-#main > .creative-stage .bot-stage { position:relative;min-height:440px;height:clamp(390px,56vh,535px);overflow:hidden;background:#263332;border:5px solid #fff;box-shadow:0 2px 7px #0002;isolation:isolate }
+#main > .creative-stage .bot-stage { position:relative;min-height:440px;height:clamp(390px,calc(56 * var(--vh, 1vh)),535px);overflow:hidden;background:#263332;border:5px solid #fff;box-shadow:0 2px 7px #0002;isolation:isolate }
 #main > .creative-stage .maze { position:absolute;inset:0;background:linear-gradient(90deg,#17211e77,#18232011),url('assets/maze-runner.jpg') center/cover;opacity:.8;z-index:-2 }
 #main > .creative-stage .feed { position:absolute;right:0;top:16px;bottom:16px;width:48%;background:#f6f3eeed;border:1px solid #ffffff50;padding:15px;overflow:hidden;transform:rotate(1deg);box-shadow:0 6px 20px #0003;opacity:.8 }
 #main > .creative-stage .feed-head { display:flex;align-items:center;gap:7px;border-bottom:1px solid #d7d2c9;padding-bottom:10px }
@@ -79,7 +79,7 @@
 #main > .creative-stage .chat-foot button { color:#e0edc9;padding:0 }
 #main > .creative-stage .chips { display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px }
 #main > .creative-stage .chips span { font-size:11px;padding:3px 8px;border:1px solid #d7c5ad;background:#f5ebd9;color:#775b45 }
-#main > .creative-stage .bot-copy h2 { font-size:clamp(22px,2.4vw,36px);margin-bottom:10px }
+#main > .creative-stage .bot-copy h2 { font-size:clamp(22px,calc(2.4 * var(--vw, 1vw)),36px);margin-bottom:10px }
 #main > .creative-stage .bot-copy>p { font-size:14px;line-height:1.65 }
 #main > .creative-stage .account-options { margin:14px 0 9px;display:grid;gap:4px }
 #main > .creative-stage .account { display:flex;align-items:center;text-align:left;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);transition:transform .2s }
@@ -94,9 +94,9 @@
 #main > .creative-stage .cast-stage { position:relative;background:linear-gradient(180deg,#f3e8d5,#fbf7ef 52%,#e9d9bf);padding:12px 15px 10px;border-radius:4px;min-width:0 }
 #main > .creative-stage .cast-top { display:flex;align-items:center;justify-content:space-between;color:#725b43;font-family:Georgia,serif;font-size:17px;border-bottom:1px solid #d7c2a1;padding-bottom:7px }
 #main > .creative-stage .cast-top small { font-family:sans-serif;font-size:11px }
-#main > .creative-stage .cast { display:flex;align-items:end;justify-content:center;gap:0;height:clamp(200px,34vh,320px);perspective:800px }
+#main > .creative-stage .cast { display:flex;align-items:end;justify-content:center;gap:0;height:clamp(200px,calc(34 * var(--vh, 1vh)),320px);perspective:800px }
 #main > .creative-stage .cast-person { flex:1;min-width:0;padding:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;transform-origin:center bottom;animation:stand .55s both }
-#main > .creative-stage .cast-person img { width:100%;height:clamp(160px,27vh,270px);object-fit:contain;object-position:center bottom;transition:transform .25s,filter .25s;filter:drop-shadow(0 3px 2px #51433920) }
+#main > .creative-stage .cast-person img { width:100%;height:clamp(160px,calc(27 * var(--vh, 1vh)),270px);object-fit:contain;object-position:center bottom;transition:transform .25s,filter .25s;filter:drop-shadow(0 3px 2px #51433920) }
 #main > .creative-stage .cast-person:hover img, #main > .creative-stage .cast-person.active img { transform:translateY(-6px) scale(1.035);filter:drop-shadow(0 5px 5px #51433945) }
 #main > .creative-stage .tag { position:relative;display:inline-block;max-width:100%;font-size:10px;padding:4px 8px;background:#fcf5e7;border:1px solid #cfb18f;box-shadow:0 2px 2px #0001;transform:rotate(-3deg);color:#6c5039;border-radius:2px;margin-top:-8px }
 #main > .creative-stage .tag:before { content:'';height:4px;width:4px;border-radius:50%;background:#bd9771;display:inline-block;margin-right:4px }
@@ -129,7 +129,7 @@
 @keyframes page-in { from{opacity:.6;transform:translateY(12px)}to{opacity:1;transform:none} }
 @media(max-height:760px) and (min-width:901px) {
 #main > .creative-stage { --header:48px }
-#main > .creative-stage { padding:8px 2.5vw }
+#main > .creative-stage { padding:8px calc(2.5 * var(--vw, 1vw)) }
 #main > .creative-stage .page { padding:18px 24px;gap:9px;min-height:100% }
 #main > .creative-stage .heading { padding-bottom:8px }
 #main > .creative-stage .heading h1 { font-size:34px }
@@ -156,14 +156,14 @@
 #main > .creative-stage .page { min-height:0;padding:20px 16px;gap:17px }
 #main > .creative-stage .tarot-layout, #main > .creative-stage .bot-layout, #main > .creative-stage .story-layout { grid-template-columns:1fr;gap:20px }
 #main > .creative-stage .heading { display:block }
-#main > .creative-stage .heading h1 { font-size:clamp(27px,5vw,42px) }
+#main > .creative-stage .heading h1 { font-size:clamp(27px,calc(5 * var(--vw, 1vw)),42px) }
 #main > .creative-stage .meta { text-align:left;margin-top:9px;white-space:normal }
 #main > .creative-stage footer { flex-wrap:wrap;font-size:12px }
 #main > .creative-stage .bot-stage { height:470px;min-height:0 }
 #main > .creative-stage .cast { height:270px }
 #main > .creative-stage .cast-person img { height:220px }
 #main > .creative-stage .reading-table { padding:15px }
-#main > .creative-stage .tarot-card img { height:clamp(95px,28vw,220px) }
+#main > .creative-stage .tarot-card img { height:clamp(95px,calc(28 * var(--vw, 1vw)),220px) }
 #main > .creative-stage .reading-result { min-height:100px }
 #main > .creative-stage .story-copy { padding-top:4px }
 }
@@ -192,7 +192,7 @@
 }
 @media(min-width:901px) {
 #main > .creative-stage .tarot-card { max-width:175px }
-#main > .creative-stage .tarot-card img { height:clamp(145px,24vh,235px) }
+#main > .creative-stage .tarot-card img { height:clamp(145px,calc(24 * var(--vh, 1vh)),235px) }
 #main > .creative-stage .reading-table { background:radial-gradient(ellipse at 50% 40%,#f4e6cd 0%,#f8f0e0 55%,#fbf8ef 100%);border:0;border-bottom:1px solid #d9c3a5 }
 #main > .creative-stage .chat { left:3%;width:55% }
 #main > .creative-stage .feed { width:44%;right:2%;opacity:.96;transform:rotate(.4deg);top:4%;bottom:4% }
@@ -224,7 +224,7 @@
 }
 @media(min-width:901px) and (min-height:761px) {
 #main > .creative-stage .page { padding-block:27px }
-#main > .creative-stage .tarot-card img { height:clamp(145px,23vh,225px) }
+#main > .creative-stage .tarot-card img { height:clamp(145px,calc(23 * var(--vh, 1vh)),225px) }
 }
 #main > .creative-stage .cast-top { justify-content:flex-start;gap:10px }
 #main > .creative-stage .cast-top .original-logo { width:80px;height:36px;object-fit:contain;mix-blend-mode:multiply }
@@ -245,7 +245,7 @@
   margin-inline:auto;
   font:15px/1.55 'NanumSquare','Noto Sans CJK KR',sans-serif;
 }
-.fixed-stage #main > .creative-stage { padding:12px 3vw; }
+.fixed-stage #main > .creative-stage { padding:12px calc(3 * var(--vw, 1vw)); }
 #main > .creative-stage .page { width:100%; min-height:100%; }
 #main > .creative-stage h1:focus { outline:none; }
 #main > .creative-stage.stage-current .page { animation:none; }
@@ -261,7 +261,7 @@
   }
 }
 @media(max-width:900px),(orientation:portrait) {
-  html:not(.fixed-stage) #main > .creative-stage { padding:12px 3vw; }
+  html:not(.fixed-stage) #main > .creative-stage { padding:12px calc(3 * var(--vw, 1vw)); }
 }
 
 .fixed-stage #main > .creative-stage { padding-block:6px; }
