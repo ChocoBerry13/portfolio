@@ -1067,6 +1067,43 @@
     html body.book-v51 #main#main > #who .fixed > .links > :is(a, button) { height: 26px !important; }
   }
 
+  /* 자기소개 프로필: 인사기록 카드 */
+  html body.book-v51 #main#main > #identity .editorial-portrait {
+    position: relative; display: grid !important; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px;
+    width: 100% !important; box-sizing: border-box; margin: 6px 0 10px !important; padding: 26px 18px 12px !important;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(120, 90, 40, .12) 25px 26px), #fbf5e2 !important;
+    border: 1px solid #b98a5a !important; border-top: 4px solid #6b4a2b !important; box-shadow: 0 5px 10px -7px rgba(60, 35, 10, .45) !important;
+  }
+  html body.book-v51 #main#main > #identity .editorial-portrait::before {
+    content: "인사기록 카드 · PERSONNEL RECORD"; position: absolute; top: 5px; left: 14px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #8e3a25;
+  }
+  html body.book-v51 #main#main > #identity .editorial-portrait::after {
+    content: "내러티브\A기획"; white-space: pre; position: absolute; top: 16px; right: 18px; width: 62px; height: 62px; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 900; line-height: 1.15;
+    color: rgba(168, 50, 32, .82); border: 2.5px solid rgba(168, 50, 32, .75); border-radius: 50%; transform: rotate(-12deg);
+  }
+  html body.book-v51 #main#main > #identity .editorial-profile-name { display: grid !important; gap: 4px; text-align: left !important; }
+  html body.book-v51 #main#main > #identity .editorial-profile-name > * { display: grid !important; grid-template-columns: 44px minmax(0, 1fr); align-items: baseline; margin: 0 !important; padding-bottom: 3px; border-bottom: 1px dashed rgba(120, 90, 40, .35); }
+  html body.book-v51 #main#main > #identity .editorial-profile-name > *::before { font-size: 11px; font-weight: 800; color: #8e6a40; letter-spacing: 0; }
+  html body.book-v51 #main#main > #identity .editorial-profile-name > h3::before { content: "성명"; }
+  html body.book-v51 #main#main > #identity .editorial-profile-name > p::before { content: "직무"; }
+  html body.book-v51 #main#main > #identity .editorial-profile-name > small::before { content: "분야"; }
+
+  @media (max-width: 1199px), (max-height: 820px) {
+    html body.book-v51 #main#main > #identity .editorial-portrait { padding: 20px 14px 6px !important; margin: 2px 0 4px !important; gap: 12px; }
+    html body.book-v51 #main#main > #identity .editorial-portrait .photo { max-width: 74px !important; }
+    html body.book-v51 #main#main > #identity .editorial-portrait .photo img { max-height: 84px !important; width: auto !important; }
+    html body.book-v51 #main#main > #identity .editorial-portrait::after { width: 48px; height: 48px; font-size: 10px; top: 12px; }
+    html body.book-v51 #main#main > #identity .editorial-profile-name { gap: 1px; }
+  }
+
+  @media (max-height: 760px) {
+    html body.book-v51 #main#main > #identity .editorial-profile-name > h3 { font-size: 24px !important; }
+    html body.book-v51 #main#main > #identity .editorial-portrait .photo img { max-height: 66px !important; }
+    html body.book-v51 #main#main > #identity .editorial-profile > p { margin-top: 4px !important; margin-bottom: 4px !important; }
+    html body.book-v51 #main#main > #identity .editorial-experience > * { padding-top: 4px !important; padding-bottom: 4px !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }

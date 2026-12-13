@@ -1,59 +1,26 @@
 [
   {
-    "name": "1024-ch-archive",
-    "hash": "#archive",
-    "innerWidth": 1024,
-    "innerHeight": 768,
-    "dpr": 1,
-    "overflowX": 0,
-    "overflowY": 0,
-    "sceneHeight": 658,
-    "errors": [
-      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
-    ]
-  },
-  {
-    "name": "1280-ch-archive",
-    "hash": "#archive",
+    "name": "1280-ch-identity",
+    "hash": "#identity",
     "innerWidth": 1280,
     "innerHeight": 720,
     "dpr": 1,
     "overflowX": 0,
     "overflowY": 0,
     "sceneHeight": 610,
-    "errors": []
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
+    ]
   },
   {
-    "name": "1280-ch-archive",
-    "hash": "#archive",
-    "innerWidth": 1280,
-    "innerHeight": 800,
+    "name": "1024-ch-identity",
+    "hash": "#identity",
+    "innerWidth": 1024,
+    "innerHeight": 768,
     "dpr": 1,
     "overflowX": 0,
     "overflowY": 0,
-    "sceneHeight": 690,
-    "errors": []
-  },
-  {
-    "name": "1440-ch-archive",
-    "hash": "#archive",
-    "innerWidth": 1440,
-    "innerHeight": 900,
-    "dpr": 1,
-    "overflowX": 0,
-    "overflowY": 0,
-    "sceneHeight": 778,
-    "errors": []
-  },
-  {
-    "name": "1920-ch-archive",
-    "hash": "#archive",
-    "innerWidth": 1920,
-    "innerHeight": 1080,
-    "dpr": 1,
-    "overflowX": 0,
-    "overflowY": 0,
-    "sceneHeight": 913,
+    "sceneHeight": 658,
     "errors": []
   }
 ]
