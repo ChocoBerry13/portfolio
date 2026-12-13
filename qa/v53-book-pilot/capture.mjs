@@ -13,14 +13,18 @@ const chrome = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application
 const viewports = (process.env.VIEWPORTS || '1280x800,1440x900,1920x1080')
   .split(',').map(v => v.split('x').map(Number));
 const mobileWidth = 900;
-const states = [
+const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
+const allStates = [
   { id: 'works', hash: '#works', scene: 'works' },
   { id: 'works-sel3', hash: '#works', scene: 'works', click: '#works .s03-work-name >> 3' },
   { id: 'dungeon', hash: '#dungeon', scene: 'dungeon' },
   { id: 'dungeon-story', hash: '#dungeon-story', scene: 'dungeon' },
   { id: 'dungeon-cases', hash: '#dungeon-cases', scene: 'dungeon' },
-  { id: 'player-social', hash: '#player-social', scene: 'player-social' }
+  { id: 'player-social', hash: '#player-social', scene: 'player-social' },
+  { id: 'professional', hash: '#professional', scene: 'professional' },
+  { id: 'player-mmo', hash: '#player', scene: 'player', js: `[...document.querySelectorAll('#player *')].find(e => e.shadowRoot).shadowRoot.querySelectorAll('[data-tab]')[1].click()` }
 ];
+const states = only ? allStates.filter(s => only.includes(s.id)) : allStates;
 mkdirSync(out, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), 'v53-cdp-'));
 const proc = spawn(chrome, ['--headless=new', '--remote-debugging-port=9333', '--no-first-run',
@@ -60,6 +64,7 @@ for (const [w, h] of viewports) {
     logs.length = 0;
     await send('Page.navigate', { url: base + '?cap=' + Date.now() + st.hash });
     await sleep(Number(process.env.WAIT || 2200));
+    if (st.js) { await evaluate(st.js); await sleep(600); }
     if (st.click) {
       const [sel, n] = st.click.split(' >> ');
       await evaluate(`document.querySelectorAll(${JSON.stringify(sel)})[${n}]?.click()`);

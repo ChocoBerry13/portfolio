@@ -10,40 +10,7 @@
 }
 
 @media (min-width: 901px) {
-  /* ---------- 공통 문법 4: 노란 메모 → 리본 옆 부제 1줄 ---------- */
-  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .v51-memo {
-    background: none !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    min-height: 0 !important;
-    height: auto !important;
-    padding: 0 6px 6px !important;
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap;
-    align-items: baseline !important;
-    align-self: end !important;
-    justify-content: flex-end !important;
-    gap: 2px 10px !important;
-    text-align: right;
-    transform: none !important;
-  }
-  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .v51-memo::before,
-  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .v51-memo::after { display: none !important; }
-  html body.book-v51 #main > :is(#works, #dungeon) .v51-memo .v51-memo-kicker {
-    display: inline !important;
-    font-size: 12px !important;
-    letter-spacing: .08em;
-    color: #9a5a3e !important;
-  }
-  html body.book-v51 #main > :is(#works, #dungeon) .v51-memo strong {
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    font-style: italic;
-    color: #5d4331 !important;
-    border-bottom: 1px solid #c8a77c;
-    padding-bottom: 1px;
-  }
+  /* 공통 문법 4 정정(2026-12-13 사용자 확인): 노란 메모는 위치 표시가 아니라 페이지별 강조용. 기존 형태 유지 */
 
   /* ================= 대표작 허브: 차례(목차) 펼침면 ================= */
   html body.book-v51 #main > #works.s03 > .s03-paper:not(.s03-extra-grid) {
