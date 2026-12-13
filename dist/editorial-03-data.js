@@ -73,7 +73,7 @@ export const stage03 = {
     {
       "title": "Who Am I",
       "role": "메인 시나리오 라이터",
-      "claim": "인물의 감정과 정보를 마지막 선택으로.",
+      "claim": "여섯 조사 공간의 단서와 감정선을 최종 판단으로.",
       "meta": [
         "5인 · 7일 · 약 3만 자 집필"
       ],
@@ -99,7 +99,7 @@ export const stage03 = {
     {
       "title": "FF14 : 황금의 유산",
       "role": "유저 경험 분석 · 캐릭터·퀘스트",
-      "claim": "기존 세계와 주민의 관계를 보완.",
+      "claim": "새 NPC 2종과 연계 퀘스트 3편으로 세계와 주민의 관계를 보완.",
       "meta": [
         "FINAL FANTASY XIV 확장팩 기반",
         "신규 NPC 2종 · 연계 퀘스트 3부작"

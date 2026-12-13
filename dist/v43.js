@@ -302,6 +302,7 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
   // Resolve shareable reading requests on their canonical chapter.
   const proposal = /^proposal:(jane|field)$/.exec(hash);
   const essay = hash === 'essay';
+  if (essay && matchMedia('(min-width:301px) and (max-width:600px)').matches) hash='identity';
   const route = resolve(proposal ? 'works-extra' : essay ? 'identity' : hash);
   if (!route) return false;
   const {target,index,openingPage,spread = 0,caseTarget,record} = route;
@@ -337,7 +338,7 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
     window.scrollTo({top: 0, behavior: 'instant'});
     if (animate && previous >= 0 && !reduced.matches) {
       pageAnimation = chapter.animate(
-        [{opacity: .62, transform: 'translateX(' + Math.sign(index - previous) * 18 + 'px)'}, {opacity: 1, transform: 'translateX(0)'}],
+        [{opacity: .62, transform: 'translateX(' + Math.sign(index - previous) * (matchMedia('(max-width:600px)').matches ? 8 : 18) + 'px)'}, {opacity: 1, transform: 'translateX(0)'}],
         {duration: 240, easing: 'cubic-bezier(.2,.75,.2,1)'}
       );
     }
@@ -367,7 +368,7 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
   if (changed) document.dispatchEvent(new CustomEvent('portfolio:stage-enter', {detail: chapter.id}));
   const modal = document.querySelector('#proposal-dialog[open],.reader[open]');
   if(modal && modal.dataset.routeKey !== hash) modal.close();
-  if (proposal || essay) requestAnimationFrame(()=>{
+  if (proposal || (essay && !matchMedia('(min-width:301px) and (max-width:600px)').matches)) requestAnimationFrame(()=>{
     if(location.hash !== '#'+hash) return;
     const dialog = document.querySelector(proposal?'#proposal-dialog':'.reader');
     if (!dialog || dialog.open) return;

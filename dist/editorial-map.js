@@ -80,9 +80,22 @@ async function mountMap() {
         if (event.pointerType === 'mouse') render();
       });
     });
+    // Mobile island outline is derived from the existing mobile atlas, not a new illustration.
+    const sourcePath=graphics[1].querySelector(`[data-land="${index}"] .land-hit`);
+    if(sourcePath){
+      const ns='http://www.w3.org/2000/svg',d=sourcePath.getAttribute('d'),coordinates=d.match(/-?\d+(?:\.\d+)?/g).map(Number);
+      const xs=coordinates.filter((_,i)=>i%2===0),ys=coordinates.filter((_,i)=>i%2===1);
+      const loX=Math.min(...xs)-15,loY=Math.min(...ys)-15,hiX=Math.max(...xs)+15,hiY=Math.max(...ys)+15;
+      const island=document.createElementNS(ns,'svg');island.setAttribute('class','video-island');island.setAttribute('viewBox',`${loX} ${loY} ${hiX-loX} ${hiY-loY}`);island.setAttribute('preserveAspectRatio','none');island.setAttribute('aria-hidden','true');
+      for(const [className,fill,stroke,width] of [['video-island-coast','none','#91a38d','7'],['video-island-face','#f2ead1','#a68a61','1.5']]){
+        const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.setAttribute('class',className);path.setAttribute('fill',fill);path.setAttribute('stroke',stroke);path.setAttribute('stroke-width',width);path.setAttribute('vector-effect','non-scaling-stroke');island.append(path);
+      }
+      wrapper.append(island);
+    }
     wrapper.append(label, items);
     art.append(wrapper);
     const choice = {name: label.textContent, target: originalLabel.getAttribute('href'), tip: links.map(link => link.textContent.trim()).join(' · ')};
+    const nearAction=element('a','video-region-go','선택한 장으로 이동 →');nearAction.href=choice.target;nearAction.setAttribute('aria-label',choice.name+' 이동');wrapper.append(nearAction);
     label.addEventListener('click', () => selectRegion(index));
     label.addEventListener('focus', () => render(index));
     label.addEventListener('blur', () => render());

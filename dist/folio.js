@@ -6,7 +6,7 @@ function bind(scene,setup,index,theme){
  const host=document.createElement('div');
  host.className='folio-host';
  const root=host.attachShadow({mode:'open'});
- root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><div class="folio">'+layout+'</div>';
+ root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><link rel="stylesheet" href="video-editorial-shadow.css"><div class="folio">'+layout+'</div>';
  section.append(host);
  const activate=setup(root,index);
  root.addEventListener('keydown',event=>{
