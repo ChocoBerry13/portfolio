@@ -4,6 +4,12 @@
              3) 증빙 = 각주·부록 표기          4) 위치 표시는 장 리본 1개, 노란 메모는 부제로 흡수
    900px 이하는 기존 V5.2 화면 유지. 이 파일은 마지막에 로드되며 다른 장에는 영향 없음 */
 
+/* E. 장식 라벨 전용 손글씨 폰트 (나눔손글씨 펜, OFL: assets/fonts/Nanum_Pen_Script/OFL.txt) */
+@font-face {
+  font-family: "BP Hand";
+  src: url("assets/fonts/Nanum_Pen_Script/NanumPenScript-Regular.ttf") format("truetype");
+  font-display: swap;
+}
 /* 900px 이하: 시범용 추가 요소 숨김(기존 모바일 화면 유지) */
 @media (max-width: 900px) {
   #works :is(.bp-plate, .bp-plate-exhibit, .bp-leader, .bp-folio, .bp-kind) { display: none !important; }
@@ -550,6 +556,19 @@
     z-index: 2;
   }
   html body.book-v51 #main > #dungeon .record-paper .record-inner:not([hidden]) { transform: rotate(.3deg); }
+  /* E. 손글씨: 새로 붙인 장식 라벨에만 적용(본문·제목·버튼 문구 제외) */
+  html body.book-v51 #main > #works.s03 .s03-work-groups::before,
+  html body.book-v51 #main > #works.s03 .s03-proof-stamp small::before,
+  html body.book-v51 #main > #dungeon .fixed > .index-tag::before,
+  html body.book-v51 #main > #dungeon .fixed > .features::before,
+  html body.book-v51 #main > #dungeon .record-side > .record-label > strong::before,
+  html body.book-v51 #main > #dungeon #record-dungeon-cases [data-panel="case"] > .eyebrow::before {
+    font-family: "BP Hand", cursive;
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: .02em;
+  }
+  html body.book-v51 #main > #works.s03 .bp-kind { font-family: "BP Hand", cursive; font-size: 16px; font-weight: 400; padding: 1px 6px 0; }
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
