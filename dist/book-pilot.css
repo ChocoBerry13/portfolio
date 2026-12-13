@@ -1244,6 +1244,57 @@
   html body.book-v51 svg.bp-map .bp-seal text { fill: #fff; font: 900 15px Georgia, serif; pointer-events: none; }
   html body.book-v51 svg.bp-map .bp-seals { pointer-events: none; }
 
+  /* 자기소개 한마디: 두 줄로 크게 */
+  html body.book-v51 #main#main > #identity .editorial-profile > p { font-size: clamp(24px, calc(2.05 * var(--vw, 1vw)), 34px) !important; line-height: 1.32 !important; margin: 18px 0 18px 26px !important; white-space: nowrap; }
+  @media (max-height: 760px), (max-width: 1199px) {
+    html body.book-v51 #main#main > #identity .editorial-profile > p { font-size: 21px !important; margin: 6px 0 8px 22px !important; }
+  }
+  /* 이력 연표: 가운데 세로축을 패널 끝까지, 항목은 균형 잡힌 카드로 고르게 배치 */
+  html body.book-v51 #main#main > #identity .editorial-history-panel:not([hidden]) { display: flex !important; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  html body.book-v51 #main#main > #identity .editorial-history-panel > .editorial-filter-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+  html body.book-v51 #main#main > #identity .editorial-timeline {
+    position: relative; flex: 1 1 auto; display: grid !important; grid-template-columns: 1fr 1fr !important; grid-auto-rows: minmax(0, 1fr);
+    column-gap: 52px !important; row-gap: 10px !important; margin: 6px 0 !important; padding: 10px 0 !important; min-height: 0;
+  }
+  html body.book-v51 #main#main > #identity .editorial-timeline::before { left: 50% !important; top: 0 !important; bottom: 0 !important; height: auto !important; width: 2px !important; margin-left: -1px; transform: none !important; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li { position: relative; margin: 0 !important; padding: 0 !important; display: flex !important; align-items: center; width: auto !important; left: auto !important; right: auto !important; grid-column: 1; justify-content: flex-end; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(even) { grid-column: 2; justify-content: flex-start; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(1) { grid-row: 1; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(2) { grid-row: 2; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(3) { grid-row: 3; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(4) { grid-row: 4; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(5) { grid-row: 5; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li::before, html body.book-v51 #main#main > #identity .editorial-timeline > li::after { display: none !important; }
+  html body.book-v51 #main#main > #identity .editorial-timeline-note {
+    position: relative !important; left: auto !important; right: auto !important; transform: none !important; width: min(100%, 236px) !important; max-width: none !important; min-height: 104px; box-sizing: border-box;
+    padding: 14px 16px !important; margin: 0 !important; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  html body.book-v51 #main#main > #identity .editorial-timeline-note::after {
+    content: "" !important; position: absolute !important; top: 50% !important; bottom: auto !important; width: 13px !important; height: 13px !important; margin: -7px 0 0 !important; transform: none !important; border-radius: 50%; background: #f3e2c0; border: 2px solid #a8814f; box-sizing: border-box;
+  }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(odd) .editorial-timeline-note::after { left: calc(100% + 20px) !important; right: auto !important; }
+  html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(even) .editorial-timeline-note::after { right: calc(100% + 20px) !important; left: auto !important; }
+  html body.book-v51 #main#main > #identity .editorial-timeline-note h4 { font-size: 14.5px !important; line-height: 1.35 !important; margin: 0 !important; }
+  html body.book-v51 #main#main > #identity .editorial-timeline-note strong { font-size: 15px !important; }
+  html body.book-v51 #main#main > #identity .editorial-timeline-note p { font-size: 13px !important; line-height: 1.55 !important; margin: 0 !important; }
+  @media (max-width: 1439px), (max-height: 820px) {
+    html body.book-v51 #main#main > #identity .editorial-timeline { column-gap: 40px !important; row-gap: 6px !important; padding: 4px 0 !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline-note { min-height: 0; padding: 8px 12px !important; gap: 2px; width: min(100%, 250px) !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(odd) .editorial-timeline-note::after { left: calc(100% + 14px) !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(even) .editorial-timeline-note::after { right: calc(100% + 14px) !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline-note h4 { font-size: 13px !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline-note strong { font-size: 13.5px !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline-note p { font-size: 12px !important; line-height: 1.45 !important; }
+  }
+  @media (max-width: 1199px), (max-height: 760px) {
+    html body.book-v51 #main#main > #identity .editorial-timeline { grid-auto-rows: auto; align-content: space-evenly; column-gap: 30px !important; row-gap: 0 !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(even) { margin-top: -18px !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(n+3) { margin-top: -18px !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline-note { padding: 6px 10px !important; width: 100% !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(odd) .editorial-timeline-note::after { left: calc(100% + 9px) !important; }
+    html body.book-v51 #main#main > #identity .editorial-timeline > li:nth-child(even) .editorial-timeline-note::after { right: calc(100% + 9px) !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }

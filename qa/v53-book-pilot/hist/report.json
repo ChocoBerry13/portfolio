@@ -1,0 +1,48 @@
+[
+  {
+    "name": "1024-id-history",
+    "hash": "#identity",
+    "innerWidth": 1024,
+    "innerHeight": 768,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 658,
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
+    ]
+  },
+  {
+    "name": "1024-id-career",
+    "hash": "#identity",
+    "innerWidth": 1024,
+    "innerHeight": 768,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 658,
+    "errors": []
+  },
+  {
+    "name": "1280-id-history",
+    "hash": "#identity",
+    "innerWidth": 1280,
+    "innerHeight": 720,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 610,
+    "errors": []
+  },
+  {
+    "name": "1280-id-career",
+    "hash": "#identity",
+    "innerWidth": 1280,
+    "innerHeight": 720,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 610,
+    "errors": []
+  }
+]
