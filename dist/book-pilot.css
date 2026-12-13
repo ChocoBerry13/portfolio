@@ -936,6 +936,74 @@
   html body.book-v51 #main#main > #identity .editorial-case-links a:hover { background: #a8412b !important; color: #fff !important; }
   html body.book-v51 #main#main > #identity .editorial-case-links a:not(:first-child) { margin-left: 0 !important; }
 
+  /* 월드맵 v2: 양피지 판타지 지도 (사용자 첨부 참고 뉘앙스) */
+  html body.book-v51 #main#main > #map .v51-titleband > .v51-memo { right: -74px !important; }
+  html body.book-v51 #main#main > #map .editorial-atlas {
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(255, 246, 214, .0) 55%, rgba(120, 70, 20, .28) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+      #dcc596 !important;
+    border: 3px double #7a5530 !important; outline: 6px solid #d9c08c; outline-offset: -12px;
+    box-shadow: inset 0 0 0 9px #dcc596, inset 0 0 0 10px #8a6238, 0 6px 14px -8px rgba(60, 35, 10, .5) !important;
+    border-radius: 4px !important;
+  }
+  html body.book-v51 #main#main > #map svg.editorial-atlas-desktop > rect:nth-of-type(-n+2) { fill: transparent !important; }
+  html body.book-v51 #main#main > #map svg.editorial-atlas-desktop > path:not(.atlas-route) { stroke: #7a5530 !important; }
+  html body.book-v51 #main#main > #map svg.editorial-atlas-desktop .atlas-route { stroke: #5a3a1c !important; stroke-width: 2.4 !important; stroke-dasharray: 2 7 !important; stroke-linecap: round; opacity: 1 !important; }
+  /* 섬: 얕은 바다 띠, 잉크 해안선, 밝은 양피지 땅 */
+  html body.book-v51 #main#main > #map .land-region > path:nth-child(1) { stroke: #b59b6a !important; opacity: .35 !important; }
+  html body.book-v51 #main#main > #map .land-region > path:nth-child(2) { stroke: #c9b07c !important; opacity: .5 !important; }
+  html body.book-v51 #main#main > #map .land-region > path:nth-child(3) { stroke: #efe0b6 !important; }
+  html body.book-v51 #main#main > #map .land-region > path:nth-child(4) { fill: #f8eed3 !important; stroke: #4a2e16 !important; stroke-width: 2.6 !important; }
+  html body.book-v51 #main#main > #map .land-region > path:nth-child(5) { opacity: .45; }
+  html body.book-v51 #main#main > #map svg.editorial-atlas-desktop > path[fill="#a0ae87"] { fill: #8f9a62 !important; stroke: #4a3a1c !important; opacity: .9; }
+  html body.book-v51 #main#main > #map svg.editorial-atlas-desktop > path[fill="#d1b893"] { fill: #c9a874 !important; stroke: #5a3a1c !important; opacity: .95; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region { position: absolute; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region::before,
+  html body.book-v51 #main#main > #map .editorial-atlas-region::after {
+    content: ""; position: absolute; pointer-events: none; z-index: 0; opacity: .8;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='26' viewBox='0 0 64 26' fill='none' stroke='%235a3a1c' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M2 24 L12 8 L22 24 M8 17 L12 12' /%3E%3Cpath d='M16 24 L28 3 L40 24 M24 12 L28 8 L32 13' fill='%23e3d0a4'/%3E%3Cpath d='M46 24 v-5 M46 19 c-6 0 -6 -8 0 -12 c6 4 6 12 0 12z M56 24 v-4 M56 20 c-5 0 -5 -7 0 -10 c5 3 5 10 0 10z' fill='%23c9bf8c'/%3E%3C/svg%3E") no-repeat center / contain;
+  }
+  html body.book-v51 #main#main > #map .editorial-atlas-region::before { width: 46px; height: 19px; left: 9%; bottom: 14%; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region::after { width: 38px; height: 16px; right: 9%; top: 26%; transform: scaleX(-1); }
+  /* 섬 이름표: 리본 대신 지도 명패 */
+  html body.book-v51 #main#main > #map .editorial-map-label {
+    background: #fbf3dc !important; color: #3a2414 !important; border: 1.5px solid #5a3a1c !important; border-radius: 2px !important;
+    box-shadow: 0 0 0 2px #fbf3dc, 0 0 0 3px #8a6238, 0 3px 5px rgba(60, 35, 10, .25) !important;
+    clip-path: none !important; padding: 2px 10px !important; width: auto !important; min-width: 0 !important; height: auto !important;
+    white-space: nowrap; font-size: 13px !important; font-weight: 800 !important; letter-spacing: .02em; line-height: 1.5 !important;
+  }
+  html body.book-v51 #main#main > #map .editorial-map-label::before, html body.book-v51 #main#main > #map .editorial-map-label::after { display: none !important; }
+  html body.book-v51 #main#main > #map .editorial-map-label[aria-pressed="true"] { background: #a8412b !important; color: #fff !important; border-color: #6b2414 !important; }
+  /* 섬 설명 줄: 작은 메모 쪽지 */
+  html body.book-v51 #main#main > #map .editorial-sticker > span {
+    display: inline-block; padding: 1px 7px !important; margin-top: 2px; background: #fffaf0 !important; color: #3a2414 !important;
+    font-size: 12px !important; font-weight: 800 !important; line-height: 1.35 !important; border: 1px solid rgba(90, 58, 28, .28);
+    box-shadow: 0 2px 3px rgba(60, 35, 10, .2); transform: rotate(-1.2deg); text-shadow: none !important; word-break: keep-all;
+  }
+  html body.book-v51 #main#main > #map .editorial-sticker:nth-child(even) > span { transform: rotate(1deg); }
+  /* 여정의 안내서: 선택 경로만 닳은 종이조각, 나머지는 바탕 글씨 */
+  html body.book-v51 #main#main > #map .editorial-map-preview { display: none !important; }
+  html body.book-v51 #main#main > #map .editorial-route {
+    background: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; opacity: .82;
+  }
+  html body.book-v51 #main#main > #map .editorial-route[aria-pressed="true"] {
+    opacity: 1; background: #fff3cf !important; transform: rotate(-.8deg); padding: 8px 10px !important;
+    clip-path: polygon(0 6%, 4% 0, 12% 5%, 22% 1%, 34% 6%, 47% 0, 60% 5%, 72% 1%, 84% 6%, 95% 1%, 100% 8%, 98% 40%, 100% 72%, 97% 100%, 85% 95%, 72% 100%, 58% 94%, 44% 100%, 30% 95%, 17% 100%, 5% 95%, 0 100%, 2% 60%) !important;
+    filter: drop-shadow(0 2px 2px rgba(60, 35, 10, .3));
+  }
+  html body.book-v51 #main#main > #map .editorial-route[aria-pressed="true"] b { color: #8e3a25 !important; }
+
+  /* 오른쪽 갈피: 글자 길이에 맞춰 폭 축소 */
+  html body.book-v51 > nav.book-index { width: 118px !important; }
+  html body.book-v51 > nav.book-index .book-tab { width: 118px !important; min-width: 0 !important; background-size: 100% 100% !important; }
+  /* 1024 폭 지도: 이름표·설명 쪽지 축소 */
+  @media (max-width: 1199px) {
+    html body.book-v51 #main#main > #map .editorial-map-label { font-size: 11.5px !important; padding: 1px 7px !important; }
+    html body.book-v51 #main#main > #map .editorial-sticker > span { font-size: 10.5px !important; padding: 0 5px !important; }
+    html body.book-v51 #main#main > #map .editorial-atlas-region::before, html body.book-v51 #main#main > #map .editorial-atlas-region::after { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }

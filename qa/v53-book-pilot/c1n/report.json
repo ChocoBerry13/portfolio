@@ -1,0 +1,15 @@
+[
+  {
+    "name": "390-ch-map",
+    "hash": "#map",
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 1588,
+    "sceneHeight": 2291,
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 [
   {
-    "name": "1024-ch-story",
-    "hash": "#story",
+    "name": "1024-ch-map",
+    "hash": "#map",
     "innerWidth": 1024,
     "innerHeight": 768,
     "dpr": 1,
@@ -13,25 +13,36 @@
     ]
   },
   {
-    "name": "1280-ch-story",
-    "hash": "#story",
-    "innerWidth": 1280,
-    "innerHeight": 720,
+    "name": "1024-ch-tarot",
+    "hash": "#tarot",
+    "innerWidth": 1024,
+    "innerHeight": 768,
     "dpr": 1,
     "overflowX": 0,
     "overflowY": 0,
-    "sceneHeight": 610,
+    "sceneHeight": 658,
     "errors": []
   },
   {
-    "name": "1280-ch-story",
-    "hash": "#story",
-    "innerWidth": 1280,
-    "innerHeight": 800,
+    "name": "1440-ch-map",
+    "hash": "#map",
+    "innerWidth": 1440,
+    "innerHeight": 900,
     "dpr": 1,
     "overflowX": 0,
     "overflowY": 0,
-    "sceneHeight": 690,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1440-ch-tarot",
+    "hash": "#tarot",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 778,
     "errors": []
   }
 ]
