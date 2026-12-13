@@ -759,6 +759,18 @@
     background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(140, 110, 60, .06) 27px 28px), #fffaf0 !important;
   }
 
+  /* Who Am I 플레이 화면: 장면을 세로로 키우고 대사창은 하단 띠로 축소 (사용자 요청 2026-12-13) */
+  html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: 205px !important; min-height: 205px !important; }
+  html body.book-v51 #main#main > #who .record-native-who .vn-bg { height: 100% !important; object-fit: cover; object-position: center 35%; }
+  html body.book-v51 #main#main > #who .record-native-who .paper-cast { height: 100% !important; }
+  html body.book-v51 #main#main > #who .record-native-who .dialogue {
+    top: auto !important; bottom: 5px !important; height: auto !important; min-height: 0 !important;
+    padding: 5px 12px 6px !important; gap: 1px !important;
+  }
+  html body.book-v51 #main#main > #who .record-native-who .dialogue .speaker { font-size: 12px !important; line-height: 1.3 !important; }
+  html body.book-v51 #main#main > #who .record-native-who .dialogue .line { font-size: 15px !important; line-height: 1.4 !important; }
+  html body.book-v51 #main#main > #who .record-native-who .dialogue .next-line { font-size: 10px !important; bottom: 4px !important; }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
