@@ -308,3 +308,25 @@
 @media (min-width: 901px) and (max-height: 820px) {
   .folio[data-work="story"] .cast-person b { margin-top: 1px; padding: 0 10px; font-size: 13px !important; }
 }
+/* 버튼 3종 통일 (Shadow 장) */
+@media (min-width: 901px) {
+  .folio :is(a.doc, button.doc) {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
+    height: 36px !important; min-height: 0 !important; width: auto; padding: 0 14px 0 26px !important; margin: 0 !important; position: relative;
+    font-size: 13.5px !important; font-weight: 800 !important; line-height: 1 !important; white-space: nowrap; text-indent: 0 !important;
+    background: #fffaf0 !important; color: #5a2a18 !important; border: 1px solid #b98a5a !important; border-radius: 3px 18px 18px 3px !important;
+    box-shadow: 0 2px 3px rgba(60, 35, 10, .18) !important; clip-path: none !important; filter: none !important;
+  }
+  .folio :is(a.doc, button.doc) :is(img, svg) { display: none !important; }
+  .folio :is(a.doc, button.doc)::after { display: none !important; }
+  .folio :is(a.doc, button.doc)::before {
+    content: "" !important; display: block !important; position: absolute !important; left: 9px !important; top: 50% !important; width: 9px !important; height: 9px !important;
+    margin-top: -4.5px; border-radius: 50%; background: #e9dcc0 !important; border: 1.5px solid #8e6a40 !important; transform: none !important;
+  }
+  .folio :is(a.doc, button.doc):hover { background: #f3e3c0 !important; }
+  .folio :is(.record-prev, .record-next) {
+    height: 32px !important; min-height: 0 !important; padding: 0 12px !important; background: transparent !important; color: #7a3420 !important;
+    border: 1px solid #b98a5a !important; border-radius: 16px !important; box-shadow: none !important; font-size: 13px !important; font-weight: 800 !important; background-image: none !important;
+  }
+  .folio :is(.record-prev, .record-next):disabled { opacity: .4; }
+}

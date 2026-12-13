@@ -1004,6 +1004,56 @@
     html body.book-v51 #main#main > #map .editorial-atlas-region::before, html body.book-v51 #main#main > #map .editorial-atlas-region::after { display: none; }
   }
 
+  /* 버튼 3종 통일: 주요 행동 · 자료 열기 · 이동 */
+  html body.book-v51 #main#main > section[id] :is(.editorial-start, .rev21-scroll-cta, a.s03-label),
+  html body.book-v51 #main#main > section[id] :is(a.doc-chip, a.doc, button.s03-label, .record-action),
+  html body.book-v51 #main#main > section[id] :is(.refine-quick, button.action:not(.record-action)) {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 7px !important;
+    width: auto !important; min-width: 0 !important; margin: 0 !important; white-space: nowrap !important; text-indent: 0 !important;
+    font-size: 13.5px !important; font-weight: 800 !important; letter-spacing: 0 !important; line-height: 1 !important; text-decoration: none !important;
+    background-image: none !important; clip-path: none !important; transform: none !important; filter: none !important; text-shadow: none !important;
+    cursor: pointer; transition: background-color .15s, color .15s, box-shadow .15s;
+  }
+  html body.book-v51 #main#main > section[id] :is(.editorial-start, .rev21-scroll-cta, a.s03-label, a.doc-chip, a.doc, button.s03-label, .record-action, .refine-quick, button.action:not(.record-action)) :is(img, svg, .rev21-icon) { display: none !important; }
+  html body.book-v51 #main#main > section[id] :is(.editorial-start, .rev21-scroll-cta, a.s03-label, a.doc-chip, a.doc, button.s03-label, .record-action, .refine-quick, button.action:not(.record-action))::after { display: none !important; }
+  /* 1. 주요 행동: 붉은 바탕, 40px */
+  html body.book-v51 #main#main > section[id] :is(.editorial-start, .rev21-scroll-cta, a.s03-label) {
+    height: 40px !important; padding: 0 18px !important; background-color: #a8412b !important; color: #fff !important;
+    border: 0 !important; border-radius: 4px !important; box-shadow: 0 3px 0 #6b2414, 0 5px 8px -4px rgba(60, 20, 10, .45) !important;
+  }
+  html body.book-v51 #main#main > section[id] :is(.editorial-start, .rev21-scroll-cta, a.s03-label) * { color: #fff !important; }
+  html body.book-v51 #main#main > section[id] :is(.editorial-start, .rev21-scroll-cta, a.s03-label)::before { display: none !important; }
+  html body.book-v51 #main#main > section[id] :is(.editorial-start, .rev21-scroll-cta, a.s03-label):hover { background-color: #8e3220 !important; }
+  /* 2. 자료 열기: 종이 꼬리표, 종류 표시, 36px */
+  html body.book-v51 #main#main > section[id] :is(a.doc-chip, a.doc, button.s03-label, .record-action) {
+    height: 36px !important; padding: 0 14px 0 26px !important; background-color: #fffaf0 !important; color: #5a2a18 !important;
+    border: 1px solid #b98a5a !important; border-radius: 3px 18px 18px 3px !important; box-shadow: 0 2px 3px rgba(60, 35, 10, .18) !important; position: relative;
+  }
+  html body.book-v51 #main#main > section[id] :is(a.doc-chip, a.doc, button.s03-label, .record-action) * { color: inherit !important; }
+  html body.book-v51 #main#main > section[id] :is(a.doc-chip, a.doc, button.s03-label, .record-action)::before {
+    content: "" !important; display: block !important; position: absolute !important; left: 9px !important; top: 50% !important; width: 9px !important; height: 9px !important;
+    margin-top: -4.5px; border-radius: 50%; background: #e9dcc0 !important; border: 1.5px solid #8e6a40 !important; transform: none !important;
+  }
+  html body.book-v51 #main#main > section[id] :is(a.doc-chip, a.doc, button.s03-label, .record-action):hover { background-color: #f3e3c0 !important; }
+  /* 3. 이동: 테두리만, 32px */
+  html body.book-v51 #main#main > section[id] :is(.refine-quick, button.action:not(.record-action)) {
+    height: 32px !important; padding: 0 12px !important; background-color: transparent !important; color: #7a3420 !important;
+    border: 1px solid #b98a5a !important; border-radius: 16px !important; box-shadow: none !important;
+  }
+  html body.book-v51 #main#main > section[id] :is(.refine-quick, button.action:not(.record-action))::before { display: none !important; }
+  html body.book-v51 #main#main > section[id] :is(.refine-quick, button.action:not(.record-action)):hover { background-color: #fff3dc !important; }
+  html body.book-v51 #main#main > section[id] :is(button.action:not(.record-action))[disabled] { opacity: .45; }
+  /* 쪽수: 책의 쪽 번호처럼 */
+  html body.book-v51 .journey #progress {
+    display: inline-flex !important; align-items: baseline; gap: 6px; padding: 3px 12px !important; font-size: 14px !important; font-weight: 800 !important;
+    color: #5a3a1c !important; background: #fffaf0; border-top: 1px solid #b98a5a; border-bottom: 1px solid #b98a5a; letter-spacing: .08em;
+  }
+  html body.book-v51 .journey #progress::before { content: "쪽"; font-size: 11px; font-weight: 700; color: #8e6a40; letter-spacing: 0; }
+
+  html body.book-v51 #main#main > section[id] .fixed > .links { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; justify-content: flex-start; }
+  html body.book-v51 #main#main > section[id] .fixed > .links > :is(a, button) { flex: 1 1 auto !important; height: 32px !important; padding: 0 10px 0 22px !important; font-size: 12.5px !important; }
+  html body.book-v51 #main#main > section[id] .fixed > .links > :is(a, button)::before { left: 7px !important; width: 8px !important; height: 8px !important; margin-top: -4px !important; }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
