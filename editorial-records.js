@@ -88,7 +88,7 @@ function mount(work, configure) {
     tabs.append(tab);
     return panel;
   });
-  const nav = node('div', 'record-nav');
+  const nav = node('div', 'record-nav bp-turn');
   const previous = button('');
   const next = button('');
   const count = node('span', 'record-count');
@@ -116,9 +116,10 @@ function mount(work, configure) {
     preview.textContent = work.tabs[index].preview;
     previous.disabled = index === 0;
     next.disabled = index === panels.length - 1;
-    previous.textContent = work.tabs[index - 1]?.label ?? '이전 기록';
-    next.textContent = work.tabs[index + 1]?.label ?? '다음 기록';
-    count.textContent = (index + 1) + ' / ' + panels.length;
+    // 하단 넘김 (사용자 의견 2026-12-14): 상단 탭과 겹치는 버튼 대신 '이전 장' 글자 링크 · 진행 점 · '다음 장' 책 모서리
+    previous.replaceChildren(node('small', '', '‹ 이전 장'), node('b', '', work.tabs[index - 1]?.label ?? ''));
+    next.replaceChildren(node('small', '', '다음 장'), node('b', '', work.tabs[index + 1]?.label ?? ''), node('i', '', '›'));
+    count.replaceChildren(...panels.map((_, i) => node('i', i === index ? 'on' : '')), node('span', 'sr-only', (index + 1) + ' / ' + panels.length));
     reset();
     paper.getAnimations({subtree: true}).forEach(animation => animation.cancel());
     paper.classList.remove('stack-motion');
