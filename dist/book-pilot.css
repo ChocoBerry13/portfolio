@@ -2363,3 +2363,74 @@ html body.book-v51 #main#main > #dawn .npc-fix-label {
 html body.book-v51 #main#main > #dawn .npc-fix-role { margin-top: 2px; }
 html body.book-v51 #main#main > #dawn .npc-fix { border-bottom-color: rgba(140, 95, 45, .45) !important; }
 html body.book-v51 #main#main > #dawn .npc-who .eyebrow { color: #8c5a2e !important; }
+/* ===== FF14 인물 설계: 머리 위 퀘스트 표식 + 무대 위 의뢰 창 (2026-12-14) ===== */
+html body.book-v51 #main#main > #dawn [data-panel="npc"] { display: none !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup, html body.book-v51 #main#main > #dawn .dawn-accepted .vn.dawn-popup { height: clamp(330px, calc(100vh - 400px), 470px) !important; }
+html body.book-v51 #main#main > #dawn .dawn-qmark {
+  position: absolute; top: 3%; z-index: 7; width: 38px; height: 46px; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 3px 3px rgba(40, 20, 0, .45)) drop-shadow(0 0 8px rgba(255, 220, 120, .55)); animation: dqm-bob 1.6s ease-in-out infinite;
+}
+html body.book-v51 #main#main > #dawn .dawn-qmark svg { width: 100%; height: 100%; display: block; }
+html body.book-v51 #main#main > #dawn .dawn-qmark-l { left: calc(3% + 13% - 19px); }
+html body.book-v51 #main#main > #dawn .dawn-qmark-r { right: calc(3% + 13% - 19px); }
+html body.book-v51 #main#main > #dawn .dawn-qmark:hover, html body.book-v51 #main#main > #dawn .dawn-qmark:focus-visible { animation-play-state: paused; transform: scale(1.12); outline: none; }
+html body.book-v51 #main#main > #dawn .dawn-qmark:focus-visible { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #fff); }
+@keyframes dqm-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup.quest-open .dawn-qmark { animation: none; opacity: .55; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup.quest-open .dawn-bubble { opacity: 0 !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup.quest-open .quest-hud { opacity: 0; pointer-events: none; }
+/* 의뢰 창: 양피지 + 금빛 테두리 (자체 디자인) */
+html body.book-v51 #main#main > #dawn .dawn-quest-window {
+  position: absolute; top: 4%; bottom: 4%; z-index: 8; width: min(48%, 460px); box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 12px; overflow: auto;
+  background: radial-gradient(ellipse at 50% 0, rgba(255, 252, 238, .95), transparent 70%), linear-gradient(#f8eed6, #efe0bd); color: #3a2614;
+  border: 2px solid #b88a3c; border-radius: 6px; box-shadow: inset 0 0 0 4px #f8eed6, inset 0 0 0 5px rgba(160, 112, 40, .6), 0 12px 28px -8px rgba(30, 15, 0, .65);
+  animation: dqw-in .28s cubic-bezier(.2, .9, .3, 1.2);
+}
+html body.book-v51 #main#main > #dawn .vn.quest-open-r .dawn-quest-window { right: 3%; }
+html body.book-v51 #main#main > #dawn .vn.quest-open-l .dawn-quest-window { left: 3%; }
+@keyframes dqw-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+html body.book-v51 #main#main > #dawn .dqw-head { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(160, 112, 40, .45); }
+html body.book-v51 #main#main > #dawn .dqw-mark { flex: none; width: 28px; height: 34px; }
+html body.book-v51 #main#main > #dawn .dqw-mark svg { width: 100%; height: 100%; }
+html body.book-v51 #main#main > #dawn .dqw-titles { display: grid; }
+html body.book-v51 #main#main > #dawn .dqw-titles small { font-size: 11px; font-weight: 800; color: #8c5a1e; letter-spacing: .04em; }
+html body.book-v51 #main#main > #dawn .dqw-titles h4 { margin: 0; font-size: 18px; color: #3a2416; }
+html body.book-v51 #main#main > #dawn .dqw-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 900; color: #7a4a14; }
+html body.book-v51 #main#main > #dawn .dqw-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #b88a3c; box-shadow: 0 0 0 2px rgba(184, 138, 60, .3); }
+html body.book-v51 #main#main > #dawn .dqw-sec p, html body.book-v51 #main#main > #dawn .dqw-row p { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: #3e2c1c; }
+html body.book-v51 #main#main > #dawn .dqw-rows { display: grid; gap: 4px; padding: 8px 10px; background: rgba(120, 85, 35, .08); border: 1px solid rgba(160, 112, 40, .3); border-radius: 4px; }
+html body.book-v51 #main#main > #dawn .dqw-note { font-size: 10.5px; color: #7a6650; }
+html body.book-v51 #main#main > #dawn .dqw-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+html body.book-v51 #main#main > #dawn .dqw-btn { flex: 1; height: 34px; border-radius: 17px; font-size: 13px; font-weight: 800; cursor: pointer; border: 1px solid #6b4a24; }
+html body.book-v51 #main#main > #dawn .dqw-accept { background: linear-gradient(#5e4a36, #3b2c1e); color: #fff6dc; }
+html body.book-v51 #main#main > #dawn .dqw-close { flex: .5; background: linear-gradient(#efe2c6, #d9c49c); color: #4a3420; }
+html body.book-v51 #main#main > #dawn .dqw-btn:hover { filter: brightness(1.1); }
+@media (max-width: 1199px), (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup, html body.book-v51 #main#main > #dawn .dawn-accepted .vn.dawn-popup { height: clamp(300px, calc(100vh - 380px), 400px) !important; }
+  html body.book-v51 #main#main > #dawn .dawn-quest-window { width: 56%; padding: 10px 12px 8px; gap: 5px; }
+  html body.book-v51 #main#main > #dawn .dqw-sec p, html body.book-v51 #main#main > #dawn .dqw-row p { font-size: 12px; line-height: 1.4; }
+  html body.book-v51 #main#main > #dawn .dqw-titles h4 { font-size: 16px; }
+}
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup, html body.book-v51 #main#main > #dawn .dawn-accepted .vn.dawn-popup { height: 330px !important; overflow: visible !important; }
+  html body.book-v51 #main#main > #dawn .dawn-quest-window { position: relative; inset: auto !important; width: auto; margin: 10px 0 4px; overflow: visible; }
+  html body.book-v51 #main#main > #dawn .dawn-qmark { top: 52px; width: 30px; height: 36px; }
+  html body.book-v51 #main#main > #dawn .dawn-qmark-l { left: calc(1% + 23.5% - 15px); }
+  html body.book-v51 #main#main > #dawn .dawn-qmark-r { right: calc(1% + 23.5% - 15px); }
+}
+@media (prefers-reduced-motion: reduce) { html body.book-v51 #main#main > #dawn :is(.dawn-qmark, .dawn-quest-window) { animation: none !important; } }
+/* 의뢰 창 압축: 무대 높이 안에 수락 버튼까지 보이도록 */
+@media (min-width: 601px) {
+  html body.book-v51 #main#main > #dawn .dawn-quest-window { width: min(64%, 600px) !important; top: 3%; bottom: 3%; padding: 10px 14px 9px !important; gap: 5px !important; }
+  html body.book-v51 #main#main > #dawn .dqw-rows { grid-template-columns: repeat(3, 1fr); gap: 8px !important; padding: 6px 8px !important; }
+  html body.book-v51 #main#main > #dawn .dqw-sec p, html body.book-v51 #main#main > #dawn .dqw-row p { font-size: 12px !important; line-height: 1.42 !important; }
+  html body.book-v51 #main#main > #dawn .dqw-head { padding-bottom: 5px; }
+  html body.book-v51 #main#main > #dawn .dqw-titles h4 { font-size: 16px !important; }
+  html body.book-v51 #main#main > #dawn .dqw-btn { height: 30px; }
+}
+/* 작은 PC: 의뢰 창이 무대 아래로 내려와도 잘리지 않게 떠 있는 창으로 */
+@media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .record-content:has(> .dawn-quest-window) { position: relative; }
+  html body.book-v51 #main#main > #dawn .record-content > .dawn-quest-window { bottom: auto !important; max-height: none !important; overflow: visible !important; z-index: 20; }
+}
+@media (min-width: 1200px) and (min-height: 821px) { html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { bottom: auto !important; max-height: 94%; } }
