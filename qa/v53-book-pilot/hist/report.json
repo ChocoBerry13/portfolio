@@ -1,6 +1,6 @@
 [
   {
-    "name": "1024-id-history",
+    "name": "1024-id-tools",
     "hash": "#identity",
     "innerWidth": 1024,
     "innerHeight": 768,
@@ -13,36 +13,14 @@
     ]
   },
   {
-    "name": "1024-id-career",
+    "name": "1440-id-tools",
     "hash": "#identity",
-    "innerWidth": 1024,
-    "innerHeight": 768,
+    "innerWidth": 1440,
+    "innerHeight": 900,
     "dpr": 1,
     "overflowX": 0,
     "overflowY": 0,
-    "sceneHeight": 658,
-    "errors": []
-  },
-  {
-    "name": "1280-id-history",
-    "hash": "#identity",
-    "innerWidth": 1280,
-    "innerHeight": 720,
-    "dpr": 1,
-    "overflowX": 0,
-    "overflowY": 0,
-    "sceneHeight": 610,
-    "errors": []
-  },
-  {
-    "name": "1280-id-career",
-    "hash": "#identity",
-    "innerWidth": 1280,
-    "innerHeight": 720,
-    "dpr": 1,
-    "overflowX": 0,
-    "overflowY": 0,
-    "sceneHeight": 610,
+    "sceneHeight": 778,
     "errors": []
   }
 ]

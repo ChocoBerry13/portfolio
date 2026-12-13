@@ -24,6 +24,7 @@ const allStates = [
   { id: 'professional', hash: '#professional', scene: 'professional' },
   { id: 'id-history', hash: '#identity', scene: 'identity', js: `[...document.querySelectorAll('#identity button')].find(x => x.textContent.trim() === '이력과 도구').click()` },
   { id: 'id-career', hash: '#identity', scene: 'identity', js: `[...document.querySelectorAll('#identity button')].find(x => x.textContent.trim() === '이력과 도구').click(); setTimeout(() => [...document.querySelectorAll('#identity button')].find(x => x.textContent.trim() === '경력').click(), 300)` },
+  { id: 'id-tools', hash: '#identity', scene: 'identity', js: `[...document.querySelectorAll('#identity button')].find(x => x.textContent.trim() === '이력과 도구').click(); setTimeout(() => [...document.querySelectorAll('#identity button')].find(x => x.textContent.trim() === '사용 도구').click(), 300)` },
   { id: 'player-mmo', hash: '#player', scene: 'player', js: `[...document.querySelectorAll('#player *')].find(e => e.shadowRoot).shadowRoot.querySelectorAll('[data-tab]')[1].click()` },
   ...['map','identity','philosophy','who','cats','dawn','tarot','bot','story','archive'].map(id => ({ id: 'ch-' + id, hash: '#' + id, scene: id })),
 ];
