@@ -525,6 +525,31 @@ function configureDawn(scene, [analysis, npc, route], links) {
       if (flow) slot.append(flow.cloneNode(true));
     }
   });
+  // 여정 길 + 팻말 도감 (사용자 결정 2026-12-14)
+  route.classList.add('dawn-trail');
+  const walker = node('span', 'dawn-walker'); walker.setAttribute('aria-hidden', 'true');
+  path.append(walker);
+  all(route, '[data-panel="quest"]').forEach(panel => {
+    const i = Number(panel.dataset.index);
+    const entry = one(panel, '.travel-entry');
+    if (!entry) return;
+    const tag = node('span', 'dawn-dex-no', '퀘스트 ' + (i + 1) + ' / 3');
+    entry.append(tag);
+    const next = node('button', 'dawn-dex-next', i < 2 ? '다음 만남으로 ›' : '관계 완성 ✓');
+    next.type = 'button';
+    next.onclick = () => { if (i < 2) quests.select(i + 1); else one(scene, '[data-record-tab="0"]')?.focus({preventScroll: true}); };
+    if (i === 2) next.disabled = true;
+    entry.append(next);
+  });
+  const moveWalker = () => {
+    const on = [...path.children].findIndex(c => c.classList && c.classList.contains('questpoint') && (c.classList.contains('active') || c.getAttribute('aria-pressed') === 'true'));
+    const pts = [...path.querySelectorAll('.questpoint')];
+    const k = Math.max(0, on);
+    path.style.setProperty('--trail', ((k + .5) / pts.length * 100) + '%');
+    pts.forEach((p, i) => p.classList.toggle('passed', i <= k));
+  };
+  new MutationObserver(moveWalker).observe(path, {subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed']});
+  moveWalker();
   path.addEventListener('click', event => {
     const point = event.target.closest('.questpoint');
     if (point && !syncing) quests.select([...path.children].indexOf(point));
