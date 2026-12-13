@@ -376,8 +376,9 @@ function configureDawn(scene, [analysis, npc, route], links) {
     titles.append(node('h4', '', one(panel, '.npc-name').textContent));
     head.append(mark, node('span', 'dqw-lv', 'NPC'), titles);
     const shot = node('figure', 'dqw-shot');
-    const art = one(panel, '.portrait-stage img.character');
-    if (art) { const img = document.createElement('img'); img.src = art.currentSrc || art.src; img.alt = ''; shot.append(img); }
+    // 의뢰 장면 사진 (사용자 지정 2026-12-14): 챠이챠 = 연왕궁, 칼라 = 시장 거리. 원 저작권 © SQUARE ENIX
+    const shots = [['assets/quest-frame/shot-chaicha.webp', '연왕궁 전경', '50% 30%'], ['assets/quest-frame/shot-kala.webp', '도시 시장 거리', '50% 55%']];
+    if (shots[i]) { const img = document.createElement('img'); img.src = shots[i][0]; img.alt = shots[i][1]; img.style.objectPosition = shots[i][2]; shot.append(img); }
     const intro = node('div', 'dqw-sec');
     intro.append(node('b', 'dqw-label dqw-i-book', '개요'), node('p', '', one(panel, '.npc-intro').textContent));
     const rows = node('div', 'dqw-rows');
@@ -408,7 +409,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
       const box = win.offsetParent || stage.parentElement;
       const inset = stage.offsetWidth * .03;
       win.style.top = (stage.offsetTop + 8) + 'px';
-      win.style.width = Math.round(stage.offsetWidth * .64) + 'px';
+      win.style.setProperty('width', Math.round(stage.offsetWidth * .8) + 'px', 'important');
       if (i === 0) win.style.right = (box.clientWidth - stage.offsetLeft - stage.offsetWidth + inset) + 'px';
       else win.style.left = (stage.offsetLeft + inset) + 'px';
     } else stage.append(win);
