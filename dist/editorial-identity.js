@@ -1,7 +1,10 @@
-const skillLinks = [
-  [['FF14 : 황금의 유산', '#dawn'], ['창작 캐릭터', '#story']],
-  [['Who Am I', '#who-design'], ['던전밥', '#dungeon']],
-  [['야옹이는 못말려!', '#cats'], ['실무 경험', '#professional']]
+const skillCases = [
+  [['주어진 세계관을 분석하고 활용하는 힘', [['콘셉트 봇 연재 경험', '#bot']]],
+   ['설득력 있는 캐릭터 설계와 관계 확장', [['사이퍼즈 신규 캐릭터 창작', '#proposal:jane']]]],
+  [['개연성 있는 세계관 설계 및 시나리오 집필', [['Who Am I', '#who-design']]],
+   ['캐릭터 대화와 퀘스트를 통한 유저 경험 설계', [['FF14 : 황금의 유산', '#dawn-quests'], ['Who Am I', '#who-design']]]],
+  [['디자이너, 개발자가 활용할 수 있는 캐릭터 세부 설계', [['Who Am I', '#who'], ['콘셉트 봇', '#bot']]],
+   ['다양한 프로그램 제작 및 개발 협업 경험', [['Who Am I', '#who'], ['야옹이는 못말려!', '#cats']]]]
 ];
 
 function make(tag, className, text) {
@@ -48,6 +51,16 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
     return control;
   }
 
+  function roleList() {
+    const list = make('span', 'editorial-roles');
+    for (const [work, role] of [['Who Am I', '메인 시나리오 라이터'], ['야옹이는 못말려!', '메인 컨셉 디자이너']]) {
+      const line = make('span', 'editorial-role');
+      line.append(make('b', '', work), make('span', '', role));
+      list.append(line);
+    }
+    return list;
+  }
+
   const teamCount = originalStats[0].querySelector('strong');
   teamCount.textContent = '2건';
   const writing = originalStats[2].querySelector('strong').textContent;
@@ -56,7 +69,7 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
   career.replaceChildren();
   const history = make('div', 'editorial-experience');
   history.append(
-    metric('제작 경험', teamCount, make('span', '', '팀 프로젝트 게임 제작 · Who Am I · 야옹이는 못말려!')),
+    metric('게임 프로젝트 경험', teamCount, roleList()),
     metric('실무 경력', careerLength, make('span', '', '(주) 엔가든 IT 기업 재직 · 소프트웨어 기획'), career),
     metric('창작 경험', make('strong', '', '10년 이상'), summary)
   );
@@ -125,15 +138,19 @@ export function mountEditorialIdentity(scene, profile, openEssay) {
       button.lastElementChild.textContent = n === index ? '−' : '›';
     });
     if (index < 0) {
-      evidence.replaceChildren(make('h4', '', '기획 역량의 실제 근거'), make('p', '', '세 가지 영역을 선택하면 관련 작업과 세부 역량을 확인할 수 있습니다.'));
+      evidence.replaceChildren(make('h4', '', '강점을 증명하는 포트폴리오 사례'), make('p', '', '강점을 선택하면 관련 사례로 바로 이동할 수 있습니다.'));
       return;
     }
-    const heading = skillButtons[index].querySelector('b').textContent;
-    evidence.replaceChildren(make('h4', '', `${heading} · 실제 근거`));
-    appendDetails(evidence, profile.skills[1].slice(index * 2, index * 2 + 2));
-    const links = make('div', 'editorial-actions');
-    links.append(...skillLinks[index].map(linkTo));
-    evidence.append(links);
+    evidence.replaceChildren(make('h4', '', '강점을 증명하는 포트폴리오 사례'));
+    const list = make('div', 'editorial-cases');
+    for (const [claim, cases] of skillCases[index]) {
+      const row = make('div', 'editorial-case');
+      const links = make('div', 'editorial-case-links');
+      links.append(...cases.map(linkTo));
+      row.append(make('p', 'editorial-case-claim', claim), links);
+      list.append(row);
+    }
+    evidence.append(list);
   }
 
   const filterKeys = ['education', 'career', 'skills', 'tools'];
