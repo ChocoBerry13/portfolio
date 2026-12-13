@@ -234,6 +234,14 @@ function configureWho(scene, [emotion, clue, writing], links) {
   const screen = one(scene, '#dialogue-next');
   const caption = one(scene, '.vn-cap');
   const note = one(scene, '.investigation-note');
+  const capText = caption.firstElementChild;
+  if (capText && capText.textContent.startsWith('실제 게임 대사 ')) {
+    const rest = capText.textContent.slice('실제 게임 대사 '.length);
+    capText.replaceChildren(node('b', 'source-label'), ' ', node('span', 'source-rest'));
+    capText.firstChild.textContent = '실제 게임 대사';
+    capText.lastChild.textContent = rest;
+    capText.classList.add('source-tag');
+  }
   one(note, '#emotion-spoiler').inert = true;
   const native = node('div', 'record-native-who');
   native.append(screen, caption, note);

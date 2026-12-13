@@ -760,7 +760,7 @@
   }
 
   /* Who Am I 플레이 화면: 장면을 세로로 키우고 대사창은 하단 띠로 축소 (사용자 요청 2026-12-13) */
-  html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: clamp(205px, calc(100vh - 630px), 380px) !important; min-height: 0 !important; }
+  html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: clamp(205px, calc(100vh - 645px), 380px) !important; min-height: 0 !important; }
   html body.book-v51 #main#main > #who .record-native-who .vn-bg { height: 100% !important; object-fit: cover; object-position: center 35%; }
   html body.book-v51 #main#main > #who .record-native-who .paper-cast { height: 100% !important; }
   html body.book-v51 #main#main > #who .record-native-who .dialogue {
@@ -893,7 +893,7 @@
     html body.book-v51 #main#main > #who .fixed { padding-top: 12px !important; }
     html body.book-v51 #main#main > #who .fixed > .links { padding: 10px 8px 8px !important; margin: 10px 0 6px !important; }
     html body.book-v51 #main#main > #who .fixed > .links::before { font-size: 17px; top: -11px; left: auto; right: 10px; padding: 0 6px; background: #d9bd86; border-radius: 3px; }
-    html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: clamp(166px, calc(100vh - 640px), 270px) !important; min-height: 0 !important; }
+    html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: clamp(166px, calc(100vh - 655px), 260px) !important; min-height: 0 !important; }
   }
 
   /* 월드맵 쪽지: 요약 두 줄이 한 줄씩 들어가도록 폭 확장 (사용자 지정 문구) */
@@ -1192,6 +1192,32 @@
 
   /* 사건 파일·스케치북·대본 카드 안쪽 좌우 여백 */
   html body.book-v51 #main#main > :is(#who, #cats, #dawn) .fixed { padding-left: 18px !important; padding-right: 16px !important; box-sizing: border-box; }
+
+  /* Who Am I 설명 칸 콜라주: 출처 꼬리표, 돋보기 스티커, 대사 메모 */
+  html body.book-v51 #main#main > #who .vn-cap { align-items: center !important; }
+  html body.book-v51 #main#main > #who .vn-cap .source-tag {
+    display: inline-flex; align-items: stretch; margin: 2px 0 0 4px; font-size: 12px !important; color: #4a2e16 !important; background: #fffaf0;
+    border: 1px solid #b98a5a; box-shadow: 0 2px 3px rgba(60, 35, 10, .22); transform: rotate(-1deg);
+  }
+  html body.book-v51 #main#main > #who .vn-cap .source-label { padding: 2px 8px; background: #a8412b; color: #fff; font-weight: 900; }
+  html body.book-v51 #main#main > #who .vn-cap .source-rest { padding: 2px 9px; font-weight: 700; }
+  html body.book-v51 #main#main > #who .investigation-note { position: relative; padding-top: 14px !important; }
+  html body.book-v51 #main#main > #who .investigation-note .clue-label { display: flex !important; align-items: center; gap: 8px; font-size: 16px !important; font-weight: 900 !important; color: #3a2414 !important; padding-left: 30px; }
+  html body.book-v51 #main#main > #who .investigation-note .clue-label > span[aria-hidden] {
+    position: absolute; left: -14px; top: -14px; width: 40px; height: 40px; font-size: 0 !important; border-radius: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='17' cy='17' r='9' fill='%23dff0f2' stroke='%235a3a1c' stroke-width='3'/%3E%3Cpath d='M12 14a6 6 0 0 1 5-4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M24 24l8 8' stroke='%235a3a1c' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 30px no-repeat, #f3d36b;
+    border: 3px solid #fff; box-shadow: 0 2px 4px rgba(60, 35, 10, .4); transform: rotate(-10deg);
+  }
+  html body.book-v51 #main#main > #who .investigation-note .clue-label #emotion-index { margin-left: auto; font-size: 12px !important; font-weight: 700; color: #8e3a25; }
+  html body.book-v51 #main#main > #who .investigation-note .emotion-reply:not(:empty) {
+    position: relative; display: inline-block; margin: 6px 0 4px 4px !important; padding: 5px 12px 5px 26px !important; font-size: 12.5px !important; color: #3a2414 !important;
+    background: #fff6dc; border-left: 3px solid #c9a874; box-shadow: 0 2px 3px rgba(60, 35, 10, .18); transform: rotate(-.6deg);
+  }
+  html body.book-v51 #main#main > #who .investigation-note .emotion-reply:not(:empty)::before { content: "“"; position: absolute; left: 7px; top: -2px; font-size: 26px; font-weight: 900; color: #a8412b; line-height: 1; }
+  html body.book-v51 #main#main > #who .investigation-note .emotion-source:not(:empty) {
+    display: inline-block; margin-top: 2px; padding: 1px 8px; font-size: 11.5px !important; font-weight: 900; color: #fff !important; background: #a8412b; transform: rotate(-1deg);
+    box-shadow: 0 1px 2px rgba(60, 35, 10, .3);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
