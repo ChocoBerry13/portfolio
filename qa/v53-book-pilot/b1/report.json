@@ -1,0 +1,34 @@
+[
+  {
+    "name": "1920-professional",
+    "hash": "#professional",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
+    ]
+  },
+  {
+    "name": "1920-ch-identity",
+    "hash": "#identity",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": []
+  },
+  {
+    "name": "1920-ch-who",
+    "hash": "#who",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": []
+  }
+]

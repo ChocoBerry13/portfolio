@@ -658,6 +658,107 @@
     letter-spacing: .02em;
   }
   html body.book-v51 #main > #works.s03 .bp-kind { font-family: "BP Hand", cursive; font-size: 16px; font-weight: 400; padding: 1px 6px 0; }
+  /* ===== 3차 1묶음: Who Am I → 사건 파일·수사 기록철 (2026-12-13 승인) ===== */
+  /* 좌면: 마닐라 서류철 + 라벨 탭 */
+  html body.book-v51 #main#main > #who .fixed {
+    position: relative;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 27px, rgba(140, 110, 60, .07) 27px 28px),
+      #f1e2bd !important;
+    border: 1px solid #cdb27a !important;
+    border-radius: 2px 8px 4px 4px;
+    box-shadow: 3px 4px 0 -1px #e3cf9f, 4px 6px 8px rgba(90, 65, 30, .22) !important;
+    padding-top: 30px !important;
+    margin-top: 16px;
+  }
+  html body.book-v51 #main#main > #who .fixed::before {
+    content: "CASE FILE · 사건 파일";
+    position: absolute; top: -17px; left: 18px;
+    padding: 3px 16px 2px;
+    background: #e8d19c; border: 1px solid #cdb27a; border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    font-family: "BP Hand", cursive; font-size: 19px; color: #6b4a26; line-height: 1;
+  }
+  html body.book-v51 #main#main > #who .fixed > .index-tag::before { content: "수사 대상 · "; color: #8e3a25; }
+  /* 증거 사진: 클립 + 흰 테두리 */
+  html body.book-v51 #main#main > #who .fixed > .photo { position: relative; transform: rotate(-.8deg); }
+  html body.book-v51 #main#main > #who .fixed > .photo::before {
+    content: ""; position: absolute; top: -14px; left: 26px; z-index: 2;
+    width: 14px; height: 40px;
+    border: 3px solid #8d8d8d; border-radius: 8px; border-bottom-color: transparent;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5);
+  }
+  /* 첨부 증거물 봉투: 사진 바로 아래로 승격 */
+  html body.book-v51 #main#main > #who .fixed > .photo { order: 1; }
+  html body.book-v51 #main#main > #who .fixed > .links { order: 2; }
+  html body.book-v51 #main#main > #who .fixed > .intro { order: 3; }
+  html body.book-v51 #main#main > #who .fixed > .features { order: 4; }
+  html body.book-v51 #main#main > #who .fixed > .links {
+    position: relative;
+    margin: 4px 0 8px !important;
+    padding: 24px 10px 10px !important;
+    background:
+      linear-gradient(160deg, transparent 0 48%, rgba(120, 85, 40, .12) 48% 52%, transparent 52%) top / 100% 22px no-repeat,
+      #d9bd86 !important;
+    border: 1px solid #b8955a !important;
+    border-radius: 3px;
+  }
+  html body.book-v51 #main#main > #who .fixed > .links::before {
+    content: "첨부 증거물";
+    position: absolute; top: 3px; left: 12px;
+    font-family: "BP Hand", cursive; font-size: 19px; color: #5e3e1c; line-height: 1;
+  }
+  html body.book-v51 #main#main > #who .fixed > .links > .record-action {
+    background: #fbf3df !important; color: #4a3326 !important;
+    border: 1px solid #b8955a !important; box-shadow: 0 1px 0 rgba(90, 65, 30, .25) !important;
+  }
+  /* 기본 정보: 증거 라벨 카드 */
+  html body.book-v51 #main#main > #who .fixed > .features > div {
+    background: #fffaf0 !important; border: 1px dashed #b8955a !important;
+  }
+  /* 우면: 수사 기록 라벨 + 대비 복구 */
+  html body.book-v51 #main#main > #who .record-side > .record-label > strong::before {
+    content: "수사 기록 · "; font-family: "BP Hand", cursive; font-size: 19px; font-weight: 400; color: #8e3a25;
+  }
+  html body.book-v51 #main#main > #who .record-side :is(.record-preview, .note-small, .policy-note, .clue-view > small, .ending-view > p, .contribution-pair p) { color: #4f3b2b !important; }
+  html body.book-v51 #main#main > #who .record-paper { background-color: #fffaf0 !important; }
+
+  /* ===== 3차 1묶음: 자기소개 → 저자 소개 면 + 판권면 (2026-12-13 승인) ===== */
+  html body.book-v51 #main#main > #identity .editorial-profile { position: relative; }
+  html body.book-v51 #main#main > #identity .editorial-profile > h2::before {
+    content: "저자 소개"; display: block; margin-bottom: 4px;
+    font-family: "BP Hand", cursive; font-size: 24px; font-weight: 400; color: #8e3a25; line-height: 1;
+  }
+  /* 초상: 사진을 테이프로 붙인 저자 사진 */
+  html body.book-v51 #main#main > #identity .editorial-portrait .photo { position: relative; transform: rotate(-2deg); }
+  html body.book-v51 #main#main > #identity .editorial-portrait .photo::before {
+    content: ""; position: absolute; top: -8px; left: 50%; z-index: 2;
+    width: 54px; height: 16px; margin-left: -27px;
+    background: rgba(226, 200, 140, .85); transform: rotate(4deg);
+  }
+  /* 경력 수치 3종: 판권면 서지 정보 */
+  html body.book-v51 #main#main > #identity .editorial-experience {
+    position: relative;
+    margin-top: 14px !important;
+    padding: 22px 14px 8px !important;
+    border: 1px solid #b9a27a !important;
+    border-width: 2px 0 1px !important;
+    background: transparent !important;
+  }
+  html body.book-v51 #main#main > #identity .editorial-experience::before {
+    content: "판 권";
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    padding: 0 12px; background: #fffaf0;
+    font-size: 12px; font-weight: 800; letter-spacing: .4em; color: #6b5640;
+  }
+  html body.book-v51 #main#main > #identity .editorial-experience > .editorial-metric {
+    border-color: rgba(185, 162, 122, .45) !important; border-style: dotted !important;
+  }
+  /* 우면: 세 가지 기획 강점을 목차처럼 */
+  html body.book-v51 #main#main > #identity .editorial-chapter-paper {
+    background: repeating-linear-gradient(0deg, transparent 0 27px, rgba(140, 110, 60, .06) 27px 28px), #fffaf0 !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }

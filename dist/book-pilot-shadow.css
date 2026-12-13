@@ -104,3 +104,61 @@
   .folio .top > .memo .memo-line { display: block; }
   .folio .record-side > :is(.record-label, .tab-preview) { padding-right: 240px !important; }
 }
+
+/* ===== 3차 1묶음: 실무 경험 → 업무 장부·서식철 (2026-12-13 승인) ===== */
+@media (min-width: 901px) {
+  .folio[data-work="professional"] .fixed {
+    position: relative;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(70, 110, 130, .09) 25px 26px), #fbf7ea !important;
+    border: 1px solid #c9b48a !important;
+    border-left: 10px solid #4f6b5a !important;
+    box-shadow: 3px 4px 8px rgba(70, 55, 30, .18) !important;
+    padding-top: 26px !important;
+  }
+  .folio[data-work="professional"] .fixed::before {
+    content: "업무 장부 · LEDGER";
+    position: absolute; top: 4px; right: 14px;
+    font-family: "BP Hand", cursive; font-size: 19px; color: #4f6b5a; line-height: 1;
+  }
+  .folio[data-work="professional"] .fixed > .features > div {
+    background: #fffdf5 !important;
+    border: 0 !important; border-bottom: 3px double #4f6b5a !important;
+  }
+  /* 프로젝트 7종: 장부 행 */
+  .folio[data-work="professional"] .project-sheet {
+    grid-template-columns: 1fr !important; gap: 0 !important;
+    border: 1px solid #c9b48a; background: #fffdf5;
+    position: relative;
+  }
+  .folio[data-work="professional"] .project-sheet::before {
+    content: "번호    프로젝트";
+    white-space: pre;
+    display: block; padding: 4px 10px 3px;
+    background: #e6ecdf; border-bottom: 2px solid #4f6b5a;
+    font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #3d5546;
+  }
+  .folio[data-work="professional"] .project-sheet > button {
+    min-height: 0 !important; height: auto !important;
+    padding: 5px 10px !important; margin: 0 !important;
+    border: 0 !important; border-bottom: 1px solid rgba(79, 107, 90, .25) !important;
+    border-radius: 0 !important; box-shadow: none !important;
+    background: linear-gradient(90deg, transparent 38px, rgba(168, 65, 43, .45) 38px 39px, transparent 39px) !important;
+    text-align: left !important;
+  }
+  .folio[data-work="professional"] .project-sheet > button small { width: 30px; color: #4f6b5a !important; font-weight: 800; }
+  .folio[data-work="professional"] .project-sheet > button strong { font-size: 14px !important; color: #3f2c20 !important; }
+  .folio[data-work="professional"] .project-sheet > button[aria-pressed="true"] {
+    background:
+      linear-gradient(90deg, transparent 38px, rgba(168, 65, 43, .45) 38px 39px, transparent 39px),
+      rgba(239, 223, 158, .75) !important;
+  }
+  /* 선택 프로젝트: 업무 서식 1장 */
+  .folio[data-work="professional"] .project-detail {
+    position: relative;
+    background: #fffdf5 !important;
+    border: 1px solid #c9b48a !important; border-top: 4px solid #4f6b5a !important;
+    box-shadow: 2px 3px 6px rgba(70, 55, 30, .15) !important;
+  }
+  .folio[data-work="professional"] .project-detail > small::before { content: "업무 서식 · "; font-family: "BP Hand", cursive; font-size: 17px; color: #4f6b5a; }
+  .folio[data-work="professional"] .record-label > strong::before { content: "장부 · "; font-family: "BP Hand", cursive; font-size: 19px; font-weight: 400; color: #4f6b5a; }
+}
