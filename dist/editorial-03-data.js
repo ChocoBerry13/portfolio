@@ -30,7 +30,7 @@ export const stage03 = {
         "추론·공감",
         "최종 판단"
       ],
-      "imagePath": "assets/who-am-i-investigation.jpg",
+      "imagePath": "assets/phil-cards/who-pair.webp",
       "alt": "Who Am I · 시나리오와 감정선 설계",
       "link": "#who-design"
     },
@@ -47,7 +47,7 @@ export const stage03 = {
         "행동·관계",
         "인물의 선택"
       ],
-      "imagePath": "assets/feedback-recovery/dawn-cover-popup.webp",
+      "imagePath": "assets/phil-cards/dawn-pair.webp",
       "alt": "황금의 유산 · 신규 인물 두 명과 도시를 표현한 AI 보조 콘셉트 일러스트",
       "link": "#dawn"
     },
