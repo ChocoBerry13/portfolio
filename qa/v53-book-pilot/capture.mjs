@@ -29,6 +29,7 @@ const allStates = [
   { id: 'phil-3', hash: '#philosophy', scene: 'philosophy', js: `[...document.querySelectorAll('#philosophy a.s03-tab')].find(x => x.textContent.trim().startsWith('캐릭터'))?.click()` },
   { id: 'story-events', hash: '#story', scene: 'story', js: `[...document.querySelectorAll('#story *')].find(e => e.shadowRoot).shadowRoot.querySelector('#tab-1').click()` },
   { id: 'prof-2', hash: '#professional', scene: 'professional', js: `[...document.querySelectorAll('#professional *')].find(e => e.shadowRoot).shadowRoot.querySelector('#tab-1').click()` },
+  { id: 'player-lens', hash: '#player', scene: 'player' },
   { id: 'player-mmo', hash: '#player', scene: 'player', js: `[...document.querySelectorAll('#player *')].find(e => e.shadowRoot).shadowRoot.querySelectorAll('[data-tab]')[1].click()` },
   ...['map','identity','philosophy','who','cats','dawn','tarot','bot','story','archive'].map(id => ({ id: 'ch-' + id, hash: '#' + id, scene: id })),
 ];
