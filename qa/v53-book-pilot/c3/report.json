@@ -1,0 +1,15 @@
+[
+  {
+    "name": "1280-ch-archive",
+    "hash": "#archive",
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "dpr": 1,
+    "overflowX": 0,
+    "overflowY": 0,
+    "sceneHeight": 690,
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8080/favicon.ico"
+    ]
+  }
+]

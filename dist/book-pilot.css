@@ -1054,6 +1054,10 @@
   html body.book-v51 #main#main > section[id] .fixed > .links > :is(a, button) { flex: 1 1 auto !important; height: 32px !important; padding: 0 10px 0 22px !important; font-size: 12.5px !important; }
   html body.book-v51 #main#main > section[id] .fixed > .links > :is(a, button)::before { left: 7px !important; width: 8px !important; height: 8px !important; margin-top: -4px !important; }
 
+  /* 이미지 빈 공간: 오려낸 그림·원본 비율 자료는 사진 매트, 대표 썸네일은 꽉 채움 */
+  html body.book-v51 #main#main > #philosophy .s03-index-art, html body.book-v51 #main#main > #cats .polaroid { background: linear-gradient(135deg, #8e6a40 0 9px, transparent 9px) top left / 18px 18px no-repeat, linear-gradient(225deg, #8e6a40 0 9px, transparent 9px) top right / 18px 18px no-repeat, linear-gradient(45deg, #8e6a40 0 9px, transparent 9px) bottom left / 18px 18px no-repeat, linear-gradient(315deg, #8e6a40 0 9px, transparent 9px) bottom right / 18px 18px no-repeat, radial-gradient(rgba(120, 90, 40, .16) 1px, transparent 1.4px) 0 0 / 10px 10px, #f1e5c8 !important; }
+  html body.book-v51 #main#main > #philosophy .s03-index-art img, html body.book-v51 #main#main > #cats .polaroid img { background: transparent !important; }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }

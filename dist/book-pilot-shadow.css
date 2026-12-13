@@ -330,3 +330,35 @@
   }
   .folio :is(.record-prev, .record-next):disabled { opacity: .4; }
 }
+/* 이미지 빈 공간 처리 */
+@media (min-width: 901px) {
+  .folio[data-work="player"] img[src*="assets/game-"], .folio[data-work="bot"] .photo img[src*="maze-runner"] { object-fit: cover !important; }
+  .folio[data-work="archive"] :is(.book-cover, .reading-book) img { object-fit: cover !important; }
+  .folio[data-work="story"] .photo:has(img[src*="ff14-original-work"]) { background: #fff !important; }
+  .folio:is([data-work="professional"], [data-work="archive"], [data-work="tarot"]) .photo { background: linear-gradient(135deg, #8e6a40 0 9px, transparent 9px) top left / 18px 18px no-repeat, linear-gradient(225deg, #8e6a40 0 9px, transparent 9px) top right / 18px 18px no-repeat, linear-gradient(45deg, #8e6a40 0 9px, transparent 9px) bottom left / 18px 18px no-repeat, linear-gradient(315deg, #8e6a40 0 9px, transparent 9px) bottom right / 18px 18px no-repeat, radial-gradient(rgba(120, 90, 40, .16) 1px, transparent 1.4px) 0 0 / 10px 10px, #f1e5c8 !important; }
+  .folio[data-work="tarot"] .tarot-card { background: radial-gradient(rgba(120, 90, 40, .14) 1px, transparent 1.4px) 0 0 / 10px 10px, #f3e8cc !important; }
+}
+/* 서재 왼쪽 그림: 실제 대표작 표지로 꾸린 책장 (1안) */
+@media (min-width: 901px) {
+  .folio[data-work="archive"] .fixed .photo {
+    position: relative; min-height: 128px; overflow: hidden;
+    background:
+      linear-gradient(#7a5530, #5a3a1c) left 10px bottom 14px / calc(100% - 20px) 9px no-repeat,
+      linear-gradient(#a8412b, #a8412b) 286px calc(100% - 23px) / 13px 74px no-repeat,
+      linear-gradient(#4d5a4a, #4d5a4a) 301px calc(100% - 23px) / 12px 68px no-repeat,
+      linear-gradient(#c9a874, #c9a874) 315px calc(100% - 23px) / 14px 76px no-repeat,
+      linear-gradient(#6b4a2b, #6b4a2b) 331px calc(100% - 23px) / 11px 64px no-repeat,
+      #efe2c4 !important;
+  }
+  .folio[data-work="archive"] .fixed .photo > img { visibility: hidden !important; height: 104px !important; }
+  .folio[data-work="archive"] .fixed .photo::before, .folio[data-work="archive"] .fixed .photo::after,
+  .folio[data-work="archive"] .fixed .photo > figcaption::before, .folio[data-work="archive"] .fixed .photo > figcaption::after {
+    content: "" !important; display: block !important; position: absolute !important; top: auto !important; right: auto !important; bottom: 23px !important; width: 56px !important; height: 80px !important; margin: 0 !important; opacity: 1 !important; background-size: cover !important; background-position: center !important; background-color: transparent !important;
+    border: 2px solid #fffaf0; box-shadow: 2px 3px 4px rgba(60, 35, 10, .35); border-radius: 2px 4px 4px 2px;
+  }
+  .folio[data-work="archive"] .fixed .photo::before { left: 20px; background-image: url("assets/who-exhibit/play-0030s.webp"); transform: rotate(-2deg); }
+  .folio[data-work="archive"] .fixed .photo::after { left: 84px; background-image: url("assets/cats-exhibit/title.webp"); }
+  .folio[data-work="archive"] .fixed .photo > figcaption::before { left: 148px; background-image: url("assets/feedback-recovery/dawn-cover-popup.webp"); transform: rotate(1.5deg); }
+  .folio[data-work="archive"] .fixed .photo > figcaption::after { left: 212px; background-image: url("assets/feedback-recovery/stage06/meal.webp"); }
+  .folio[data-work="archive"] .fixed .photo > figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-size: 11px; text-align: center; }
+}
