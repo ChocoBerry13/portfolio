@@ -2676,3 +2676,41 @@ html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry:not([aria-pres
    고정 목차 합성이 흔들릴 수 있음 → 흔들림 2회 후 정지, 목차는 별도 합성 레이어로 분리 */
 svg.bp-map .bp-doodle-note { animation-iteration-count: 2 !important; }
 html body.book-v51 > .book-index { transform: translateZ(0); backface-visibility: hidden; isolation: isolate; }
+/* ===== 2026-12-14 버튼 깜빡임: 마우스를 올리면 버튼이 위·아래로 움직여 커서가 가장자리에서 벗어났다 들어오기를 반복 → 이동 없이 그림자·색만 변화 ===== */
+html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button:hover,
+html body.book-v51 #main#main > #who .clue-view .room-set:hover,
+html body.book-v51 #main#main > #who .clue-view .inline-actions > button:hover,
+.bp-phil-card:hover, .bp-phil-card:focus-visible,
+html body.book-v51 #main .bp-phil .bp-phil-tab:hover,
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:hover { transform: rotate(0) !important; filter: brightness(1.05); }
+
+/* ===== 인물 설계: 정수리 잘림 방지 (무대 높이 안에서 위 여백 확보) ===== */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout { align-self: end !important; padding-top: 14px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: 350px !important; }
+@media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { max-height: calc(clamp(300px, calc(100vh - 380px), 400px) - 100px) !important; height: auto !important; }
+}
+
+/* ===== 연계 퀘스트: 인물 설계의 퀘스트 일지·의뢰 창과 같은 결로 ===== */
+html body.book-v51 #main#main > #dawn .questpath.dawn-road {
+  background: rgba(24, 20, 16, .9) !important; border: 1px solid rgba(201, 162, 76, .6) !important; border-radius: 6px !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5), 0 6px 14px rgba(0, 0, 0, .25) !important;
+}
+html body.book-v51 #main#main > #dawn .questpath.dawn-road::before { background: repeating-linear-gradient(90deg, rgba(230, 199, 119, .55) 0 10px, transparent 10px 18px) !important; height: 3px !important; bottom: 16px !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint {
+  background: transparent !important; color: #f1e7d0 !important; border: 1px solid rgba(201, 162, 76, .35) !important; box-shadow: none !important; transform: none !important; border-radius: 4px !important;
+}
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint::after { background: rgba(230, 199, 119, .6) !important; width: 2px !important; margin-left: -1px !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint :is(.number) { background: transparent !important; border-color: #c9a24c !important; color: #e6c777 !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint b { color: #fff6dc !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint :is(small, em) { color: #cdbb95 !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:hover { background: rgba(255, 255, 255, .08) !important; filter: none; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:is(.active, [aria-pressed="true"]) {
+  background: linear-gradient(90deg, rgba(201, 162, 76, .42), rgba(201, 162, 76, .1)) !important; border-color: rgba(230, 199, 119, .9) !important; color: #fff6dc !important; box-shadow: none !important;
+}
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint:is(.active, [aria-pressed="true"]) :is(.number) { background: #c9a24c !important; color: #241a10 !important; }
+html body.book-v51 #main#main > #dawn .questpath.dawn-road { padding-bottom: 26px !important; height: auto !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+html body.book-v51 #main#main > #dawn .dawn-road .questpoint :is(small, em) { grid-column: 2 !important; }
+html body.book-v51 #main#main > #dawn .questpath.dawn-road::before { display: none !important; }
+html body.book-v51 #main#main > #dawn .questpath.dawn-road { padding-bottom: 12px !important; }
