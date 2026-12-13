@@ -368,13 +368,17 @@ function configureDawn(scene, [analysis, npc, route], links) {
     const panel = panels[i];
     if (!panel) return;
     cutouts[i] && cutouts[i].click();
+    // 배치 참고: 사용자가 준 퀘스트 창 시트(표식 → 이름 → 장면 → 개요 → 할 일). 프레임 그림은 쓰지 않고 CSS로 직접 구성
     const head = node('header', 'dqw-head');
     const mark = node('span', 'dqw-mark'); mark.innerHTML = qmarkSvg;
     const titles = node('div', 'dqw-titles');
-    titles.append(node('small', '', '신규 NPC 의뢰'), node('h4', '', one(panel, '.npc-name').textContent));
-    head.append(mark, titles);
+    titles.append(node('h4', '', one(panel, '.npc-name').textContent));
+    head.append(mark, node('span', 'dqw-lv', 'NPC'), titles);
+    const shot = node('figure', 'dqw-shot');
+    const art = one(panel, '.portrait-stage img.character');
+    if (art) { const img = document.createElement('img'); img.src = art.currentSrc || art.src; img.alt = ''; shot.append(img); }
     const intro = node('div', 'dqw-sec');
-    intro.append(node('b', 'dqw-label', '개요'), node('p', '', one(panel, '.npc-intro').textContent));
+    intro.append(node('b', 'dqw-label dqw-i-book', '개요'), node('p', '', one(panel, '.npc-intro').textContent));
     const rows = node('div', 'dqw-rows');
     all(panel, '.field-notes .notes > article').forEach(article => {
       const row = node('div', 'dqw-row');
@@ -382,6 +386,8 @@ function configureDawn(scene, [analysis, npc, route], links) {
       row.append(node('b', 'dqw-label', label ? label.textContent : ''), node('p', '', [...article.children].slice(1).map(x => x.textContent).join(' ')));
       rows.append(row);
     });
+    const todo = node('div', 'dqw-sec');
+    todo.append(node('b', 'dqw-label dqw-i-todo', '기획 포인트'), rows);
     const note = one(panel, '.portrait-leaf > small');
     const foot = node('footer', 'dqw-foot');
     const go = node('button', 'dqw-btn dqw-accept', '수락 · 연계 퀘스트 보기');
@@ -391,7 +397,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
     close.type = 'button';
     close.onclick = () => { closeQuest(); accept.focus({preventScroll: true}); };
     foot.append(go, close);
-    win.replaceChildren(head, intro, rows, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot);
+    win.replaceChildren(head, ...(shot.firstChild ? [shot] : []), intro, todo, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot);
     win.style.cssText = '';
     win.hidden = false; openIndex = i;
     if (narrowQuest.matches) stage.after(win);
