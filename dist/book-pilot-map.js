@@ -177,7 +177,7 @@ function decorate(svg) {
     nature(g, pts, c, rand);
     const m = user(g);
     const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
-    centers.push({x: m.a * cx + m.c * cy + m.e, y: m.b * cx + m.d * cy + m.f, bx: m.a * box.x + m.c * box.y + m.e, by: m.b * box.x + m.d * box.y + m.f});
+    centers.push({x: m.a * cx + m.c * cy + m.e, y: m.b * cx + m.d * cy + m.f, bx: m.a * box.x + m.c * box.y + m.e, by: m.b * box.x + m.d * box.y + m.f, bw: box.width * Math.hypot(m.a, m.b), bh: box.height * Math.hypot(m.c, m.d)});
   });
   // 1→7 순서 항로: 섬 아래(바다 위)에 붉은 점선, 섬 사이 바다 구간에 방향 화살표
   const first = regions[0];
@@ -236,7 +236,8 @@ function decorate(svg) {
     return {x, y};
   };
   centers.forEach((c, i) => {
-    const spot = labelAt(i) || {x: c.bx + 30, y: c.by + 26};
+    // 별 자리 (사용자 요청 2026-12-14): 섬의 좌상단 안쪽
+    const spot = {x: c.bx + c.bw * .13, y: c.by + c.bh * .15};
     for (let j = 0; j < (counts[i] || 0); j++) {
       const R = 19 + rand() * 5, rot = -0.35 + rand() * 0.5;
       const pts = [0, 2, 4, 1, 3, 0].map(n => {
