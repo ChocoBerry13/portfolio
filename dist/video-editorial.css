@@ -200,3 +200,6 @@ html body.v51-shell-repair > .journey .compass img{display:none!important}
  #main #dungeon .game-hud .hud-right > :first-child{flex-basis:100%}
 }
 @media(max-width:900px){#main #dawn .diagnoses .analysis-link>.arrow{font-size:16px;line-height:1}}
+@media(min-width:301px) and (max-width:600px){
+ #main #map.editorial-ready .editorial-atlas-region[data-region="2"]{padding-bottom:76px!important}
+}
