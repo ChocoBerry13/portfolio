@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>V53 책 연출 시범 전후 비교</title>
+<style>
+body{margin:0;font:14px/1.5 system-ui,sans-serif;background:#2b2520;color:#f4ead8}
+h1{font-size:18px;margin:16px}
+section{margin:0 16px 28px}
+h2{font-size:15px;margin:0 0 6px;color:#f0c99a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+figure{margin:0}figcaption{font-size:12px;color:#cdb79a}
+img{width:100%;display:block;border:1px solid #5a4a3c}
+</style></head><body>
+<h1>V53 책 연출 시범 · 전(d723f64) / 후(work/v53-book-pilot) · 동일 뷰포트</h1>
+<script>
+const shots=['1280-works','1440-works','1920-works-sel3','1280-dungeon','1440-dungeon','1440-dungeon-story','1440-dungeon-cases','1920-dungeon-story','1440-player-social'];
+for(const s of shots){document.write(`<section><h2>${s}</h2><div class="row"><figure><img src="before/${s}.jpg" alt=""><figcaption>전</figcaption></figure><figure><img src="after/${s}.jpg" alt=""><figcaption>후</figcaption></figure></div></section>`)}
+</script>
+</body></html>

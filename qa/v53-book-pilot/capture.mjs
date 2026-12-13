@@ -9,7 +9,10 @@ import { tmpdir } from 'node:os';
 const out = process.argv[2] || 'out';
 const base = process.argv[3] || 'http://127.0.0.1:8080/';
 const chrome = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const viewports = [[1280, 800], [1440, 900], [1920, 1080]];
+// VIEWPORTS="390x844,768x1024" 형식으로 변경 가능. 기본은 PC 3종
+const viewports = (process.env.VIEWPORTS || '1280x800,1440x900,1920x1080')
+  .split(',').map(v => v.split('x').map(Number));
+const mobileWidth = 900;
 const states = [
   { id: 'works', hash: '#works', scene: 'works' },
   { id: 'works-sel3', hash: '#works', scene: 'works', click: '#works .s03-work-name >> 3' },
@@ -52,11 +55,11 @@ await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable'
 
 const report = [];
 for (const [w, h] of viewports) {
-  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w <= mobileWidth && w < 768 });
   for (const st of states) {
     logs.length = 0;
     await send('Page.navigate', { url: base + '?cap=' + Date.now() + st.hash });
-    await sleep(2200);
+    await sleep(Number(process.env.WAIT || 2200));
     if (st.click) {
       const [sel, n] = st.click.split(' >> ');
       await evaluate(`document.querySelectorAll(${JSON.stringify(sel)})[${n}]?.click()`);

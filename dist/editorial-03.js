@@ -1,4 +1,5 @@
 import { stage03 } from './editorial-03-data.js';
+import { bookPages } from './book-data.js';
 
 function make(tag, className, text) {
   const node = document.createElement(tag);
@@ -131,7 +132,13 @@ export function mountWorks(scene) {
   const proofCopy = make('p');
   const proofLink = link('사례 보기', stage03.works[0].proofLink);
   stamp.append(make('small', '', '핵심 기획 사례'), selectedName);
-  proof.append(stamp, proofCopy, proofLink);
+  // V53 책 연출 시범: PC 차례 펼침면의 우면 삽화. 900px 이하에서는 CSS로 숨김
+  const plate = make('figure', 'bp-plate');
+  const plateImage = make('img');
+  plate.append(plateImage);
+  const plateExhibit = link('전시 보기', stage03.works[0].link, 's03-label bp-plate-exhibit');
+  proof.append(plate, stamp, proofCopy, proofLink, plateExhibit);
+  const coverImages = [];
   main.append(groups, proof);
 
   const buttons = [];
@@ -158,7 +165,16 @@ export function mountWorks(scene) {
       buttons.push(button);
       const meta = make('div', 's03-meta');
       meta.append(...item.meta.map(text => make('span', '', text)));
-      card.append(cover, button, make('strong', 's03-role', item.role), make('p', '', item.claim), meta);
+      // V53 차례 행: 점선 리더 + 쪽번호(전시 장 링크) + 팀/개인 배지. 쪽번호는 bookPages 순서 기준
+      const page = bookPages.findIndex(entry => '#' + entry.id === item.link) + 1;
+      const leader = make('span', 'bp-leader');
+      leader.setAttribute('aria-hidden', 'true');
+      const folio = link(String(page).padStart(2, '0'), item.link, 'bp-folio');
+      folio.setAttribute('aria-label', item.title + ' 전시 ' + page + '쪽으로 이동');
+      const kind = make('span', 'bp-kind', groupIndex ? '개인 기획' : '팀 제작');
+      coverImages[index] = cover.querySelector('img');
+      card.append(cover, button, leader, folio, kind,
+        make('strong', 's03-role', item.role), make('p', '', item.claim), meta);
       pair.append(card);
     });
     group.append(heading, pair);
@@ -169,6 +185,10 @@ export function mountWorks(scene) {
     selectedName.textContent = work.title;
     proofCopy.textContent = work.proof;
     proofLink.href = work.proofLink;
+    plateImage.src = coverImages[index].currentSrc || coverImages[index].src;
+    plateImage.alt = coverImages[index].alt;
+    plateExhibit.href = work.link;
+    plateExhibit.setAttribute('aria-label', work.title + ' 전시 보기');
     buttons.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
       button.parentElement.classList.toggle('is-selected', i === index);

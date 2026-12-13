@@ -1,0 +1,184 @@
+[
+  {
+    "name": "1280-works",
+    "hash": "#works",
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 690,
+    "errors": [
+      "log: Failed to load resource: the server responded with a status of 404 (File not found) http://127.0.0.1:8081/favicon.ico"
+    ]
+  },
+  {
+    "name": "1280-works-sel3",
+    "hash": "#works",
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 690,
+    "errors": []
+  },
+  {
+    "name": "1280-dungeon",
+    "hash": "#dungeon",
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 690,
+    "errors": []
+  },
+  {
+    "name": "1280-dungeon-story",
+    "hash": "#dungeon-story",
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 690,
+    "errors": []
+  },
+  {
+    "name": "1280-dungeon-cases",
+    "hash": "#dungeon-cases",
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 690,
+    "errors": []
+  },
+  {
+    "name": "1280-player-social",
+    "hash": "#player-social",
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 690,
+    "errors": []
+  },
+  {
+    "name": "1440-works",
+    "hash": "#works",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1440-works-sel3",
+    "hash": "#works",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1440-dungeon",
+    "hash": "#dungeon",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1440-dungeon-story",
+    "hash": "#dungeon-story",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1440-dungeon-cases",
+    "hash": "#dungeon-cases",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1440-player-social",
+    "hash": "#player-social",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 778,
+    "errors": []
+  },
+  {
+    "name": "1920-works",
+    "hash": "#works",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": []
+  },
+  {
+    "name": "1920-works-sel3",
+    "hash": "#works",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": []
+  },
+  {
+    "name": "1920-dungeon",
+    "hash": "#dungeon",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": []
+  },
+  {
+    "name": "1920-dungeon-story",
+    "hash": "#dungeon-story",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": []
+  },
+  {
+    "name": "1920-dungeon-cases",
+    "hash": "#dungeon-cases",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": []
+  },
+  {
+    "name": "1920-player-social",
+    "hash": "#player-social",
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "dpr": 1,
+    "overflowX": 0,
+    "sceneHeight": 925,
+    "errors": []
+  }
+]

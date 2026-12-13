@@ -1,0 +1,503 @@
+/* V53 책 연출 시범 (2026-12-13)
+   범위: PC(901px 이상)의 대표작 허브(#works, 차례)와 던전밥(#dungeon, 요리책 + 모험 일지)
+   공통 문법: 1) 펼침면 좌=맥락·역할 / 우=근거·삽화  2) 쪽번호·우측 갈피 현행 유지
+             3) 증빙 = 각주·부록 표기          4) 위치 표시는 장 리본 1개, 노란 메모는 부제로 흡수
+   900px 이하는 기존 V5.2 화면 유지. 이 파일은 마지막에 로드되며 다른 장에는 영향 없음 */
+
+/* 900px 이하: 시범용 추가 요소 숨김(기존 모바일 화면 유지) */
+@media (max-width: 900px) {
+  #works :is(.bp-plate, .bp-plate-exhibit, .bp-leader, .bp-folio, .bp-kind) { display: none !important; }
+}
+
+@media (min-width: 901px) {
+  /* ---------- 공통 문법 4: 노란 메모 → 리본 옆 부제 1줄 ---------- */
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .v51-memo {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 6px 6px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: baseline !important;
+    align-self: end !important;
+    justify-content: flex-end !important;
+    gap: 2px 10px !important;
+    text-align: right;
+    transform: none !important;
+  }
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .v51-memo::before,
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-titleband > .v51-memo::after { display: none !important; }
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-memo .v51-memo-kicker {
+    display: inline !important;
+    font-size: 12px !important;
+    letter-spacing: .08em;
+    color: #9a5a3e !important;
+  }
+  html body.book-v51 #main > :is(#works, #dungeon) .v51-memo strong {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    font-style: italic;
+    color: #5d4331 !important;
+    border-bottom: 1px solid #c8a77c;
+    padding-bottom: 1px;
+  }
+
+  /* ================= 대표작 허브: 차례(목차) 펼침면 ================= */
+  html body.book-v51 #main > #works.s03 > .s03-paper:not(.s03-extra-grid) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    gap: 0;
+    padding: 10px 14px 8px !important;
+    position: relative;
+  }
+  /* 좌면: 차례 */
+  html body.book-v51 #main > #works.s03 .s03-work-groups {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px !important;
+    padding: 0 20px 0 4px;
+    position: relative;
+    border-right: 1px solid #d3bb94;
+    box-shadow: 14px 0 16px -16px rgba(96, 64, 34, .45);
+  }
+  /* 차례 표제 */
+  html body.book-v51 #main > #works.s03 .s03-work-groups::before {
+    content: "차 례";
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: .5em;
+    color: #8a5a3e;
+    text-align: center;
+    padding-bottom: 1px;
+    border-bottom: 3px double #c9ab82;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work-group {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work-group > header {
+    margin: 0 !important;
+    padding: 1px 0 !important;
+    min-height: 0 !important;
+    border-bottom: 1px solid #dcc6a3;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work-group > header small { font-size: 11px; }
+  html body.book-v51 #main > #works.s03 .s03-work-pair {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2px !important;
+  }
+  /* 차례 1행 = 표지 삽화 | 제목·배지·점선 리더·쪽번호 / 역할 / 한 줄 요약 / 메타 */
+  html body.book-v51 #main > #works.s03 .s03-work {
+    display: grid !important;
+    grid-template-columns: 100px minmax(0, max-content) auto minmax(16px, 1fr) auto;
+    grid-template-areas:
+      "cover name kind leader folio"
+      "cover role role role role"
+      "cover claim claim claim claim"
+      "cover meta meta meta meta";
+    grid-template-rows: auto auto auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 0;
+    padding: 4px 6px 4px 5px !important;
+    border: 0 !important;
+    border-left: 3px solid transparent !important;
+    border-radius: 2px;
+    background: transparent;
+    transition: background-color .18s ease, border-color .18s ease;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work:hover { background: rgba(240, 223, 189, .38); }
+  html body.book-v51 #main > #works.s03 .s03-work.is-selected {
+    background: rgba(240, 223, 189, .72) !important;
+    border-left-color: #a8573a !important;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work .s03-cover {
+    grid-area: cover;
+    align-self: start;
+    padding: 3px;
+    box-shadow: 0 2px 4px rgba(119, 86, 49, .25);
+  }
+  html body.book-v51 #main > #works.s03 .s03-work .s03-cover img {
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work .s03-cover span { font-size: 11px; padding: 1px 2px; }
+  html body.book-v51 #main > #works.s03 .s03-work-name {
+    grid-area: name;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    gap: 8px;
+    min-height: 24px !important;
+    min-width: 0;
+    padding: 0 !important;
+    font-size: 17px !important;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work-name small {
+    font-size: 11px !important;
+    color: #9a7451;
+    border: 1px solid #ccb08a;
+    border-radius: 10px;
+    padding: 0 7px;
+    line-height: 1.6;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work-name[aria-pressed="true"] small {
+    background: #a8573a; border-color: #a8573a; color: #fffaf0;
+  }
+  html body.book-v51 #main > #works.s03 .bp-kind {
+    grid-area: kind;
+    justify-self: start;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 6px 3px;
+    border-radius: 2px;
+    color: #6d4630;
+    background: #ead6b5;
+    white-space: nowrap;
+  }
+  html body.book-v51 #main > #works.s03 .s03-personal .bp-kind { background: #d7dfc5; color: #4c5a41; }
+  html body.book-v51 #main > #works.s03 .bp-leader {
+    grid-area: leader;
+    align-self: center;
+    height: 0;
+    border-bottom: 2px dotted #bb9c74;
+    margin-top: 6px;
+  }
+  html body.book-v51 #main > #works.s03 .bp-folio {
+    grid-area: folio;
+    min-width: 32px;
+    min-height: 32px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #9a4e35;
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  html body.book-v51 #main > #works.s03 .bp-folio:is(:hover, :focus-visible) { background: #a8573a; color: #fffaf0; }
+  html body.book-v51 #main > #works.s03 .s03-work .s03-role { grid-area: role; font-size: 14px !important; line-height: 1.25; }
+  html body.book-v51 #main > #works.s03 .s03-work p {
+    grid-area: claim;
+    font-size: 14px !important;
+    line-height: 1.3;
+    color: #4f3b2d;
+  }
+  html body.book-v51 #main > #works.s03 .s03-work .s03-meta {
+    grid-area: meta;
+    align-self: start;
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0 10px !important;
+    font-size: 12px !important;
+    color: #7c6049;
+  }
+
+  /* 우면: 선택한 작품의 도판 + 근거(각주형) */
+  html body.book-v51 #main > #works.s03 .s03-proof {
+    display: grid !important;
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas:
+      "plate plate plate"
+      "stamp stamp stamp"
+      "copy copy copy"
+      "case exhibit .";
+    align-content: start;
+    gap: 8px 10px !important;
+    margin: 0 !important;
+    padding: 0 6px 0 24px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  html body.book-v51 #main > #works.s03 .bp-plate {
+    grid-area: plate;
+    margin: 0;
+    padding: 8px 8px 10px;
+    background: #fffaf0;
+    border: 1px solid #d6bf99;
+    box-shadow: 0 3px 10px rgba(96, 64, 34, .18);
+    transform: rotate(.4deg);
+  }
+  html body.book-v51 #main > #works.s03 .bp-plate img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #efe2cc;
+  }
+  html body.book-v51 #main > #works.s03 .s03-proof-stamp {
+    grid-area: stamp;
+    display: flex !important;
+    align-items: baseline;
+    gap: 10px;
+    padding-top: 2px;
+    border-bottom: 1px solid #d3bb94;
+  }
+  html body.book-v51 #main > #works.s03 .s03-proof-stamp small { font-size: 12px !important; letter-spacing: .04em; }
+  html body.book-v51 #main > #works.s03 .s03-proof-stamp small::before { content: "도판 · "; }
+  html body.book-v51 #main > #works.s03 .s03-proof-stamp strong { font-size: 20px !important; color: #5a3b29; }
+  html body.book-v51 #main > #works.s03 .s03-proof > p {
+    grid-area: copy;
+    font-size: 15px !important;
+    line-height: 1.45;
+    font-weight: 700;
+    margin: 0;
+  }
+  /* 공통 문법 3: 근거 = 각주 기호 */
+  html body.book-v51 #main > #works.s03 .s03-proof > p::after {
+    content: "*";
+    color: #a8573a;
+    font-weight: 800;
+    margin-left: 2px;
+    vertical-align: super;
+    font-size: 12px;
+  }
+  /* 버튼 위계: 주 행동(사례 보기) 채움, 보조(전시 보기) 외곽선 */
+  html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit) {
+    grid-area: case;
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 15px;
+    color: #fffaf0;
+    background: #a8573a !important;
+    border-radius: 3px;
+    box-shadow: 0 2px 0 #7e3e27;
+  }
+  html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit)::before {
+    content: "*";
+    margin-right: 2px;
+  }
+  html body.book-v51 #main > #works.s03 .s03-proof > a.s03-label:not(.bp-plate-exhibit):is(:hover, :focus-visible) { background: #8c4329 !important; }
+  html body.book-v51 #main > #works.s03 .bp-plate-exhibit {
+    grid-area: exhibit;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+    background: transparent !important;
+    border: 1px solid #b08a63 !important;
+    border-radius: 3px;
+  }
+  html body.book-v51 #main > #works.s03 .bp-plate-exhibit:is(:hover, :focus-visible) { background: #f0dfbd !important; }
+
+  /* ================= 던전밥: 요리책(좌) + 모험 일지(우) ================= */
+  /* 좌면: 레시피 카드 */
+  html body.book-v51 #main > #dungeon .spread-main > .fixed {
+    padding: 12px 14px 12px !important;
+    background:
+      linear-gradient(#b5452f, #b5452f) top / 100% 4px no-repeat,
+      repeating-linear-gradient(transparent 0 25px, rgba(150, 120, 80, .13) 25px 26px),
+      #fffaf0 !important;
+    border: 1px solid #dcc6a0;
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(96, 64, 34, .16);
+    box-sizing: border-box;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .index-tag::before {
+    content: "RECIPE · ";
+    letter-spacing: .1em;
+    color: #b5452f;
+    font-weight: 800;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .photo {
+    transform: rotate(-1.2deg);
+    position: relative;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .photo::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 86px;
+    height: 20px;
+    margin-left: -43px;
+    background: rgba(236, 214, 160, .85);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+    transform: rotate(2deg);
+    z-index: 1;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .intro {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-left: 3px solid #b5452f !important;
+    padding: 2px 0 2px 10px !important;
+    font-size: 15px !important;
+  }
+  /* 공통 문법 3: 본문 각주 기호 → 하단 부록 A·B */
+  html body.book-v51 #main > #dungeon .fixed > .intro::after {
+    content: "A·B";
+    font-size: 10px;
+    font-weight: 800;
+    color: #b5452f;
+    vertical-align: super;
+    margin-left: 3px;
+  }
+  /* 재료표: 수치 띠를 재료 목록처럼(점선 리더) */
+  html body.book-v51 #main > #dungeon .fixed > .features {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2px !important;
+    padding: 6px 4px 4px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px dashed #c9a87e !important;
+    box-shadow: none !important;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .features::before {
+    content: "재료";
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .3em;
+    color: #b5452f;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .features > div {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: flex-start !important;
+    gap: 8px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: left !important;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .features > div > b { order: 1; font-size: 15px !important; white-space: nowrap; }
+  html body.book-v51 #main > #dungeon .fixed > .features > div::after {
+    content: "";
+    order: 2;
+    flex: 1;
+    border-bottom: 2px dotted #c3a47a;
+    transform: translateY(-4px);
+  }
+  html body.book-v51 #main > #dungeon .fixed > .features > div > span { order: 3; font-size: 13px !important; white-space: nowrap; }
+  /* 부록: 증빙 자료 = 부록 A·B */
+  html body.book-v51 #main > #dungeon .fixed > .links {
+    counter-reset: appendix;
+    gap: 8px !important;
+    padding-top: 6px;
+    border-top: 3px double #d0b48c;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .links > a {
+    counter-increment: appendix;
+    gap: 8px;
+    min-height: 40px !important;
+    font-size: 14px !important;
+    background: #fff !important;
+    border: 1px solid #b5452f !important;
+    border-radius: 3px;
+    color: #7c2f1f !important;
+    box-shadow: none !important;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .links > a::before {
+    content: "부록 " counter(appendix, upper-alpha);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 2px;
+    color: #fffaf0;
+    background: #b5452f;
+  }
+  html body.book-v51 #main > #dungeon .fixed > .links > a:is(:hover, :focus-visible) { background: #fbeee4 !important; }
+
+  /* 우면: 모험 일지 */
+  html body.book-v51 #main > #dungeon .record-side > .record-label > strong::before {
+    content: "모험 일지 · ";
+    color: #b5452f;
+  }
+  html body.book-v51 #main > #dungeon .record-paper .record-inner:not([hidden]) {
+    background:
+      linear-gradient(90deg, transparent 22px, rgba(181, 69, 47, .35) 22px 23px, transparent 23px 26px, rgba(181, 69, 47, .35) 26px 27px, transparent 27px),
+      repeating-linear-gradient(transparent 0 27px, rgba(120, 150, 170, .12) 27px 28px),
+      #fdf6e6 !important;
+    padding-left: 38px !important;
+    box-sizing: border-box;
+  }
+  html body.book-v51 #main > #dungeon .record-inner > h2 {
+    border-bottom: 2px solid rgba(181, 69, 47, .45);
+    padding-bottom: 3px;
+  }
+  /* 생존 루틴: 조리 순서처럼 번호 */
+  html body.book-v51 #main > #dungeon .routine-rail { counter-reset: step; }
+  html body.book-v51 #main > #dungeon .routine-rail > button { counter-increment: step; }
+  html body.book-v51 #main > #dungeon .routine-rail > button::before {
+    content: counter(step);
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fffaf0;
+    background: #b98a62;
+  }
+  html body.book-v51 #main > #dungeon .routine-rail > button[aria-pressed="true"]::before { background: #b5452f; }
+  /* DAY 03 HUD = 일지 삽화(테이프로 붙인 도판) */
+  html body.book-v51 #main > #dungeon .routine-entry:not([hidden]) :is(.record-native-hud, .hud-stage) {
+    position: relative;
+    padding: 6px;
+    background: #fffaf0;
+    border: 1px solid #d8c19b;
+    box-shadow: 0 3px 8px rgba(96, 64, 34, .2);
+  }
+  html body.book-v51 #main > #dungeon .routine-entry:not([hidden]) :is(.record-native-hud, .hud-stage)::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 18px;
+    width: 70px;
+    height: 18px;
+    background: rgba(236, 214, 160, .85);
+    transform: rotate(-4deg);
+    z-index: 3;
+  }
+  /* 공략 사례 = 주방 메모(핀으로 꽂은 쪽지) */
+  html body.book-v51 #main > #dungeon #record-dungeon-cases .case-note {
+    position: relative;
+    background: #fff8d9 !important;
+    border: 1px solid #e3cf98 !important;
+    box-shadow: 0 3px 6px rgba(96, 64, 34, .18) !important;
+  }
+  html body.book-v51 #main > #dungeon #record-dungeon-cases .case-note:nth-child(1) { transform: rotate(-.8deg); }
+  html body.book-v51 #main > #dungeon #record-dungeon-cases .case-note:nth-child(3) { transform: rotate(.8deg); }
+  html body.book-v51 #main > #dungeon #record-dungeon-cases .case-note::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 11px;
+    height: 11px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e27b62, #a3341f);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    z-index: 2;
+  }
+  html body.book-v51 #main > #dungeon #record-dungeon-cases [data-panel="case"] > .eyebrow::before {
+    content: "주방 메모 · ";
+    color: #b5452f;
+    font-weight: 800;
+  }
+
+  /* 넓은 화면: 우면 도판 비중 확대 */
+  @media (min-width: 1600px) {
+    html body.book-v51 #main > #works.s03 > .s03-paper:not(.s03-extra-grid) { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
+  }
+}
