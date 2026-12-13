@@ -760,7 +760,7 @@
   }
 
   /* Who Am I 플레이 화면: 장면을 세로로 키우고 대사창은 하단 띠로 축소 (사용자 요청 2026-12-13) */
-  html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: 205px !important; min-height: 205px !important; }
+  html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: clamp(205px, calc(100vh - 630px), 380px) !important; min-height: 0 !important; }
   html body.book-v51 #main#main > #who .record-native-who .vn-bg { height: 100% !important; object-fit: cover; object-position: center 35%; }
   html body.book-v51 #main#main > #who .record-native-who .paper-cast { height: 100% !important; }
   html body.book-v51 #main#main > #who .record-native-who .dialogue {
@@ -893,7 +893,7 @@
     html body.book-v51 #main#main > #who .fixed { padding-top: 12px !important; }
     html body.book-v51 #main#main > #who .fixed > .links { padding: 10px 8px 8px !important; margin: 10px 0 6px !important; }
     html body.book-v51 #main#main > #who .fixed > .links::before { font-size: 17px; top: -11px; left: auto; right: 10px; padding: 0 6px; background: #d9bd86; border-radius: 3px; }
-    html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: 166px !important; min-height: 166px !important; }
+    html body.book-v51 #main#main > #who .record-native-who .vn-screen { height: clamp(166px, calc(100vh - 640px), 270px) !important; min-height: 0 !important; }
   }
 
   /* 월드맵 쪽지: 요약 두 줄이 한 줄씩 들어가도록 폭 확장 (사용자 지정 문구) */
