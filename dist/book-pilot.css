@@ -1190,6 +1190,9 @@
     html body.book-v51 #main#main > #who .choices[data-group="emotion"] > button[data-choice="2"]::after { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 9px; }
   }
 
+  /* 사건 파일·스케치북·대본 카드 안쪽 좌우 여백 */
+  html body.book-v51 #main#main > :is(#who, #cats, #dawn) .fixed { padding-left: 18px !important; padding-right: 16px !important; box-sizing: border-box; }
+
   @media (prefers-reduced-motion: reduce) {
     html body.book-v51 #main > #works.s03 .s03-work { transition: none; }
     html body.book-v51 > .book-index .book-tab { transition: none !important; }
