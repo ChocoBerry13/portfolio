@@ -2568,3 +2568,107 @@ html body.book-v51 #main#main > #dawn .dqw-shot { flex: none !important; }
 @media (min-width: 1200px) and (min-height: 821px) { html body.book-v51 #main#main > #dawn .dawn-quest-window { grid-template-columns: 38% minmax(0, 1fr) !important; } html body.book-v51 #main#main > #dawn .dawn-quest-window > * { min-width: 0; } }
 
 @media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) { html body.book-v51 #main#main > #dawn .dqw-shot { height: 66px !important; } }
+/* ===== FF14 인물 설계 재구성: 무대(장소·인물) + 퀘스트 일지 + 의뢰 창 (2026-12-14) ===== */
+html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal {
+  position: relative !important; display: grid !important; grid-template-columns: minmax(150px, 23%) minmax(0, 1fr) minmax(300px, 48%); grid-template-areas: "journal char win";
+  align-items: stretch; gap: 0 12px; height: auto !important; min-height: 440px; padding: 14px !important; overflow: hidden !important; box-sizing: border-box;
+  background: linear-gradient(90deg, rgba(20, 12, 6, .55), rgba(20, 12, 6, .05) 40%, rgba(20, 12, 6, .25)), var(--dqj-bg, url(assets/quest-frame/shot-chaicha.webp)) center 30% / cover no-repeat !important;
+  transition: background .4s ease;
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal.q-1 { --dqj-bg: url(assets/quest-frame/shot-kala.webp); background-position: center 60% !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal :is(.dialogue, .quest-hud, .dawn-bubble, .dawn-plate, .dawn-qmark) { display: none !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-close, html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-shot { display: none !important; }
+/* 인물: 고른 사람만 가운데 크게 */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout {
+  grid-area: char !important; position: relative !important; inset: auto !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+  align-self: end; justify-self: center; background: none !important; border: 0 !important; box-shadow: none !important; transform: none !important; opacity: 0; visibility: hidden; transition: opacity .3s ease;
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal.q-0 .dawn-cutout.left, html body.book-v51 #main#main > #dawn .vn.dawn-journal.q-1 .dawn-cutout.right { opacity: 1; visibility: visible; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img {
+  position: static !important; display: block; width: auto !important; max-width: 100% !important; height: 400px !important; max-height: none !important; object-fit: contain !important; object-position: bottom center !important;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45)); transform: none !important;
+}
+/* 퀘스트 일지 */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj {
+  grid-area: journal; align-self: start; z-index: 3; display: grid; gap: 6px; padding: 10px; border-radius: 6px;
+  background: rgba(24, 20, 16, .78); border: 1px solid rgba(201, 162, 76, .6); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5), 0 6px 14px rgba(0, 0, 0, .35); color: #f1e7d0;
+}
+html body.book-v51 #main#main > #dawn .dqj-title { font-size: 12px; letter-spacing: .08em; color: #e6c777; padding-bottom: 6px; border-bottom: 1px solid rgba(201, 162, 76, .45); }
+html body.book-v51 #main#main > #dawn .dqj-entry {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: center; padding: 7px 8px; border-radius: 4px;
+  border: 1px solid transparent; transition: background .15s, border-color .15s;
+}
+html body.book-v51 #main#main > #dawn .dqj-entry:hover { background: rgba(255, 255, 255, .08); }
+html body.book-v51 #main#main > #dawn .dqj-entry[aria-pressed="true"] { background: linear-gradient(90deg, rgba(201, 162, 76, .35), rgba(201, 162, 76, .08)); border-color: rgba(230, 199, 119, .8); }
+html body.book-v51 #main#main > #dawn .dqj-entry:focus-visible { outline: 2px solid #f6dc8a; outline-offset: 2px; }
+html body.book-v51 #main#main > #dawn .dqj-ico { width: 24px; height: 29px; }
+html body.book-v51 #main#main > #dawn .dqj-ico svg { width: 100%; height: 100%; display: block; }
+html body.book-v51 #main#main > #dawn .dqj-entry[aria-pressed="false"] .dqj-ico { filter: grayscale(.6) brightness(.85); }
+html body.book-v51 #main#main > #dawn .dqj-text { display: grid; min-width: 0; }
+html body.book-v51 #main#main > #dawn .dqj-text b { font-size: 14px; color: #fff6dc; }
+html body.book-v51 #main#main > #dawn .dqj-text small { font-size: 11px; color: #cdbb95; line-height: 1.35; }
+html body.book-v51 #main#main > #dawn .dqj-hint { font-size: 10.5px; color: #b9a67e; padding-top: 4px; }
+/* 의뢰 창: 오른쪽 칸, 흐름 안에 */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window {
+  grid-area: win; position: relative !important; inset: auto !important; top: auto !important; width: auto !important; max-height: none !important; margin: 26px 0 0 !important;
+  display: flex !important; flex-direction: column; align-self: start; animation: none;
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-rows { grid-template-columns: 1fr !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-row { display: grid; grid-template-columns: 62px 1fr; gap: 6px; align-items: baseline; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-row p { margin: 0 !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-accept { flex: none; padding: 0 22px; margin: 0 auto; }
+/* 좁은 PC: 일지를 위 가로줄로 */
+@media (min-width: 601px) and (max-width: 1199px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); grid-template-areas: "journal journal" "char win"; min-height: 0; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj { grid-template-columns: auto 1fr 1fr; align-items: center; padding: 6px 8px; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-title { border: 0; padding: 0 8px 0 2px; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-hint { display: none; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: 300px !important; }
+}
+/* 모바일: 일지 → 인물 무대 → 의뢰 창 */
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { grid-template-columns: 1fr; grid-template-areas: "journal" "char" "win"; min-height: 0; padding: 10px !important; gap: 8px; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj { grid-template-columns: 1fr 1fr; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-title, html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-hint { grid-column: 1 / -1; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: 230px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window { margin-top: 30px !important; }
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal::before, html body.book-v51 #main#main > #dawn .vn.dawn-journal::after { display: none !important; content: none !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { grid-template-rows: auto !important; min-height: 0 !important; padding: 10px 14px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window { margin-top: 22px !important; padding: 44px 26px 22px !important; gap: 4px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal :is(.dqw-sec p, .dqw-row p) { font-size: 12px !important; line-height: 1.38 !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: 380px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry { background: transparent !important; color: #f1e7d0 !important; min-height: 0 !important; height: auto !important; box-shadow: none !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry[aria-pressed="true"] { background: linear-gradient(90deg, rgba(201, 162, 76, .42), rgba(201, 162, 76, .1)) !important; border: 1px solid rgba(230, 199, 119, .85) !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry:not([aria-pressed="true"]) { border: 1px solid transparent !important; }
+@media (min-width: 601px) and (max-width: 1199px) { html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { grid-template-rows: auto auto !important; } html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: 300px !important; } }
+@media (max-width: 600px) { html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { grid-template-rows: auto auto auto !important; } html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: 230px !important; } }
+/* 낮은·좁은 PC: 일지 가로줄 + 인물 작게 + 의뢰 창 넓게(기획 포인트 3칸) */
+@media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { grid-template-columns: minmax(0, 24%) minmax(0, 1fr) !important; grid-template-areas: "journal journal" "char win" !important; grid-template-rows: auto auto !important; gap: 6px 10px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj { grid-template-columns: auto 1fr 1fr; align-items: center; padding: 5px 8px; gap: 4px 8px; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-title { border: 0 !important; padding: 0 8px 0 2px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-hint { display: none; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry { padding: 3px 8px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: 250px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-rows { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-row { display: block; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window { margin-top: 20px !important; padding: 40px 24px 18px !important; }
+}
+/* 낮은·좁은 PC 재조정: 무대는 기존 높이, 의뢰 창은 무대 오른쪽에 떠서 아래로 걸침 */
+@media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { height: clamp(300px, calc(100vh - 380px), 400px) !important; grid-template-columns: minmax(0, 30%) minmax(0, 1fr) !important; grid-template-areas: "journal journal" "char ." !important; grid-template-rows: auto minmax(0, 1fr) !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout { align-self: end; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: auto !important; max-height: calc(clamp(300px, calc(100vh - 380px), 400px) - 80px) !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window .dqw-close, html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window .dqw-shot { display: none !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window { display: flex !important; flex-direction: column; animation: none; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window .dqw-rows { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window .dqw-accept { flex: none; padding: 0 22px; margin: 0 auto; }
+}
+@media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window { padding: 40px 22px 16px !important; gap: 3px !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window :is(.dqw-sec p, .dqw-row p) { font-size: 11.5px !important; line-height: 1.35 !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-text b { font-size: 13px; white-space: nowrap; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) { html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window { padding-top: 50px !important; z-index: 30 !important; } }

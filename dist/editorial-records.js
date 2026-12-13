@@ -403,21 +403,24 @@ function configureDawn(scene, [analysis, npc, route], links) {
     win.replaceChildren(head, ...(shot.firstChild ? [shot] : []), intro, todo, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot, credit);
     win.style.cssText = '';
     win.hidden = false; openIndex = i;
-    if (narrowQuest.matches) stage.after(win);
+    const journalMode = stage.classList.contains('dawn-journal');
+    if (journalMode && !compactQuest.matches) stage.append(win);
+    else if (narrowQuest.matches) stage.after(win);
     else if (compactQuest.matches) {
       stage.after(win);
       const box = win.offsetParent || stage.parentElement;
       const inset = stage.offsetWidth * .03;
-      win.style.top = (stage.offsetTop + 8) + 'px';
-      win.style.setProperty('width', Math.round(stage.offsetWidth * .8) + 'px', 'important');
-      if (i === 0) win.style.right = (box.clientWidth - stage.offsetLeft - stage.offsetWidth + inset) + 'px';
+      const jr = journalMode && one(stage, '.dqj');
+      win.style.top = (stage.offsetTop + (jr ? jr.offsetTop + jr.offsetHeight + 36 : 8)) + 'px';
+      win.style.setProperty('width', Math.round(stage.offsetWidth * (journalMode ? .76 : .8)) + 'px', 'important');
+      if (i === 0 || journalMode) win.style.right = (box.clientWidth - stage.offsetLeft - stage.offsetWidth + inset) + 'px';
       else win.style.left = (stage.offsetLeft + inset) + 'px';
     } else stage.append(win);
     stage.classList.add('quest-open');
     stage.classList.toggle('quest-open-l', i === 1);
     stage.classList.toggle('quest-open-r', i === 0);
     accept.setAttribute('aria-expanded', 'true');
-    go.focus({preventScroll: true});
+    if (!stage.classList.contains('dawn-journal')) go.focus({preventScroll: true});
   }
   cutouts.forEach((cutout, i) => {
     const mark = node('button', `dawn-qmark dawn-qmark-${i ? 'r' : 'l'}`);
@@ -438,6 +441,33 @@ function configureDawn(scene, [analysis, npc, route], links) {
     const active = cutouts.findIndex(c => c.classList.contains('active'));
     openQuest(active < 0 ? 0 : active);
   });
+  // 인물 설계 재구성 (사용자 결정 2026-12-14: 시안 A 무대 + B 퀘스트 일지 조합)
+  // 왼쪽 퀘스트 일지(의뢰 2건) → 가운데 고른 인물 → 오른쪽 의뢰 창(항상 펼침). 무대 배경은 인물의 장소(연왕궁/시장 거리)
+  stage.classList.add('dawn-journal');
+  const journal = node('nav', 'dqj');
+  journal.setAttribute('aria-label', '퀘스트 일지');
+  journal.append(node('b', 'dqj-title', '퀘스트 일지'));
+  const entries = panels.map((panel, i) => {
+    const entry = node('button', 'dqj-entry');
+    entry.type = 'button';
+    const ico = node('span', 'dqj-ico'); ico.innerHTML = qmarkSvg;
+    const text = node('span', 'dqj-text');
+    const plate = one(stage, `.dawn-plate-${i ? 'r' : 'l'} small`);
+    text.append(node('b', '', one(panel, '.npc-name').textContent), node('small', '', plate ? plate.textContent : ''));
+    entry.append(ico, text);
+    entry.onclick = () => showJournal(i);
+    journal.append(entry);
+    return entry;
+  });
+  journal.append(node('small', 'dqj-hint', '의뢰를 골라 인물과 장소 바꾸기'));
+  stage.prepend(journal);
+  function showJournal(i) {
+    stage.classList.toggle('q-0', i === 0);
+    stage.classList.toggle('q-1', i === 1);
+    entries.forEach((entry, k) => { entry.setAttribute('aria-pressed', String(k === i)); });
+    openQuest(i);
+  }
+  showJournal(Math.max(0, cutouts.findIndex(c => c.classList.contains('active'))));
   // 01 NPC 카드 재구성 (사용자 문구 2026-12-14): 보완법 → 역할 한 줄 → 신규 NPC·이름·특징
   const npcTraits = ['건국왕의 오른팔이자 왕궁 실무자', '도시의 주민 · 소문으로 들은 모험가에게 먼저 다가감'];
   const npcRoles = ['세계의 규칙을 이해시키는 인물', '플레이어와 세계를 연결하는 인물'];

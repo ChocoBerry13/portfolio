@@ -26,7 +26,7 @@ const allStates = [
   { id: 'tarot-core', hash: '#tarot', scene: 'tarot', real: `(() => { const h=[...document.querySelectorAll('#tarot *')].find(e=>e.shadowRoot); const b=h.shadowRoot.querySelector('[data-act=question]'); const r=b.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2]; })()` },
   { id: 'dawn-b', hash: '#dawn-chaicha', scene: 'dawn' },
   { id: 'dawn-b-open', hash: '#dawn-chaicha', scene: 'dawn', click: '#dawn .quest-accept >> 0' },
-  { id: 'dawn-b-mark2', hash: '#dawn-chaicha', scene: 'dawn', click: '#dawn .dawn-qmark >> 1' },
+  { id: 'dawn-b-mark2', hash: '#dawn-chaicha', scene: 'dawn', click: '#dawn .dqj-entry >> 1' },
   { id: 'dawn-c', hash: '#dawn-route', scene: 'dawn' },
   { id: 'dawn-c3', hash: '#dawn-route', scene: 'dawn', click: '#dawn .questpoint >> 2' },
   { id: 'who-ending', hash: '#who-clue', scene: 'who', click: '#who [data-command="ending"] >> 0' },
