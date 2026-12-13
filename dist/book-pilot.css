@@ -2541,3 +2541,6 @@ html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { top: 34px !import
 @media (min-width: 1200px) and (min-height: 821px) { html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { max-height: calc(100% - 44px) !important; } }
 @media (max-width: 600px) { html body.book-v51 #main#main > #dawn .dawn-quest-window { margin-top: 40px !important; padding: 48px 26px 28px !important; min-width: 0; } }
 html body.book-v51 #main#main > #dawn .vn .dawn-quest-window { margin-top: 0 !important; top: 28px !important; }
+html body.book-v51 #main#main > #dawn .dqw-credit { position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font-size: 10px; color: #8a7a64; letter-spacing: .02em; }
+html body.book-v51 #main#main > #dawn .vn .dqw-credit { bottom: 6px; color: #6e6658; }
+html body.book-v51 #main#main > #dawn .dawn-quest-window .dqw-credit { position: static !important; display: block; margin-top: 2px; font-size: 10px; color: #7a7266 !important; text-align: center; }
