@@ -18,6 +18,7 @@ const allStates = [
   { id: 'works', hash: '#works', scene: 'works' },
   { id: 'works-sel3', hash: '#works', scene: 'works', click: '#works .s03-work-name >> 3' },
   { id: 'works-extra', hash: '#works-extra', scene: 'works' },
+  { id: 'map-doodle', hash: '#map', scene: 'map', js: `document.head.insertAdjacentHTML('beforeend', '<style>.bp-doodle *{animation:none!important}</style>')` },
   { id: 'who-clue', hash: '#who-clue', scene: 'who' },
   { id: 'who-clue-open', hash: '#who-clue', scene: 'who', click: '#who .room-reveal >> 0' },
   { id: 'who-ending', hash: '#who-clue', scene: 'who', click: '#who [data-command="ending"] >> 0' },
