@@ -141,3 +141,8 @@
  .folio .event-route .event-detail{margin:0 0 6px;border-left:3px solid #81556b;padding:8px 10px}
  .folio :is([data-act=project],[data-act=event],[data-act=lens]){scroll-margin-top:64px;scroll-margin-bottom:95px}
 }
+/* Override action-row flex rules even when the reading desk is inside the shelf. */
+@media(min-width:301px) and (max-width:600px){
+ .folio[data-work] :is(.fixed,.record-side,.late-content,.shelf,.book-detail) button:is([data-act="source"],[data-route="essay"]),
+ .folio[data-work=archive] .shelf>.book-detail .links button[data-route=essay]{display:none!important}
+}
