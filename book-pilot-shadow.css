@@ -613,3 +613,35 @@ dialog .dialog-head .close { float: none; flex: none; }
 .folio[data-work="tarot"] .tarot-card:hover img { filter: none; }
 .folio[data-work="tarot"] .question-orbit button { transition: background-color .15s ease, box-shadow .15s ease, color .15s ease !important; transform: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .folio[data-work="tarot"] .bp-card-hint { animation: none; } }
+/* ===== 기록 하단 넘김: 이전 장 글자 · 진행 점 · 다음 장 책 모서리 (2026-12-14, 대표작과 동일) ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.record-nav.bp-turn { display: flex !important; align-items: flex-end !important; justify-content: space-between !important; gap: 12px !important; min-height: 44px; padding: 6px 0 0 !important; border-top: 1px dashed rgba(120, 84, 48, .35) !important; background: none !important; }
+.record-nav.bp-turn > :is(.record-prev, .record-next) {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-grid !important; grid-auto-flow: column; align-items: baseline; gap: 6px;
+  min-width: 0 !important; height: auto !important; color: #6a4a2c !important; font: 600 13px/1.2 var(--font-sans, sans-serif) !important; transform: none !important;
+}
+.record-nav.bp-turn > :is(.record-prev, .record-next):disabled, .record-nav.bp-turn > :is(.record-prev, .record-next):empty { visibility: hidden; }
+.record-nav.bp-turn small { font-size: 11px; color: #9a7a5a; font-weight: 700; }
+.record-nav.bp-turn > .record-prev { padding: 6px 2px !important; }
+.record-nav.bp-turn > .record-prev:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.record-nav.bp-turn > .record-next {
+  position: relative; padding: 9px 34px 9px 16px !important; color: #fffaf0 !important; background: linear-gradient(135deg, #b44a32, #8e3220) !important; border-radius: 10px 2px 2px 2px !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15) !important; transition: translate .18s ease, filter .18s ease;
+}
+.record-nav.bp-turn > .record-next::after { content: ""; position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; background: linear-gradient(315deg, transparent 50%, #f3dcc0 50%, #e2c29c); box-shadow: -1px -1px 2px rgba(60, 20, 5, .35); }
+.record-nav.bp-turn > .record-next small { color: #f6d9c4; }
+.record-nav.bp-turn > .record-next b { font-size: 14px; font-weight: 800; }
+.record-nav.bp-turn > .record-next i { font-style: normal; font-size: 16px; font-weight: 800; transition: translate .18s ease; }
+.record-nav.bp-turn > .record-next:hover { filter: brightness(1.08); translate: 0 -2px; }
+.record-nav.bp-turn > .record-next:hover i { translate: 3px 0; }
+.record-nav.bp-turn > :is(.record-prev, .record-next):focus-visible { outline: 2px solid #2f5d8a; outline-offset: 3px; }
+.record-nav.bp-turn > .record-count { display: inline-flex !important; gap: 7px; align-items: center; align-self: center; font-size: 0 !important; background: none !important; border: 0 !important; padding: 0 !important; }
+.record-nav.bp-turn > .record-count i { display: block; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #a0785a; background: transparent; }
+.record-nav.bp-turn > .record-count i.on { width: 22px; border-radius: 5px; background: #a8402a; border-color: #a8402a; }
+@media (max-width: 600px) {
+  .record-nav.bp-turn > .record-prev small { display: none; }
+  .record-nav.bp-turn > .record-prev b { font-size: 12px; }
+  .record-nav.bp-turn > .record-next { padding: 8px 28px 8px 12px !important; }
+  .record-nav.bp-turn > .record-next b { font-size: 13px; }
+}
+.record-nav.bp-turn > .record-prev { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; min-height: 0 !important; }
