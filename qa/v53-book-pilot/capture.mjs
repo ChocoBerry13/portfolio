@@ -100,7 +100,8 @@ for (const [w, h] of viewports) {
         text };
     })()`);
     const name = `${w}-${st.id}`;
-    const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
+    const full = process.env.FULL ? { captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: Math.min(info.overflowY + h, 9000), scale: 1 } } : {};
+    const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82, ...full });
     writeFileSync(join(out, name + '.jpg'), Buffer.from(shot.result.data, 'base64'));
     writeFileSync(join(out, name + '.txt'), info?.text || '');
     report.push({ name, ...info, text: undefined, errors: [...logs] });
