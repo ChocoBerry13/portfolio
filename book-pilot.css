@@ -3167,3 +3167,59 @@ html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { min-width: 230
   html body.book-v51 #main .bp-phil .bp-phil-tab > span { display: inline !important; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   html body.book-v51 #main .bp-phil .bp-phil-tab[aria-current] { transform: rotate(-1.5deg) !important; padding: 14px 10px 8px 12px !important; }
 }
+/* ===== 2026-12-14 FF14식 하단 대사창 (사용자 결정: 밝은 반투명, 4번 원작 화면 참고) ===== */
+/* 인물 설계 무대: 머리 위 말풍선 → 무대 아래쪽 대사창. 이름은 상자 왼쪽 위, 넘김 화살표는 오른쪽 아래 */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say {
+  align-self: end; justify-self: center; position: relative; z-index: 6;
+  width: min(calc(100% + 24px), 380px); min-width: 0; margin: 0 0 40px; padding: 16px 30px 13px 18px;
+  display: block; background: rgba(255, 250, 240, .9); color: #2f2216;
+  border: 1px solid rgba(110, 74, 38, .55); border-radius: 16px;
+  box-shadow: 0 0 0 3px rgba(255, 250, 240, .35), 0 6px 16px rgba(20, 10, 0, .35);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say::after { content: none; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-name {
+  position: absolute; left: 14px; top: -10px; padding: 1px 8px; font-size: 12px; line-height: 1.5;
+  background: #fffaf0; color: #a9452f; border: 1px solid rgba(110, 74, 38, .45); border-radius: 10px;
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-ep { position: absolute; right: 14px; top: 3px; font-size: 10px; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-line { display: block; padding: 0; font-size: 14.5px; line-height: 1.5; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-next { right: 12px; bottom: 7px; font-size: 12px; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say.is-last .dqj-say-next { right: 10px; bottom: 7px; }
+@media (max-width: 1199px), (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { margin-bottom: 18px; width: min(100%, 340px); }
+}
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { margin-bottom: 12px; width: min(100%, 300px); }
+}
+/* 연계 퀘스트 카드: 배경 전용 규칙이 칼라 스티커까지 잘라내던 문제 수정 */
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry .portrait-stage img.back {
+  max-height: none !important; height: 100% !important; width: 100% !important; object-fit: cover !important; object-position: 50% 45% !important;
+}
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry .portrait-stage img.character {
+  position: absolute !important; max-height: none !important; height: 96% !important; width: auto !important; max-width: 60% !important;
+  left: auto !important; right: 8% !important; top: auto !important; bottom: 0 !important; object-fit: contain !important; object-position: 50% 100% !important;
+}
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry .portrait-stage .speech {
+  position: absolute !important; left: 8px !important; right: 8px !important; bottom: 8px !important; top: auto !important; z-index: 3; margin: 0 !important;
+  padding: 12px 22px 8px 12px !important; background: rgba(255, 250, 240, .9) !important; border: 1px solid rgba(110, 74, 38, .55) !important; border-radius: 12px !important;
+  box-shadow: 0 4px 10px rgba(20, 10, 0, .3); width: auto !important; max-width: none !important;
+}
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry .portrait-stage .speech b {
+  position: absolute; left: 10px; top: -9px; padding: 0 7px; font-size: 11px; line-height: 1.5; color: #a9452f;
+  background: #fffaf0; border: 1px solid rgba(110, 74, 38, .45); border-radius: 9px;
+}
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry .portrait-stage .speech p { margin: 0 !important; font-size: 12.5px !important; line-height: 1.4 !important; color: #2f2216 !important; }
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry .portrait-stage .speech::after { content: "▼"; position: absolute; right: 9px; bottom: 5px; font-size: 9px; color: #a9452f; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal > .bp-hint.is-inside::after { content: " \2193"; }
+@media (max-width: 900px) { html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry .portrait-stage .speech { right: 30% !important; } }
+/* 2026-12-14 큰 화면 하단 빈 공간 (사용자 요청): 03-B 야옹이 · 03-C FF14 기록 영역을 화면 높이에 맞춰 비례 확대
+   연계 퀘스트 스크롤 칸은 배율만큼 줄여 책 하단을 넘지 않게 유지 */
+@media (min-width: 1500px) and (min-height: 1000px) {
+  html body.book-v51 #main#main > :is(#dawn, #cats) > .edition-records { zoom: 1.1; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .record-content { max-height: max(300px, calc((436px + (100vh - 768px) * .58) / 1.1 - 30px)) !important; }
+}
+@media (min-width: 1700px) and (min-height: 1000px) {
+  html body.book-v51 #main#main > :is(#dawn, #cats) > .edition-records { zoom: 1.2; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .record-content { max-height: max(300px, calc((436px + (100vh - 768px) * .58) / 1.2 - 40px)) !important; }
+}

@@ -12,7 +12,7 @@
     { key: 'who-vn', box: '#who .record-native-who', item: '#dialogue-next', hint: '화면을 눌러 대사 넘기기', changed: '#who .record-native-who .vn-screen', hintIn: '#dialogue-next' },
     { key: 'who-rooms', box: '#who .room-strip', item: ':scope > .room-set', hint: '폴더를 골라 보세요', changed: '#who [data-panel="clue"]:not([hidden]) .proof', photo: '.polaroid' },
     { key: 'works-list', box: '#works .s03-work-groups', item: '.s03-work-name', hint: '작품을 골라 보세요', changed: '#works .s03-proof', hintIn: '.s03-work', inside: true },
-    { key: 'dawn-stage', box: '#dawn .vn.dawn-popup', item: '.standing, .dqj-say', hint: '말풍선을 눌러 대사 넘기기', changed: '#dawn [data-panel="npc"]:not([hidden]) .field-notes', inside: true },
+    { key: 'dawn-stage', box: '#dawn .vn.dawn-popup', item: '.standing, .dqj-say', hint: '아래 대사창을 눌러 대사 넘기기', changed: '#dawn [data-panel="npc"]:not([hidden]) .field-notes', inside: true },
     { key: 'dawn-road', box: '#dawn .questpath.dawn-road', item: '.questpoint', hint: '팻말을 눌러 퀘스트 보기', changed: '#dawn [data-panel="quest"]:not([hidden])' },
     { key: 'dawn-slips', box: '#dawn .diagnoses', item: '.observation-slip', hint: "쪽지를 눌러 대응 인물 찾기", hintIn: '.observation-slip', inside: true },
     { key: 'dungeon-loop', box: '#dungeon .choices[data-group="loop"]', item: ':scope > button', hint: '단계를 눌러 하루 넘기기', changed: '#dungeon [data-panel="loop"]:not([hidden])', dots: true },
