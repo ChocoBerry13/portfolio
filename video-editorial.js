@@ -22,7 +22,7 @@ function mountVideoEditorial(){
   if(band)band.after(nav);else root.prepend(nav);
  }
  const map=document.querySelector('#map');const band=map?.querySelector('.v51-titleband');
- if(band&&!map.querySelector('.video-map-quick')){const a=document.createElement('a');a.className='video-map-quick';a.href='#works';a.textContent='대표작 4편 바로 보기 →';(map.querySelector('#map-title')||band).after(a)}
+ if(band&&!map.querySelector('.video-map-quick')){const a=document.createElement('a');a.className='video-map-quick';a.href='#archive';a.textContent='포트폴리오만 보기 →';(map.querySelector('#map-title')||band).after(a)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountVideoEditorial);else mountVideoEditorial();
 // Closed shadow roots are not touched; no global click interception of document/PDF/video controls.
