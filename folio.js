@@ -6,7 +6,7 @@ function bind(scene,setup,index,theme){
  const host=document.createElement('div');
  host.className='folio-host';
  const root=host.attachShadow({mode:'open'});
- root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><link rel="stylesheet" href="video-editorial-shadow.css"><link rel="stylesheet" href="book-pilot-shadow.css?v=20261214w"><div class="folio">'+layout+'</div>';
+ root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><link rel="stylesheet" href="video-editorial-shadow.css"><link rel="stylesheet" href="book-pilot-shadow.css?v=20261214x"><div class="folio">'+layout+'</div>';
  splitMemoLines(root.querySelector('.memo'));
  section.append(host);
  const activate=setup(root,index);
@@ -33,7 +33,7 @@ function bind(scene,setup,index,theme){
  const sync=()=>activate(section.classList.contains('stage-current'));
  new MutationObserver(sync).observe(section,{attributes:true,attributeFilter:['class']});sync();
 }
-import setup0 from './creative-notes.js';
+import setup0 from './creative-notes.js?v=20261214a';
 ['tarot', 'bot', 'story'].forEach((id,i)=>bind(id,setup0,i,'creative-notes'));
 import setup1 from './experience-notes.js?v=20261214a';
 ['professional','player','player-social','archive'].forEach((id,i)=>bind(id,setup1,i,'experience-notes'));

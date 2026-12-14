@@ -700,3 +700,41 @@ dialog .dialog-head .close { float: none; flex: none; }
   .folio[data-work="professional"] .project-sheet > .project-detail { grid-template-columns: minmax(0, 1fr); }
   .folio[data-work="professional"] .project-detail > .doc { grid-column: 1 !important; grid-row: auto; justify-self: stretch; }
 }
+
+/* 2026-12-14 콘셉트 봇: 01 콘셉트 봇이란(복구 문구) + 대화 기록을 SNS 화면 위 챗봇식 재생으로 통합 */
+.folio[data-work="bot"] .bot-about { display: grid; gap: 9px; }
+.folio[data-work="bot"] .bot-about .ba-sub { margin: 0; font-size: 13px; color: #6d5640; }
+.folio[data-work="bot"] .bot-about .ba-block {
+  display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px; align-items: start;
+  padding: 9px 12px; background: #fffaf0; border: 1px solid #d9c6a2; border-left: 4px solid var(--theme, #637d6e);
+}
+.folio[data-work="bot"] .bot-about .ba-k {
+  font-family: "BP Hand", cursive; font-size: 18px; line-height: 1.15; color: var(--theme, #637d6e); padding-top: 2px;
+}
+.folio[data-work="bot"] .bot-about h3 { margin: 0 0 3px; font-size: 15px; color: #3f2c20; }
+.folio[data-work="bot"] .bot-about p { margin: 0; line-height: 1.5; font-size: 13.5px; }
+.folio[data-work="bot"] .bot-about .ba-genre { display: flex; flex-wrap: wrap; gap: 6px; }
+.folio[data-work="bot"] .bot-about .ba-genre b {
+  display: inline-block; padding: 5px 10px; background: #eef1e4; border: 1px dashed #8a9a7c; border-radius: 3px;
+  font-size: 13px; color: #3d5546; transform: rotate(-.6deg);
+}
+.folio[data-work="bot"] .bot-about .ba-genre b:nth-child(2) { transform: rotate(.7deg); }
+.folio[data-work="bot"] .bot-about .method-rail { justify-content: flex-start; margin-top: 5px; }
+.folio[data-work="bot"] .bot-about .fine { margin: 0; font-size: 11.5px; color: #7b6650; }
+.folio[data-work="bot"] .bot-feedchat .feed-chat { background: #f9f7f0 !important; color: #2f2a22 !important; border: 1px solid #d2c5b2 !important; }
+.folio[data-work="bot"] .bot-feedchat .feed-head { border-bottom: 1px solid #d9d3c8 !important; color: #2f2a22 !important; padding: 6px 10px !important; }
+.folio[data-work="bot"] .bot-feedchat .feed-head img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.folio[data-work="bot"] .bot-feedchat .feed-head strong { flex: 1; font-size: 13.5px; }
+.folio[data-work="bot"] .bot-feedchat .feed-head small { margin-left: 0; color: #8a8273; }
+.folio[data-work="bot"] .bot-feedchat .chat-head button,
+.folio[data-work="bot"] .bot-feedchat .chat-foot button { color: #3f2c20 !important; border-color: #b9a888 !important; background: #fffdf6 !important; }
+.folio[data-work="bot"] .bot-feedchat .chat-foot { border-top: 1px solid #d9d3c8 !important; color: #6d6150 !important; }
+.folio[data-work="bot"] .bot-feedchat .chat-messages { gap: 0 !important; padding: 2px 12px !important; max-height: 300px; overflow-y: auto; }
+.folio[data-work="bot"] .bot-feedchat .post { animation: bp-post-in .32s ease-out both; }
+.folio[data-work="bot"] .bot-feedchat .post small { color: #6d6150; font-size: 11.5px; }
+.folio[data-work="bot"] .bot-feedchat .system-msg { color: #4f6b5a !important; border-color: #a9b8a0 !important; margin: 4px 0; }
+@keyframes bp-post-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .folio[data-work="bot"] .bot-feedchat .post { animation: none; } }
+@media (max-width: 600px) {
+  .folio[data-work="bot"] .bot-about .ba-block { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
