@@ -2914,3 +2914,17 @@ html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide button:hover { bac
   html body.book-v51 #main#main > #map .bp-pan-hint { display: block; margin: 6px 0 4px; font-size: 12px; color: #7a5a34; font-weight: 700; }
 }
 @media (min-width: 601px) { html body.book-v51 #main#main > #map .bp-pan-hint { display: none; } }
+/* ===== 모바일에 PC 연출: 장 제목 리본 · 노란 메모지 (2026-12-14) ===== */
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > .polish-stage .v51-titleband { position: relative; padding: 4px 0 0 !important; }
+  html body.book-v51 #main#main > .polish-stage .v51-titleband .book-ribbon {
+    background: url(assets/book51/ribbon.png) center / 100% 100% no-repeat !important; border: 0 !important; color: #fffaf0 !important;
+    width: auto !important; max-width: 100% !important; height: auto !important; min-height: 44px; padding: 10px 26px 12px !important; display: flex !important; align-items: center; justify-content: center; gap: 6px;
+    font-size: 15px !important; font-weight: 800; text-align: center; text-shadow: 0 1px 0 rgba(80, 20, 10, .45);
+  }
+  html body.book-v51 #main#main > .polish-stage .v51-titleband .book-ribbon * { color: #fffaf0 !important; }
+  html body.book-v51 #main#main > .polish-stage .v51-memo {
+    background: url(assets/book51/memo-wide.png) center / 100% 100% no-repeat !important; border: 0 !important; width: auto !important; max-width: 88% !important;
+    margin: 6px auto 4px 8px !important; padding: 16px 18px 12px !important; height: auto !important; transform: rotate(-1.2deg) !important; color: #4a3220 !important;
+  }
+}

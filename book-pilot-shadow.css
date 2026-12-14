@@ -645,3 +645,23 @@ dialog .dialog-head .close { float: none; flex: none; }
   .record-nav.bp-turn > .record-next b { font-size: 13px; }
 }
 .record-nav.bp-turn > .record-prev { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; min-height: 0 !important; }
+/* 모바일에 PC 연출: 장 제목 리본 · 노란 메모지 (2026-12-14) */
+@media (max-width: 600px) {
+  header.top .ribbon {
+    background: url(assets/book51/ribbon.png) center / 100% 100% no-repeat !important; border: 0 !important; color: #fffaf0 !important; box-shadow: none !important;
+    min-height: 44px; padding: 10px 26px 12px !important; display: flex !important; align-items: center; justify-content: center; font-size: 15px !important; font-weight: 800; text-shadow: 0 1px 0 rgba(80, 20, 10, .45);
+  }
+  header.top .ribbon * { color: #fffaf0 !important; }
+  .memo {
+    background: url(assets/book51/memo-wide.png) center / 100% 100% no-repeat !important; border: 0 !important; box-shadow: none !important;
+    max-width: 88%; margin: 6px auto 4px 8px !important; padding: 16px 18px 12px !important; transform: rotate(-1.2deg); color: #4a3220 !important;
+  }
+}
+@media (max-width: 600px) {
+  .folio header.top .ribbon, .folio header.top .ribbon * { color: #fffaf0 !important; opacity: 1 !important; -webkit-text-fill-color: #fffaf0 !important; }
+  .folio .memo.memo, .folio header.top .memo {
+    background: url(assets/book51/memo-wide.png) center / 100% 100% no-repeat !important; border: 0 !important; box-shadow: none !important;
+    max-width: 88% !important; margin: 6px auto 4px 8px !important; padding: 16px 18px 12px !important; transform: rotate(-1.2deg) !important; color: #4a3220 !important;
+  }
+  .folio .memo::before, .folio .memo::after { display: none !important; }
+}
