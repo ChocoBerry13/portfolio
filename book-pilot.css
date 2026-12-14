@@ -3129,3 +3129,20 @@ html body.book-v51 #main#main > #dawn .dawn-journey .dj-beats { margin: 0 0 10px
 @media (max-width: 600px) { html body.book-v51 #main#main > #dawn .dawn-journey .dj-beats { margin-left: 10px; } html body.book-v51 #main#main > #dawn .vn.dawn-journal .bp-hint { display: none !important; } }
 html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"] > .dj-beats { grid-column: -2 / -1; margin: -1px 0 10px !important; border: 1px solid #cdb489 !important; border-top: 1px dashed #cdb489 !important; border-left: 4px solid #a33d28 !important; border-radius: 0 0 4px 4px; background: #f8efdc !important; }
 html body.book-v51 #main#main > #dawn .dqj-say-ep { white-space: nowrap; } html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { width: min(100%, 320px); }
+/* 의뢰서 "왜": 경험 분석 발견 쪽지로 연결 */
+html body.book-v51 #main#main > #dawn .dqw-why {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 2px 8px;
+  margin: 6px 0 0; padding: 5px 10px; background: #e7eadb; border: 1px solid #b7bda4; border-left: 3px solid #647d6e; border-radius: 2px; color: #3e2c1c;
+}
+html body.book-v51 #main#main > #dawn .dqw-why-label { font-size: 10.5px; font-weight: 800; color: #526b5e; white-space: nowrap; }
+html body.book-v51 #main#main > #dawn .dqw-why b { font-size: 12.5px; line-height: 1.35; word-break: keep-all; }
+html body.book-v51 #main#main > #dawn .dqw-why i { font-style: normal; font-size: 10.5px; color: #526b5e; white-space: nowrap; }
+html body.book-v51 #main#main > #dawn .dqw-why:hover { background: #dde3cf; }
+html body.book-v51 #main#main > #dawn .dqw-why:focus-visible { outline: 2px solid #526b5e; outline-offset: 2px; }
+html body.book-v51 #main#main > #dawn .dqw-why + .dqw-goal { margin-top: 4px !important; }
+@media (min-width: 1200px) and (min-height: 821px) { html body.book-v51 #main#main > #dawn .dawn-quest-window > .dqw-why { grid-column: 1 / -1; } }
+html body.book-v51 #main#main > #dawn .dqj .dqw-why { grid-template-columns: 1fr; margin-top: 4px; }
+html body.book-v51 #main#main > #dawn .dqj .dqw-why i { justify-self: end; }
+@media (max-width: 1199px), (max-height: 820px) { html body.book-v51 #main#main > #dawn .dqj .dqw-why { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; } html body.book-v51 #main#main > #dawn .dqj .dqw-why i { justify-self: auto; } }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { min-width: 230px; z-index: 6; }
+@media (max-width: 1199px), (max-height: 820px) { html body.book-v51 #main#main > #dawn .vn.dawn-journal .bp-hint { display: none !important; } }
