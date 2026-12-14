@@ -22,7 +22,7 @@ html body.book-v51 #main .s03 .s03-work-group > header .s03-region-title { width
 /* 03 추가 제안서: 보조 문구 삭제 후 설명을 크게 가운데로 (T0190, T0191, T0195) */
 html body.book-v51 #main .s03-extra .s03-disclosure { display: none !important; }
 html body.book-v51 #main .s03-extra .s03-extra-claim {
-  white-space: pre-line; text-align: center; font-size: 16.5px !important; line-height: 1.6 !important;
+  white-space: pre-line; text-align: center; font-size: clamp(14px, 1.12vw, 16.5px) !important; letter-spacing: -.01em; line-height: 1.6 !important;
   color: #4b3728; margin: 6px auto !important; max-width: 46em; align-self: center;
 }
 /* 03-A 소개·FF14 보완법: 지정 줄바꿈 (T0200, T0402, T0407) */
