@@ -270,15 +270,45 @@ addEventListener('hashchange', () => setTimeout(() => {
 addEventListener('resize', () => setTimeout(run, 300));
 
 // 모바일 월드맵 (사용자 결정 2026-12-14): PC 섬 지도를 좌우로 밀어 탐색하도록 감싸기
-(function bpMobilePan() {
+(function bpMobileRoute() {
+  // 모바일(≤600): PC 섬 지도를 세로 항로로. 섬 순서대로 지그재그 배치하고 점선 항로를 그린다.
   const at = document.querySelector('#map .editorial-atlas');
-  if (!at) { setTimeout(bpMobilePan, 300); return; }
-  if (at.parentElement.classList.contains('bp-mobile-pan')) return;
-  const pan = document.createElement('div');
-  pan.className = 'bp-mobile-pan';
-  at.before(pan); pan.append(at);
-  const hint = document.createElement('small');
-  hint.className = 'bp-pan-hint';
-  hint.textContent = '← 지도를 좌우로 밀어 탐색 →';
-  pan.before(hint);
+  if (!at || !at.querySelector('.editorial-atlas-region')) { setTimeout(bpMobileRoute, 300); return; }
+  if (at.parentElement.classList.contains('bp-mobile-route')) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'bp-mobile-route';
+  at.before(wrap); wrap.append(at);
+  const NS = 'http://www.w3.org/2000/svg';
+  const route = document.createElementNS(NS, 'svg');
+  route.setAttribute('class', 'bp-route-line'); route.setAttribute('aria-hidden', 'true');
+  at.prepend(route);
+  const deco = document.createElement('div');
+  deco.className = 'bp-route-deco'; deco.setAttribute('aria-hidden', 'true');
+  deco.innerHTML = '<span class="bp-route-start">출항</span><span class="bp-route-compass"></span>';
+  at.append(deco);
+  const mq = matchMedia('(max-width: 600px)');
+  function draw() {
+    if (!mq.matches) { route.replaceChildren(); return; }
+    const box = at.getBoundingClientRect();
+    const pts = [...at.querySelectorAll('.editorial-atlas-region')].map(r => {
+      const b = r.getBoundingClientRect();
+      return [b.left - box.left + b.width / 2, b.top - box.top + b.height / 2];
+    });
+    if (pts.length < 2) return;
+    route.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    route.setAttribute('width', box.width); route.setAttribute('height', box.height);
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let k = 1; k < pts.length; k++) {
+      const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y0 + y1) / 2;
+      d += ` C${x0} ${my} ${x1} ${my} ${x1} ${y1}`;
+    }
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    route.replaceChildren(path);
+  }
+  let t; const later = () => { clearTimeout(t); t = setTimeout(draw, 120); };
+  addEventListener('resize', later); mq.addEventListener('change', later);
+  new ResizeObserver(later).observe(at);
+  addEventListener('hashchange', later);
+  later();
 })();

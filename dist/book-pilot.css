@@ -2973,3 +2973,26 @@ html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide button:hover { bac
     background: url(assets/ui-pdf.svg) center / contain no-repeat; opacity: .8;
   }
 }
+
+/* ===== 모바일 월드맵: 세로 항로 지도 (2026-12-14, 좌우 밀기 지도 대체) ===== */
+@media (min-width: 601px) { html body.book-v51 #main#main > #map .bp-route-line, html body.book-v51 #main#main > #map .bp-route-deco { display: none !important; } }
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-route > .editorial-atlas {
+    position: relative !important; display: flex !important; flex-direction: column !important; gap: 0 !important;
+    padding: 34px 10px 74px !important; border: 2px solid #b79a70 !important; border-radius: 6px !important; height: auto !important;
+    background: radial-gradient(#78907b 1.1px, transparent 1.4px) 0 0 / 26px 26px, linear-gradient(115deg, #d0dbc9, #e1e3cb 52%, #d1dcca) !important;
+    box-shadow: inset 0 0 0 5px #efe6cf, inset 0 0 0 6px #c8b28c !important; overflow: hidden !important;
+  }
+  html body.book-v51 #main#main > #map .bp-route-line { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
+  html body.book-v51 #main#main > #map .bp-route-line path { fill: none; stroke: #ae7956; stroke-width: 3; stroke-dasharray: 3 10; stroke-linecap: round; }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-route .editorial-atlas-region {
+    position: relative !important; inset: auto !important; z-index: 1; width: 70% !important; max-width: 70% !important; margin: -6px 0 !important;
+  }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-route .editorial-atlas-region:nth-child(even of .editorial-atlas-region) { align-self: flex-end !important; }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-route .editorial-atlas-region:nth-child(odd of .editorial-atlas-region) { align-self: flex-start !important; }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-route .editorial-atlas-region:is([data-region="2"], [data-region="3"]) { width: 94% !important; max-width: 94% !important; align-self: center !important; margin: 4px 0 !important; }
+  html body.book-v51 #main#main > #map .bp-route-deco { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  html body.book-v51 #main#main > #map .bp-route-start { position: absolute; left: 14px; top: 8px; font-size: 12px; font-weight: 800; color: #8a5a3a; letter-spacing: .1em; }
+  html body.book-v51 #main#main > #map .bp-route-compass { position: absolute; right: 14px; bottom: 12px; width: 54px; height: 54px; background: url(assets/editorial-00-02/route-compass.svg) center / contain no-repeat; opacity: .85; }
+  html body.book-v51 #main#main > #map .bp-route-note { position: absolute; left: 16px; bottom: 22px; font-size: 15px; font-weight: 800; color: #a33d28; transform: rotate(-5deg); font-family: inherit; }
+}
