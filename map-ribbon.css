@@ -1,0 +1,37 @@
+/* 월드맵 상단: 옛 지도식 반데롤 리본(직무+이름) + 캐치프레이즈 한 줄 정렬 (2026-12-14, E2 확정안)
+   - 리본은 지도 왼쪽 위 모서리에 걸침, 붉은 메모는 리본 위
+   - 노란 메모는 다른 장처럼 책 오른쪽 위 모서리
+   - 900px 이하는 기존 모바일 화면 유지(리본 숨김, 캐치프레이즈만) */
+#map .mh-key { font-family: "BP Hand", cursive; font-weight: 400; color: #8e2f1c; }
+#map .mh-label { display: none; }
+@media (min-width: 901px) {
+  html body.book-v51 #main#main > #map .map-head { padding-right: 0 !important; position: relative; z-index: 7; }
+  html body.book-v51 #main#main > #map .v51-titleband > .v51-memo { right: 6px !important; }
+  html body.book-v51 #main#main > #map .mh-row { display: flex; align-items: center; gap: 18px; margin: 2px 0 6px; padding-left: 10px; }
+  html body.book-v51 #main#main > #map .mh-label { display: block; position: relative; flex: 0 0 auto; padding-top: 22px; transform: translate(-24px, 30px); z-index: 7; }
+  #map .mh-ribbon {
+    position: relative; display: flex; align-items: center; justify-content: center; width: 450px; height: 92px; margin: 0 !important;
+    transform: rotate(-4deg); filter: drop-shadow(0 3px 2px rgba(60, 35, 10, .35));
+  }
+  #map .mh-ribbon > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #map .mh-ribbon > .mh-name { position: relative; z-index: 1; padding-bottom: 4px; white-space: nowrap; line-height: 1; font-family: "BP Hand", cursive; }
+  #map .mh-ribbon .mh-role { font-size: 29px; color: #a8302a; margin-right: 10px; vertical-align: 8px; }
+  #map .mh-ribbon strong { font-size: 62px; font-weight: 400; color: #3f2210; }
+  #map .mh-tag {
+    position: absolute; top: -4px; left: 60px; z-index: 2; white-space: nowrap; line-height: 1;
+    font-family: "BP Hand", cursive; font-size: 25px; color: #a8302a; transform: rotate(-6deg);
+  }
+  #map .mh-tag::after { content: " ↓"; font-family: Georgia, serif; font-size: .8em; }
+  html body.book-v51 #main#main > #map .mh-row > h1 { flex: 0 1 auto; margin: 0 !important; text-align: left !important; transform: translateY(18px); }
+  #map .mh-row > h1 .mh-key { font-size: 1.32em; text-decoration: underline wavy rgba(168, 48, 42, .7) 1.5px; text-underline-offset: 7px; text-decoration-skip-ink: none; }
+}
+/* 901~1199px: 리본·문구 축소(태블릿 가로) */
+@media (min-width: 901px) and (max-width: 1199px) {
+  #map .mh-ribbon { width: 320px; height: 68px; }
+  #map .mh-ribbon .mh-role { font-size: 21px; margin-right: 6px; vertical-align: 6px; }
+  #map .mh-ribbon strong { font-size: 44px; }
+  #map .mh-tag { font-size: 20px; left: 40px; top: 0; }
+  html body.book-v51 #main#main > #map .mh-label { padding-top: 18px; transform: translate(-16px, 22px); }
+  html body.book-v51 #main#main > #map .mh-row { gap: 10px; }
+  html body.book-v51 #main#main > #map .mh-row > h1 { font-size: 19px !important; transform: translateY(10px); }
+}
