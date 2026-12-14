@@ -1,9 +1,12 @@
 const map = document.getElementById('map');
 const atlas = map.querySelector('.atlas');
 const routes = [
-  {name: '처음 방문이라면', steps: '자기소개 → 기획 관점 → 대표작', target: '#identity', tip: '어떤 기획자인지부터 작품까지 차례로 탐사합니다.'},
-  {name: '작품 중심으로', steps: '대표작 → 창작 경험 → 모아보기', target: '#works', tip: '게임 제작과 개인 기획안을 먼저 펼쳐 봅니다.'},
-  {name: '실무와 협업 중심으로', steps: '실무 경험 → 게임 경험', target: '#professional', tip: '기획 실무와 함께 만드는 플레이 경험을 살펴봅니다.'}
+  {name: '처음 방문이라면', steps: '자기소개 → 기획 관점 → 대표작', target: '#identity', tip: '어떤 기획자인지부터 작품까지 차례로 탐사합니다.',
+    goal: '어떤 기획자인지 파악', reward: '이력 · 기획 가치관 · 대표작 4편'},
+  {name: '작품 중심으로', steps: '대표작 → 창작 경험 → 모아보기', target: '#works', tip: '게임 제작과 개인 기획안을 먼저 펼쳐 봅니다.',
+    goal: '만든 작품부터 확인', reward: '팀 제작 2편 · 개인 기획안 2편 · 원본 자료'},
+  {name: '실무와 협업 중심으로', steps: '실무 경험 → 게임 경험', target: '#professional', tip: '기획 실무와 함께 만드는 플레이 경험을 살펴봅니다.',
+    goal: '함께 일하는 방식 확인', reward: '실무 2년 9개월 · TRPG · 레이드 경험'}
 ];
 
 function element(tag, className, text) {
@@ -117,7 +120,18 @@ async function mountMap() {
     icon.src = 'assets/editorial-00-02/route-compass.svg';
     icon.alt = '';
     const words = element('span', 'editorial-route-words');
-    words.append(element('b', '', route.name), element('small', '', route.steps));
+    // 퀘스트 의뢰서형 (사용자 선택 2026-12-14): 목표 / 경로 / 보상 3칸
+    const rows = element('span', 'rq-rows');
+    [['목표', route.goal], ['경로', route.steps], ['보상', route.reward]].forEach(([k, v]) => {
+      const row = element('span', 'rq-row');
+      row.append(element('i', 'rq-key', k), element('span', 'rq-val', v));
+      rows.append(row);
+    });
+    words.append(element('b', '', route.name), rows);
+    if (index === 0) {
+      const rec = element('span', 'rq-rec', '추천 !');
+      button.append(rec);
+    }
     const status = element('small', 'editorial-route-status');
     button.append(icon, words, status);
     button.addEventListener('click', () => {
@@ -154,7 +168,7 @@ async function mountMap() {
     routeButtons.forEach(({button, status}, index) => {
       const selected = selectedRegion === null && selectedRoute === index;
       button.setAttribute('aria-pressed', String(selected));
-      status.textContent = index === 0 ? (selected ? '추천 · 선택' : '추천') : (selected ? '선택' : '');
+      status.textContent = selected ? '✓ 선택됨' : '';
     });
   }
 
