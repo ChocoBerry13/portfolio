@@ -1,5 +1,5 @@
-import { legacyChapters, lookupRecord } from './editorial-records.js?v=20261214a';
-import { bookPages, bookGroups } from './book-data.js';
+import { legacyChapters, lookupRecord } from './editorial-records.js?v=20261215a';
+import { bookPages, bookGroups } from './book-data.js?v=20261215a';
 
 // Chapter movement and local reading use independent state, even for direct links.
 const main = document.querySelector('main');

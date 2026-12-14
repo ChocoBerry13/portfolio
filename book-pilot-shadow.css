@@ -738,3 +738,10 @@ dialog .dialog-head .close { float: none; flex: none; }
 @media (max-width: 600px) {
   .folio[data-work="bot"] .bot-about .ba-block { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+/* 2026-12-15 문구 관리표: 지정 줄바꿈 유지 (타로 소개 T0623, 플레이어 소개 T0933) */
+.folio .intro.intro-slip { white-space: pre-line; }
+.record-preview:empty { display: none; }
+@media (min-width: 901px) {
+  /* 2026-12-15 문구 관리표: 길어진 강조 문구가 쪽지 안에 머물도록 */
+  .folio:is([data-work="story"], [data-work="bot"], [data-work="player-social"]) .top > .memo { width: 252px !important; font-size: 16.5px !important; letter-spacing: -.02em; line-height: 1.32 !important; }
+}

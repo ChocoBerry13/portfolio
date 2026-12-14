@@ -6,7 +6,7 @@ const groups = [
  [['player','게임 분석'],['player-social','레이드·TRPG']]
 ];
 function mountVideoEditorial(){
- const railLabels=['지도','소개','관점','작품','창작','실무','경험','서재'];
+ const railLabels=['지도','프로필','관점','작품','창작','실무','경험','서재'];
  for(const link of document.querySelectorAll('.book-index .book-tab[data-book-group]')){
   if(link.querySelector('.video-rail-label'))continue;
   const short=document.createElement('span');short.className='video-rail-label';short.setAttribute('aria-hidden','true');short.textContent=railLabels[Number(link.dataset.bookGroup)];link.append(short);

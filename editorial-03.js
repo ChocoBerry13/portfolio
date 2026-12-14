@@ -1,6 +1,6 @@
-import { stage03, philosophyEssayHeads } from './editorial-03-data.js';
-import { bookPages } from './book-data.js';
-import { works as recordWorks } from './editorial-records-data.js';
+import { stage03, philosophyEssayHeads } from './editorial-03-data.js?v=20261215a';
+import { bookPages } from './book-data.js?v=20261215a';
+import { works as recordWorks } from './editorial-records-data.js?v=20261215a';
 
 function make(tag, className, text) {
   const node = document.createElement(tag);
@@ -260,8 +260,8 @@ export function mountWorks(scene) {
 
   const buttons = [];
   for (const [groupIndex, [title, caption]] of [
-    ['실제 팀 게임 제작', 'TEAM PROJECT'],
-    ['개인 콘텐츠 기획안', 'PERSONAL DESIGN · AI 보조 콘셉트 이미지']
+    ['팀 프로젝트 작업물', 'TEAM PROJECT'],
+    ['개인 콘텐츠 기획안', 'PERSONAL DESIGN']
   ].entries()) {
     const group = make('section', `s03-work-group ${groupIndex ? 's03-personal' : 's03-team'}`);
     const heading = make('header');
@@ -331,15 +331,13 @@ export function mountWorks(scene) {
     const card = make('article', 's03-extra');
     const cover = originalExtras[index].querySelector('button');
     cover.className = 's03-extra-cover';
-    cover.querySelector('span').className = '';
-    cover.querySelector('span').textContent = '콘셉트 전시';
-    cover.setAttribute('aria-label', item.title + ' 콘셉트 전시');
+    cover.querySelector('span')?.remove();
+    cover.setAttribute('aria-label', item.title + ' 전시 보기');
     const docs = originalExtras[index].querySelector('.supp-actions');
     docs.className = 's03-actions';
     for (const doc of docs.children) doc.classList.add('s03-label');
-    card.append(make('span', 's03-region-title', `추가 기획 제안 0${index + 1}`),
-      make('h2', '', item.title), cover, make('p', '', item.claim),
-      make('small', 's03-disclosure', item.disclosure), docs);
+    card.append(make('span', 's03-region-title', `제안서 0${index + 1}`),
+      make('h2', '', item.title), cover, make('p', 's03-extra-claim', item.claim), docs);
     extras.append(card);
   });
   for (const selector of ['.hub-groups', '.archive-label', '.supp-grid', '.hub-note']) {
@@ -356,7 +354,7 @@ export function mountWorks(scene) {
   extras.id = 'editorial-works-2';
   const fold = make('details', 'bp-extra-fold');
   const summary = make('summary', 'bp-extra-summary');
-  summary.append(make('span', 'bp-extra-kicker', 'CONCEPT PROPOSALS'), make('strong', '', '추가 기획 제안 2편'),
+  summary.append(make('span', 'bp-extra-kicker', 'CONCEPT PROPOSALS'), make('strong', '', '사이드 기획 : 제안서 2종'),
     make('span', 'bp-extra-hint', '사이퍼즈 신규 캐릭터 · FF14 신규 필드'), make('span', 'bp-extra-toggle'));
   fold.append(summary, extras);
   header.after(main, fold);

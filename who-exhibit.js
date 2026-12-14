@@ -23,13 +23,12 @@ function setLine(index, force = false) {
   dialogue.textContent = locked ? '스포일러를 열면 실제 후반 대사를 볼 수 있습니다.' : scene.line;
   $('#emotion-index').textContent = String(index + 1).padStart(2, '0') + ' · ' + scene.label;
   $('#line-note').textContent = locked ? '앞에서 형성한 공감이 마지막 판단에 어떤 영향을 주는지 살펴보세요.' : scene.note;
-  $('#emotion-reply').textContent = !locked && scene.reply ? scene.replySpeaker + ' · ' + scene.reply : '';
+  $('#emotion-reply').textContent = !locked && scene.reply ? scene.replySpeaker + ' : ' + scene.reply : '';
   $('#emotion-source').textContent = locked ? '' : '실제 게임 대사 발췌';
   emotionGate.hidden = emotionGate.inert || !scene.spoiler;
   emotionGate.setAttribute('aria-expanded', String(scene.spoiler && showSpoiler));
   emotionGate.textContent = showSpoiler ? '후반 대사 접기' : '후반 대사 펼치기 · 스포일러';
   $('#line-count').textContent = (index + 1) + ' / ' + emotionScenes.length;
-  $('#next-label').textContent = index === emotionScenes.length - 1 ? '처음부터 ↺' : '대사 진행 ▾';
   emotionButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.line) === index)));
   if (!reduce.matches) {
     const note = $('#line-note').closest('.investigation-note');
@@ -74,7 +73,7 @@ emotionButtons.forEach(button => {
 });
 setLine(0);
 const times=['손잡이와 액자 조사 후 화면 복귀 흐름 구성.','선택지와 씬 구분을 위한 스크립트 정리 양식 제작.','팀 회의 후 역할 조정. 세계관·인물·기반 사건·핵심 아이템 보완 및 시나리오 VER.2 정리.','오프닝, 스테이지 1~3 및 엔딩 스크립트 수록.'];let tp=-1;function showTime(i){$('#time-note').textContent=i<0?'초기 탐색 프로토타입에서 오프닝·스테이지 1~3·엔딩 스크립트로.':times[i];$$('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.time===i)));}$$('[data-time]').forEach(b=>{let i=+b.dataset.time;b.onmouseenter=()=>showTime(i);b.onmouseleave=()=>showTime(tp);b.onfocus=()=>showTime(i);b.onblur=()=>showTime(tp);b.onclick=()=>{tp=tp===i?-1:i;showTime(tp)}});
-const clues=['당장 파악할 수 있는 시간과 장소부터 공개합니다. 첫 단계의 두 객실은 조사 순서를 선택할 수 있습니다.','어떤 사건이 어떤 수단으로 일어나는지 접근합니다. 두 번째 단계의 두 객실 역시 조사 순서를 선택할 수 있습니다.','WHY에서 동기를 확인한 뒤 WHO에서 정체를 마주합니다. 마지막에는 지배인의 행동을 판단합니다.'];let cp=0;function clue(i){$('#clue-note').textContent=clues[i];renderRooms(i);$$('[data-clue]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.clue===i)));}$$('[data-clue]').forEach(b=>{let i=+b.dataset.clue;b.onmouseenter=()=>clue(i);b.onmouseleave=()=>clue(cp);b.onfocus=()=>clue(i);b.onblur=()=>clue(cp);b.onclick=()=>{cp=i;clue(i)}});
+const clues=["시간과 장소는 게임의 진실을 유추할 수 없는 가장 단편적인 정보입니다. 플레이어가 안내자인 '지배인'과의 라포를 쌓는 매개로 활용합니다.","특정한 사건과 사건의 발생 원인을 제공하여 게임의 진실로 접근합니다. 플레이어가 '지배인'과 호텔의 존재, 자신의 자아에 의문을 갖도록 설계합니다.","동기와 정체는 정보가 사건의 진실과 직결됩니다. 플레이어는 '지배인'의 이야기를 알게되며, 자신과 지배인의 정체를 마주합니다. 이후, 모든 사건에 대한 최종적인 판단을 내리게 됩니다."];let cp=0;function clue(i){$('#clue-note').textContent=clues[i];renderRooms(i);$$('[data-clue]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.clue===i)));}$$('[data-clue]').forEach(b=>{let i=+b.dataset.clue;b.onmouseenter=()=>clue(i);b.onmouseleave=()=>clue(cp);b.onfocus=()=>clue(i);b.onblur=()=>clue(cp);b.onclick=()=>{cp=i;clue(i)}});
 const rooms=[['room_lv1_When','WHEN · 시간','room_lv2_Where','WHERE · 장소'],['room_lv3_What','WHAT · 사건','room_lv4_How','HOW · 수단'],['room_lv5_Why','WHY · 동기','room_lv6_Who','WHO · 정체']];function renderRooms(i){let r=rooms[i];for(let j=0;j<2;j++){let key=j?'b':'a';let img=$('#room-'+key);img.src='assets/who-exhibit/'+r[j*2]+'.webp';img.alt=r[j*2+1]+' 객실 원본';$('#room-'+key+'-label').textContent=r[j*2+1];}$('#room-pair').dataset.sensitive=String(i>0&&!spoilers);}
 const records = $$('#who-design [data-case]');
 const recordTriggers = $$('#who-design [data-case-trigger]');

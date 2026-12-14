@@ -24,7 +24,7 @@
 
 // 3) 하단 버튼: 왼쪽 = 방금 보던 페이지로 돌아가기, 오른쪽 = 다음 큰 장(대목차)으로 이동
 (() => {
-  const NAMES = { '#map': '월드맵', '#identity': '자기소개', '#philosophy': '기획 관점', '#works': '대표작', '#tarot': '창작 경험', '#professional': '실무 경험', '#player': '게임 경험', '#archive': '모아보기' };
+  const NAMES = { '#map': '월드맵', '#identity': '프로필', '#philosophy': '기획 관점', '#works': '대표작', '#tarot': '창작 경험', '#professional': '실무 경험', '#player': '게임 경험', '#archive': '모아보기' };
   const trail = [];
   const here = () => location.hash || '#map';
   trail.push(here());

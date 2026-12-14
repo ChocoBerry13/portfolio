@@ -1,7 +1,7 @@
 const map = document.getElementById('map');
 const atlas = map.querySelector('.atlas');
 const routes = [
-  {name: '처음 방문이라면', steps: '자기소개 → 기획 관점 → 대표작', target: '#identity', tip: '어떤 기획자인지부터 작품까지 차례로 탐사합니다.',
+  {name: '처음 방문이라면', steps: '프로필 → 기획 관점 → 대표작', target: '#identity', tip: '어떤 기획자인지부터 작품까지 차례로 탐사합니다.',
     goal: '어떤 기획자인지 파악', reward: '이력 · 기획 가치관 · 대표작 4편'},
   {name: '작품 중심으로', steps: '대표작 → 창작 경험 → 모아보기', target: '#works', tip: '게임 제작과 개인 기획안을 먼저 펼쳐 봅니다.',
     goal: '만든 작품부터 확인', reward: '팀 제작 2편 · 개인 기획안 2편 · 원본 자료'},

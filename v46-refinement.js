@@ -224,7 +224,7 @@ function addRecordTabs(id, hostSelector, labels, selectors, allWidths = false) {
 }
 
 addRecordTabs('tarot', '.tarot-layout', ['일곱 가지 시점', '카드 해석'], ['.tarot-left', '.reading-table']);
-addRecordTabs('story', '.story-layout', ['캐릭터·관계', '사건과 설계'], ['.cast-stage', '.story-copy']);
+addRecordTabs('story', '.story-layout', ['캐릭터와 관계', '사건의 흐름과 설계'], ['.cast-stage', '.story-copy']);
 addRecordTabs('professional', '.work-grid', ['프로젝트 7종', '대표 업무 사례'], ['.project-sheet', '.work-case']);
 addRecordTabs('player', '.game-grid', ['게임 분석', 'MMORPG 경험'], ['.analysis-area', '.mmo']);
 addRecordTabs('player-social', '.social-grid', ['레이드 운영', 'TRPG'], ['.raid-area', '.trpg-area']);

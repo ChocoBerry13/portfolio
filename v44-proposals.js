@@ -1,4 +1,4 @@
-import { stage03 } from './editorial-03-data.js';
+import { stage03 } from './editorial-03-data.js?v=20261215a';
 const find = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const assetBase = 'assets/proposal-expansion/';
@@ -9,10 +9,10 @@ const {documentLinks} = JSON.parse(find('#v44-data').textContent);
 let opener;
 
 const loop = [
-  { art: 'feedback-recovery/stage06/battle.webp', role: '마물 지식 · 라이오스', hunger: '허기 주의', g: 65, done: [], text: '적을 파악하고 전투로 미궁을 공략합니다. 원안은 하루 한 번의 전투를 필수 행동으로 설정합니다.' },
-  { art: 'feedback-recovery/stage06/ingredient.webp', role: '재료 가공 · 파티', hunger: '식사 필요', g: 78, done: [0], text: '전투 결과가 식재료와 제작 재료가 됩니다. 적을 바라보는 관점이 자원으로 전환됩니다.' },
-  { art: 'feedback-recovery/stage06/meal.webp', role: '요리 · 센시', hunger: '식사 완료', g: 19, done: [0,1], text: '공복을 해소하고 인물별 정신력을 회복합니다. 파티의 대화와 관계 변화도 이 행동에 연결합니다.' },
-  { art: 'v46/rest-illustration.webp', role: '휴식 · 파티', hunger: '다음 날 공략 준비', g: 12, done: [0,1,2], text: '숙면은 필수 루틴입니다. 휴식에 과거 정보와 이벤트를 배치해 다음 모험의 의미를 만듭니다.' },
+  { art: 'feedback-recovery/stage06/battle.webp', role: '마물 지식 · 라이오스', hunger: '허기 주의', g: 65, done: [], text: "원작 스토리를 기반으로 설계된 맵에서 적을 파악하고 전투를 통해 미궁을 공략합니다." },
+  { art: 'feedback-recovery/stage06/ingredient.webp', role: '재료 가공 · 파티', hunger: '식사 필요', g: 78, done: [0], text: "전투를 통해 얻은 아이템을 식사와 제작의 재료로 사용합니다.\n원작의 주요 컨셉, '사냥하고, 먹고, 순환한다'를 시스템으로 체화합니다." },
+  { art: 'feedback-recovery/stage06/meal.webp', role: '요리 · 센시', hunger: '식사 완료', g: 19, done: [0,1], text: "음식으로 허기를 채우고 인물 별 정신도를 회복합니다.\n원작의 주요 이벤트인 만큼 컷씬과 대사를 통해 인물 별 관계도와 스토리 진행에 핵심적인 단계로 활용합니다." },
+  { art: 'v46/rest-illustration.webp', role: '휴식 · 파티', hunger: '다음 날 공략 준비', g: 12, done: [0,1,2], text: "충분한 수면을 통해 체력을 회복합니다. 수면 중 꿈과 밤 이벤트를 배치해 원작을 재현하는 동시에 유저가 흥미를 느낄 새로운 이벤트를 배치합니다." },
 ];
 const routineButtons = all('#dungeon [data-loop]');
 const checks = [['battle', '전투'], ['meal', '식사'], ['sleep', '숙면']];

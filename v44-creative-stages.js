@@ -76,8 +76,8 @@ function renderCard(cards, index) {
     return;
   }
   const context = relationSpread
-    ? '공통 사건: 안정된 동업 관계에서 사업을 유지할지 확장할지 결정하는 순간.'
-    : '공통 설정: SF 스팀펑크 세계관 속 기술자 집단의 수장.';
+    ? '사건 설계 : 안정된 동업 관계에서 향후 전망에 대한 두 파트너의 입장과 욕망 읽기'
+    : '캐릭터 설계 : 스팀펑크 세계관 속 기술사 집단의 수장 캐릭터 설계';
   result.replaceChildren(element('div', 'keyword', card.position + ' · ' + card.keyword),
     element('h3', '', card.title), element('p', '', card.result), element('p', 'fine', context));
 }

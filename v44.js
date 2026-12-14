@@ -1,6 +1,6 @@
-import { mountPhilosophy, mountWorks } from './editorial-03.js';
-import { philosophyEssayHeads } from './editorial-03-data.js';
-import { mountEditorialIdentity } from './editorial-identity.js';
+import { mountPhilosophy, mountWorks } from './editorial-03.js?v=20261215a';
+import { philosophyEssayHeads } from './editorial-03-data.js?v=20261215a';
+import { mountEditorialIdentity } from './editorial-identity.js?v=20261215a';
 
 const identity = document.querySelector('.v44-identity');
 const philosophy = document.querySelector('.v44-philosophy');

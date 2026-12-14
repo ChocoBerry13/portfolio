@@ -2061,7 +2061,7 @@ html body.book-v51 #main#main > #dawn .diagnoses .arrow { color: transparent !im
 html body.book-v51 #main#main > #dawn .diagnoses .arrow::before { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; border-top: 2.5px dashed #a8302a; }
 html body.book-v51 #main#main > #dawn .diagnoses .arrow::after { content: ""; position: absolute; right: -6px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: #a8302a; }
 html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket { position: relative; }
-html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket::after { content: "인물 설계에서 보기 →"; position: absolute; right: 10px; bottom: 8px; font-size: 11.5px; font-weight: 800; color: #8c3220; }
+html body.book-v51 #main#main > #dawn .diagnoses .npc-ticket::after { content: "NPC 설계에서 보기 →"; position: absolute; right: 10px; bottom: 8px; font-size: 11.5px; font-weight: 800; color: #8c3220; }
 html body.book-v51 #main#main > #dawn .diagnoses .is-linked .npc-ticket { outline: 2.5px solid #a8402a; outline-offset: 2px; }
 html body.book-v51 #main#main > #dawn .dawn-road .questpoint:is(.active, [aria-pressed="true"]) b { color: #fffaf0 !important; }
 html body.book-v51 #main#main > #dawn .questpath.dawn-road { padding: 8px 12px 22px !important; margin-bottom: 10px !important; }

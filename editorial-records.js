@@ -1,5 +1,5 @@
-import { works } from './editorial-records-data.js';
-import { selectRecordEmotion } from './who-exhibit.js';
+import { works } from './editorial-records-data.js?v=20261215a';
+import { selectRecordEmotion } from './who-exhibit.js?v=20261215a';
 
 const aliases = {'who-design': ['who', 1], 'cats-play': ['cats', 1], 'dawn-quests': ['dawn', 2]};
 export const legacyChapters = new Set(Object.keys(aliases));
@@ -226,7 +226,7 @@ function mountSeal(section, onToggle = () => {}) {
 function configureWho(scene, [emotion, clue, writing], links) {
   const design = document.getElementById('who-design');
   materials(links, [
-    [one(scene, '[data-video="opening"]'), '오프닝 영상'],
+    [one(scene, '[data-video="opening"]'), '플레이 영상'],
     [one(scene, '.game-access'), '게임 직접 플레이'],
     [one(scene, '[data-pdf="who-plan"]'), '기획서 PDF'],
     [one(scene, '[data-pdf="who-script"]'), '대본 PDF']
@@ -236,12 +236,11 @@ function configureWho(scene, [emotion, clue, writing], links) {
   const caption = one(scene, '.vn-cap');
   const note = one(scene, '.investigation-note');
   const capText = caption.firstElementChild;
-  if (capText && capText.textContent.startsWith('실제 게임 대사 ')) {
-    const rest = capText.textContent.slice('실제 게임 대사 '.length);
-    capText.replaceChildren(node('b', 'source-label'), ' ', node('span', 'source-rest'));
-    capText.firstChild.textContent = '실제 게임 대사';
-    capText.lastChild.textContent = rest;
-    capText.classList.add('source-tag');
+  // 2026-12-15 문구표 T0219/T0220: '실제 게임 대사' 표지 삭제, 남은 설명을 붉은 표지 자리로
+  if (capText) {
+    const text = capText.textContent;
+    capText.replaceChildren(node('b', 'source-label', text));
+    capText.classList.add('source-tag', 'source-only');
   }
   one(note, '#emotion-spoiler').inert = true;
   const native = node('div', 'record-native-who');
@@ -530,8 +529,8 @@ function configureDawn(scene, [analysis, npc, route], links) {
   entries.forEach((entry, i) => { entry.onclick = () => showJournal(i); });
   showJournal(cutouts.length > 1 ? 1 : 0);
   // 01 NPC 카드 재구성 (사용자 문구 2026-12-14): 보완법 → 역할 한 줄 → 신규 NPC·이름·특징
-  const npcTraits = ['건국왕의 오른팔이자 왕궁 실무자', '도시의 주민 · 소문으로 들은 모험가에게 먼저 다가감'];
-  const npcRoles = ['세계의 규칙을 이해시키는 인물', '플레이어와 세계를 연결하는 인물'];
+  const npcTraits = ['건국왕의 오른팔이자 왕궁 실무자', '도시의 주민이자 야심가. 플레이어와 직접적인 관계를 맺는 인물'];
+  const npcRoles = ['세계의 정치, 문화, 구조를\n설명하는 인물', '플레이어의 행동을 인식하고,\n세계와 플레이어를 연결하는 인물'];
   all(analysis, '.npc-ticket').forEach((ticket, i) => {
     const box = one(ticket, ':scope > div');
     const name = one(box, 'h3').textContent;
@@ -663,7 +662,7 @@ function configureDungeon(scene, [routine, story, cases], links) {
     steps[index].dispatchEvent(new Event('click'));
   });
   one(story, '.record-content').append(one(scene, '.system-duo'));
-  appendOriginal(story, '원안과 시각 자료 출처', one(scene, '.docbar small'), one(scene, '.dungeon-right .scope'));
+  // 2026-12-15 문구표 T0536-T0539: '원안과 시각 자료 출처' 항목 삭제
   const reset = mountSeal(one(cases, '.inline-seal'));
   selection(cases, 'case', reset);
   for (const strip of all(cases, '.case-triptych')) {
