@@ -6,7 +6,7 @@ function bind(scene,setup,index,theme){
  const host=document.createElement('div');
  host.className='folio-host';
  const root=host.attachShadow({mode:'open'});
- root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><link rel="stylesheet" href="video-editorial-shadow.css"><link rel="stylesheet" href="book-pilot-shadow.css?v=20261215a"><div class="folio">'+layout+'</div>';
+ root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><link rel="stylesheet" href="video-editorial-shadow.css"><link rel="stylesheet" href="book-pilot-shadow.css?v=20261215b"><div class="folio">'+layout+'</div>';
  splitMemoLines(root.querySelector('.memo'));
  section.append(host);
  const activate=setup(root,index);

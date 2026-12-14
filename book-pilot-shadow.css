@@ -745,3 +745,34 @@ dialog .dialog-head .close { float: none; flex: none; }
   /* 2026-12-15 문구 관리표: 길어진 강조 문구가 쪽지 안에 머물도록 */
   .folio:is([data-work="story"], [data-work="bot"], [data-work="player-social"]) .top > .memo { width: 252px !important; font-size: 16.5px !important; letter-spacing: -.02em; line-height: 1.32 !important; }
 }
+@media (min-width: 901px) and (min-height: 821px) {
+  /* 2026-12-15 콘셉트 봇: 책 아래 빈 공간을 채우도록 펼침면을 화면 높이에 맞춤 */
+  .folio[data-work="bot"] .spread-main { min-height: calc(100vh - 220px); align-items: stretch !important; }
+  .folio[data-work="bot"] .fixed { justify-content: flex-start; }
+  .folio[data-work="bot"] .fixed .photo { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+  .folio[data-work="bot"] .fixed .photo img { flex: 1 1 auto; height: auto !important; max-height: none !important; min-height: 200px; object-fit: cover !important; }
+  .folio[data-work="bot"] .record-inner { display: flex; flex-direction: column; }
+  .folio[data-work="bot"] .record-inner > .record-content { flex: 1 1 auto; display: flex !important; flex-direction: column; }
+  .folio[data-work="bot"] .record-inner > .record-content > :last-child { flex: 1 1 auto; }
+  /* 01 콘셉트 봇이란 */
+  .folio[data-work="bot"] .bot-about { gap: 14px; align-content: space-between; }
+  .folio[data-work="bot"] .bot-about .ba-sub { font-size: 14.5px; }
+  .folio[data-work="bot"] .bot-about .ba-block { padding-top: 14px !important; padding-bottom: 14px !important; }
+  .folio[data-work="bot"] .bot-about h3 { font-size: 17px; margin-bottom: 6px; }
+  .folio[data-work="bot"] .bot-about p { font-size: 14.5px; line-height: 1.6; }
+  .folio[data-work="bot"] .bot-about .ba-genre b { font-size: 14px; }
+  /* 02 대화 기록 */
+  .folio[data-work="bot"] .bot-feedchat .chat-messages { max-height: none; flex: 1 1 0; min-height: 220px; }
+  .folio[data-work="bot"] .bot-feedchat .feed-chat { height: 100%; display: flex !important; flex-direction: column; }
+  /* 03 기획 근거 */
+  .folio[data-work="bot"] .bot-evidence { display: flex; flex-direction: column; gap: 12px; }
+  .folio[data-work="bot"] .bot-evidence .context-slip { padding: 12px 16px !important; }
+  .folio[data-work="bot"] .bot-evidence .context-slip strong { font-size: 16px; }
+  .folio[data-work="bot"] .bot-evidence .context-slip p { font-size: 14.5px; line-height: 1.6; }
+  .folio[data-work="bot"] .voice-cast { flex: 1 1 auto; grid-auto-rows: 1fr; align-content: stretch; gap: 8px !important; }
+  .folio[data-work="bot"] .voice-cast article { align-items: center !important; padding: 8px 12px !important; }
+  .folio[data-work="bot"] .voice-cast img { width: 40px !important; height: 40px !important; }
+  .folio[data-work="bot"] .voice-cast b { font-size: 15.5px !important; }
+  .folio[data-work="bot"] .voice-cast small { font-size: 12.5px !important; }
+  .folio[data-work="bot"] .voice-cast p { font-size: 13.5px !important; line-height: 1.45; }
+}
