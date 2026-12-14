@@ -377,7 +377,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
     head.append(mark, node('span', 'dqw-lv', 'NPC'), titles);
     const shot = node('figure', 'dqw-shot');
     // 의뢰 장면 사진 (사용자 지정 2026-12-14): 챠이챠 = 연왕궁, 칼라 = 시장 거리. 원 저작권 © SQUARE ENIX
-    const shots = [['assets/quest-frame/shot-chaicha.webp', '연왕궁 전경', '50% 30%'], ['assets/quest-frame/shot-kala.webp', '도시 시장 거리', '50% 55%']];
+    const shots = [['assets/quest-frame/stage-chaicha.webp', '연왕궁 전경', '50% 30%'], ['assets/quest-frame/stage-kala.webp', '도시 시장 거리', '50% 55%']];
     if (shots[i]) { const img = document.createElement('img'); img.src = shots[i][0]; img.alt = shots[i][1]; img.style.objectPosition = shots[i][2]; shot.append(img); }
     const intro = node('div', 'dqw-sec');
     intro.append(node('b', 'dqw-label dqw-i-book', '개요'), node('p', '', one(panel, '.npc-intro').textContent));
@@ -399,7 +399,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
     close.type = 'button';
     close.onclick = () => { closeQuest(); accept.focus({preventScroll: true}); };
     foot.append(go, close);
-    const credit = node('small', 'dqw-credit', '창 프레임 © SQUARE ENIX · 시트 배포 @illmok_12');
+    const credit = node('small', 'dqw-credit', '장면 사진 © SQUARE ENIX');
     win.replaceChildren(head, ...(shot.firstChild ? [shot] : []), intro, todo, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot, credit);
     win.style.cssText = '';
     win.hidden = false; openIndex = i;

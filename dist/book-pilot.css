@@ -3008,3 +3008,56 @@ html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide button:hover { bac
   html body.book-v51 #main#main > #map .bp-mobile-route .editorial-map-label { background: rgba(255, 250, 240, .94) !important; border: 1px solid #b79a70 !important; border-radius: 3px !important; padding: 2px 9px !important; box-shadow: 0 1px 0 rgba(90, 60, 30, .18); width: auto !important; align-self: center; }
   html body.book-v51 #main#main > #map .bp-mobile-route .editorial-sticker > :not(img) { background: rgba(255, 250, 240, .9); border-radius: 3px; padding: 0 5px; }
 }
+/* ===== 2026-12-14 의뢰서 리디자인 (사용자 요청): FF14 금장 프레임 → 포트폴리오 책 풍 양피지 의뢰서
+   벡터 모서리(book-*.svg)라 고해상도 화면에서도 선명. 장면 사진은 블록 노이즈를 걷어낸 가공본(stage-*.webp) ===== */
+html body.book-v51 #main#main > #dawn .dawn-quest-window,
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window,
+html body.book-v51 #main#main > #dawn .vn.dawn-journal + .dawn-quest-window {
+  background:
+    url(assets/quest-frame/book-tl.svg) left 6px top 6px / 54px no-repeat, url(assets/quest-frame/book-tr.svg) right 6px top 6px / 54px no-repeat,
+    url(assets/quest-frame/book-bl.svg) left 6px bottom 6px / 54px no-repeat, url(assets/quest-frame/book-br.svg) right 6px bottom 6px / 54px no-repeat,
+    radial-gradient(ellipse at 50% 40%, #fffaf0 0%, #fbf1dc 60%, #f1e0bf 100%) !important;
+  background-origin: padding-box !important;
+  border: 1px solid #b8956a !important; border-radius: 3px !important;
+  box-shadow: inset 0 0 0 5px #fbf3e1, inset 0 0 0 6px #c7a77c, 0 14px 26px -12px rgba(60, 35, 10, .55), 2px 3px 0 #e6d2ae !important;
+  padding: 30px 34px 22px !important; color: #4b3728;
+}
+html body.book-v51 #main#main > #dawn .dawn-quest-window::before {
+  top: -20px !important; left: 30px !important; translate: none !important; width: 50px !important; height: 50px !important;
+  background: url(assets/quest-frame/book-seal.svg) center / contain no-repeat !important; filter: drop-shadow(1px 2px 1px rgba(60, 20, 10, .35)); rotate: -8deg;
+}
+html body.book-v51 #main#main > #dawn .dawn-quest-window::after { content: none !important; display: none !important; }
+html body.book-v51 #main#main > #dawn .dawn-quest-window .dqw-head { margin-top: 0 !important; padding: 0 0 8px 46px !important; border-bottom: 1px dashed #b8956a !important; align-items: center; }
+html body.book-v51 #main#main > #dawn .dqw-titles h4 { font-family: inherit; font-size: 19px !important; font-weight: 800 !important; color: #4b3728 !important; letter-spacing: -.01em; }
+html body.book-v51 #main#main > #dawn .dqw-lv { background: #7a5332 !important; color: #fff6e4 !important; border-radius: 2px !important; font-size: 10px !important; padding: 2px 6px !important; }
+html body.book-v51 #main#main > #dawn .dqw-label { color: #a35c43 !important; }
+html body.book-v51 #main#main > #dawn .dqw-label::before { width: 9px !important; height: 9px !important; background: #a9452f !important; border-radius: 50% !important; }
+html body.book-v51 #main#main > #dawn .dqw-sec p, html body.book-v51 #main#main > #dawn .dqw-row p { color: #4b3728 !important; }
+html body.book-v51 #main#main > #dawn .dqw-rows { background: #fffaf0 !important; border: 1px solid #d8c5a6 !important; border-left: 3px solid #a35c43 !important; border-radius: 2px !important; color: #4b3728 !important; }
+html body.book-v51 #main#main > #dawn .dqw-rows .dqw-label { color: #7a5332 !important; }
+html body.book-v51 #main#main > #dawn .dqw-note { color: #806953 !important; }
+html body.book-v51 #main#main > #dawn .dqw-foot { border-top: 1px dashed #b8956a !important; }
+html body.book-v51 #main#main > #dawn .dqw-accept { background: linear-gradient(135deg, #b44a32, #8e3220) !important; border: 0 !important; color: #fffaf0 !important; border-radius: 3px !important; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15) !important; }
+html body.book-v51 #main#main > #dawn .dqw-close { background: #fffaf0 !important; color: #7a5332 !important; border: 1px solid #b8956a !important; border-radius: 3px !important; }
+html body.book-v51 #main#main > #dawn .dawn-quest-window .dqw-credit { color: #8a7458 !important; }
+html body.book-v51 #main#main > #dawn .dqw-shot { border: 1px solid #b8956a !important; box-shadow: 0 0 0 3px #fffaf0, 0 0 0 4px #d8c5a6; }
+/* 퀘스트 일지: 어두운 게임 UI → 책갈피 메모 */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj {
+  background: linear-gradient(#fffaf0, #f6ead2) !important; border: 1px solid #b8956a !important; border-radius: 2px !important; color: #4b3728 !important;
+  box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 4px #e1cba5, 2px 4px 10px rgba(40, 20, 5, .35) !important; rotate: -.6deg;
+}
+html body.book-v51 #main#main > #dawn .dqj-title { color: #a35c43 !important; font-weight: 800; border-bottom: 1px dashed #b8956a !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry { color: #4b3728 !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry:hover { background: rgba(163, 92, 67, .08) !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry[aria-pressed="true"] { background: #f3dcc8 !important; border: 1px solid #a35c43 !important; box-shadow: inset 3px 0 0 #a9452f !important; }
+html body.book-v51 #main#main > #dawn .dqj-text b { color: #4b3728 !important; }
+html body.book-v51 #main#main > #dawn .dqj-text small { color: #806953 !important; }
+html body.book-v51 #main#main > #dawn .dqj-hint { color: #806953 !important; }
+html body.book-v51 #main#main > #dawn .dqj-entry:focus-visible { outline-color: #a9452f !important; }
+/* 무대 배경: 가공본 사용 */
+html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { --dqj-bg: url(assets/quest-frame/stage-chaicha.webp); }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal.q-1 { --dqj-bg: url(assets/quest-frame/stage-kala.webp); }
+html body.book-v51 #main#main > #dawn .dawn-quest-window .dqw-credit { padding: 0 44px !important; line-height: 1.4; }
+html body.book-v51 #main#main > #dawn .dqj-ico { background: url(assets/quest-frame/book-seal.svg) center / contain no-repeat; width: 26px !important; height: 26px !important; }
+html body.book-v51 #main#main > #dawn .dqj-ico svg { display: none !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry[aria-pressed="false"] .dqj-ico { filter: grayscale(1) opacity(.55) !important; }
