@@ -2,3 +2,5 @@
 배포자 조건: 자유 사용, 출처용 아이디(@illmok_12) 유지. 비상업 개인 포트폴리오 사용. qf-credit.png 가 원본 아이디 표기.
 저작권: 창 디자인의 원 저작권은 FINAL FANTASY XIV(© SQUARE ENIX)에 있음. 창 하단에 "© SQUARE ENIX · 시트 배포 @illmok_12" 표기.
 의뢰 장면 사진: shot-chaicha.webp(연왕궁), shot-kala.webp(공식 키 아트 상단 시장 부분, 로고·날짜 제외) — 사용자 제공, © SQUARE ENIX.
+2026-12-14 의뢰서 리디자인: 배포 시트 프레임(qf-*.png, mark.png, qf-credit.png)은 더 이상 화면에 쓰지 않음(파일은 보존). 새 틀(book-*.svg, book-seal.svg)은 자체 제작 벡터.
+장면 사진 가공본: stage-chaicha.webp, stage-kala.webp, tuliyollal-card.webp — 원본(shot-*.webp, assets/tuliyollal.jpg)의 블록 노이즈 완화·색조 보정. 원 저작권 © SQUARE ENIX.
