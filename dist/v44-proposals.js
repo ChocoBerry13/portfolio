@@ -118,7 +118,14 @@ function openJane() {
     <div class="reveal-note" id="jane-note"></div>
     <small>예상 경험 및 설계 제안이며 테스트 검증 결과 아님.</small>
     </div>
-    </div>${docLinks('jane')}`);
+    </div>
+    <section class="jane-shift" aria-label="실험 전후 설정 변화"><h3>실험 전 → 후, 인물의 변화</h3>
+    <p>과거의 귀신 들린 소녀에서 사이비 종교의 유령 꼭두각시로.</p>
+    <ol><li><b>과거</b><span>저스티스 리그 소속 · 약한 영력</span><em>인정 욕구</em></li>
+    <li><b>전환</b><span>제3자의 유도 · 능력 증폭 실험</span><em>영력 증폭</em></li>
+    <li><b>현재</b><span>안타리우스 · 기억과 자아 상실</span><em>자아 상실</em></li></ol>
+    <figure><img src="assets/proposal-expansion/jane-sheet.webp" alt="제인 도우 캐릭터 디자인 시트: 망자와 실험체의 결합" loading="lazy"><figcaption>04-A 캐릭터 디자인 시트 · 망자 + 실험체형 · AI 보조 콘셉트 아트, 비공식 외형 시안</figcaption></figure>
+    </section>${docLinks('jane')}`);
   const diagram = find('#jane-diagram');
   bindSteps('[data-jane]', index => {
     press('[data-jane]', index);

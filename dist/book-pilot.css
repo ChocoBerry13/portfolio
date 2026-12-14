@@ -2928,3 +2928,48 @@ html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide button:hover { bac
     margin: 6px auto 4px 8px !important; padding: 16px 18px 12px !important; height: auto !important; transform: rotate(-1.2deg) !important; color: #4a3220 !important;
   }
 }
+/* ===== 모바일 사용자 제보 수정 (2026-12-14) ===== */
+@media (max-width: 600px) {
+  /* 1 월드맵 아래 빈 공간: 안내서가 지도 높이만큼 늘어나던 문제 */
+  html body.book-v51 #main#main > #map .editorial-atlas-spread { height: auto !important; min-height: 0 !important; }
+  html body.book-v51 #main#main > #map .editorial-guide { height: auto !important; min-height: 0 !important; align-content: start !important; }
+  /* 2 자기소개 사례 버튼: 글자가 버튼 밖으로 넘치던 문제 */
+  html body.book-v51 #main#main > #identity .editorial-case-links a.editorial-document {
+    width: auto !important; max-width: 100% !important; min-height: 44px !important; white-space: normal !important; text-align: left !important;
+    padding: 8px 18px 8px 40px !important; background-size: 100% 100% !important; font-size: 14px !important; line-height: 1.35 !important; margin: 6px 0 10px 8px !important;
+  }
+}
+/* 3·5 제안서 팝업 문서 버튼: 빨간 바탕에 같은 색 글자로 안 보이던 문제 */
+#proposal-dialog .document-note a.doc-chip { min-height: 44px !important; padding: 8px 14px !important; font-size: 14px !important; text-decoration: none !important; border-radius: 5px !important; transform: none !important; }
+#proposal-dialog .document-note a.doc-chip.doc-primary, #proposal-dialog .document-note a.doc-chip.doc-primary:is(:hover,:active,:focus) { background: #a95743 !important; border-color: #8f4634 !important; color: #fffdf7 !important; }
+#proposal-dialog .document-note a.doc-chip:not(.doc-primary), #proposal-dialog .document-note a.doc-chip:not(.doc-primary):is(:hover,:active,:focus) { background: #fffdf7 !important; border: 1px solid #c9b49a !important; color: #765239 !important; }
+#proposal-dialog .document-note a.doc-chip.doc-primary img { filter: brightness(0) invert(1); }
+/* 4 제인 도우 실험 전→후 */
+#proposal-dialog .jane-shift { margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid #d9c8ae; }
+#proposal-dialog .jane-shift h3 { margin: 0 0 4px; }
+#proposal-dialog .jane-shift > p { margin: 0 0 12px; color: #6c4a36; font-size: 14px; }
+#proposal-dialog .jane-shift ol { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#proposal-dialog .jane-shift li { position: relative; padding: 10px 10px 9px; border: 1px solid #d6c7e4; border-radius: 8px; background: #f6f2fb; }
+#proposal-dialog .jane-shift li b { display: block; color: #5f4a86; font-size: 15px; margin-bottom: 3px; }
+#proposal-dialog .jane-shift li span { display: block; font-size: 13px; line-height: 1.45; color: #4a3a32; }
+#proposal-dialog .jane-shift li em { display: block; margin-top: 6px; font-style: normal; font-size: 12px; color: #7d6a9e; font-weight: 700; }
+#proposal-dialog .jane-shift li + li::before { content: "→"; position: absolute; left: -9px; top: 50%; transform: translate(-50%, -50%); color: #7d6a9e; font-weight: 800; }
+#proposal-dialog .jane-shift figure { margin: 0; }
+#proposal-dialog .jane-shift figure img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid #d9c8ae; }
+#proposal-dialog .jane-shift figcaption { font-size: 12px; color: #7a6352; margin-top: 4px; }
+@media (max-width: 600px) {
+  #proposal-dialog .jane-shift ol { grid-template-columns: 1fr; gap: 14px; }
+  #proposal-dialog .jane-shift li + li::before { content: "↓"; left: 50%; top: -8px; }
+}
+@media (max-width: 600px) {
+  /* SVG 버튼 그림이 비율 유지로 글자보다 작게 그려지던 문제: 모바일은 같은 색의 문서 버튼으로 */
+  html body.book-v51 #main#main > #identity .editorial-case-links a.editorial-document,
+  html body.book-v51 #main#main > #identity .editorial-case-links a.editorial-document:is(:hover,:active,:focus-visible) {
+    background: linear-gradient(#fff1cf, #e4c99f) !important; border: 1.5px solid #a9865b !important; border-radius: 2px !important;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); color: #513b28 !important; position: relative; padding-left: 36px !important; font-weight: 800;
+  }
+  html body.book-v51 #main#main > #identity .editorial-case-links a.editorial-document::before {
+    content: "" !important; display: block !important; position: absolute; left: 12px; top: 50%; width: 16px; height: 18px; transform: translateY(-50%);
+    background: url(assets/ui-pdf.svg) center / contain no-repeat; opacity: .8;
+  }
+}
