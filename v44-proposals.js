@@ -124,7 +124,7 @@ function openJane() {
     <ol><li><b>과거</b><span>저스티스 리그 소속 · 약한 영력</span><em>인정 욕구</em></li>
     <li><b>전환</b><span>제3자의 유도 · 능력 증폭 실험</span><em>영력 증폭</em></li>
     <li><b>현재</b><span>안타리우스 · 기억과 자아 상실</span><em>자아 상실</em></li></ol>
-    <figure><img src="assets/proposal-expansion/jane-sheet.webp" alt="제인 도우 캐릭터 디자인 시트: 망자와 실험체의 결합" loading="lazy"><figcaption>04-A 캐릭터 디자인 시트 · 망자 + 실험체형 · AI 보조 콘셉트 아트, 비공식 외형 시안</figcaption></figure>
+    <figure><img src="assets/proposal-expansion/jane-before-after.webp" alt="제인 도우 캐릭터 컨셉 시트: 사람일 때(교복 차림의 소녀)와 유령이 된 후(실험체 표식과 찢긴 천)의 비교" loading="lazy"><figcaption>캐릭터 컨셉 시트 · 사람일 때 → 유령이 된 후 · AI 보조 콘셉트 아트, 비공식 외형 시안</figcaption></figure>
     </section>${docLinks('jane')}`);
   const diagram = find('#jane-diagram');
   bindSteps('[data-jane]', index => {
