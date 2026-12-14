@@ -3061,3 +3061,71 @@ html body.book-v51 #main#main > #dawn .dawn-quest-window .dqw-credit { padding: 
 html body.book-v51 #main#main > #dawn .dqj-ico { background: url(assets/quest-frame/book-seal.svg) center / contain no-repeat; width: 26px !important; height: 26px !important; }
 html body.book-v51 #main#main > #dawn .dqj-ico svg { display: none !important; }
 html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-entry[aria-pressed="false"] .dqj-ico { filter: grayscale(1) opacity(.55) !important; }
+/* ===== 2026-12-14 황금의 유산 연출: 게임 대화 말풍선 · 팝업 등장 · 책 받침 · 목적 · 회차 순서 ===== */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say {
+  all: unset; box-sizing: border-box; cursor: pointer; grid-area: char; align-self: start; justify-self: center; z-index: 4; position: relative;
+  width: min(100%, 300px); margin-top: 6px; padding: 10px 14px 12px; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: baseline;
+  background: #fffaf0; color: #3e2c1c; border: 2px solid #4b3728; border-radius: 14px; box-shadow: 3px 4px 0 rgba(40, 20, 5, .35);
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say::after {
+  content: ""; position: absolute; left: 50%; bottom: -11px; width: 16px; height: 16px; translate: -50% 0; rotate: 45deg;
+  background: #fffaf0; border: 2px solid #4b3728; border-width: 0 2px 2px 0;
+}
+html body.book-v51 #main#main > #dawn .dqj-say-name { font-size: 12px; color: #a9452f; font-weight: 900; }
+html body.book-v51 #main#main > #dawn .dqj-say-ep { font-size: 10.5px; color: #806953; justify-self: end; }
+html body.book-v51 #main#main > #dawn .dqj-say-line { grid-column: 1 / -1; font-size: 15px; font-weight: 700; line-height: 1.45; min-height: 1.45em; word-break: keep-all; }
+html body.book-v51 #main#main > #dawn .dqj-say-next { position: absolute; right: 10px; bottom: 4px; font-style: normal; font-size: 11px; color: #a9452f; animation: dqj-bob 1s ease-in-out infinite; }
+html body.book-v51 #main#main > #dawn .dqj-say.is-last .dqj-say-next { width: 18px; height: 18px; right: 8px; bottom: 5px; border-radius: 50%; background: #a9452f; color: #fff4e2; font-weight: 900; display: grid; place-items: center; font-size: 12px; }
+html body.book-v51 #main#main > #dawn .dqj-say:focus-visible { outline: 2px solid #a9452f; outline-offset: 3px; }
+@keyframes dqj-bob { 50% { translate: 0 3px; } }
+/* 팝업북: 고른 인물이 책장에서 일어섬 */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout.dqj-pop { transform-origin: 50% 100%; animation: dqj-popup .6s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes dqj-popup { from { rotate: x 82deg; opacity: 0; } 60% { opacity: 1; } to { rotate: x 0deg; opacity: 1; } }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal { perspective: 900px; }
+/* 책 받침: 무대 아래 펼친 책장 */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-ledge {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent 49.6%, rgba(90, 60, 30, .35) 50%, transparent 50.4%), repeating-linear-gradient(0deg, #f3e6c9 0 2px, #e3cfa6 2px 3px);
+  border-top: 2px solid #c7a77c; box-shadow: 0 -10px 18px rgba(20, 10, 0, .35);
+  clip-path: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%);
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout { z-index: 2; margin-bottom: 10px !important; }
+/* 의뢰서: 봉인 반짝 + 목적 */
+html body.book-v51 #main#main > #dawn .dawn-quest-window.dqw-ping::before { animation: dqw-ping .7s ease-out 2; }
+@keyframes dqw-ping { 40% { scale: 1.25; } }
+html body.book-v51 #main#main > #dawn .dqw-goal { display: grid; gap: 2px; margin: 8px 0 4px; padding: 8px 12px; background: #a9452f; color: #fffaf0; border-radius: 2px; box-shadow: inset 0 0 0 1px #fff4e255, 2px 2px 0 #7c2c1c55; }
+html body.book-v51 #main#main > #dawn .dqw-goal-label { font-size: 10.5px; letter-spacing: .06em; color: #f6d9c8; font-weight: 700; }
+html body.book-v51 #main#main > #dawn .dqw-goal strong { font-size: 16px; line-height: 1.35; font-weight: 800; word-break: keep-all; }
+@media (min-width: 1200px) and (min-height: 821px) { html body.book-v51 #main#main > #dawn .dawn-quest-window > .dqw-goal { grid-column: 1 / -1; } }
+/* 연계 퀘스트: 회차 순서 3단계 */
+html body.book-v51 #main#main > #dawn .dj-beats { margin: 10px 0 6px; display: grid; gap: 6px; }
+html body.book-v51 #main#main > #dawn .dj-type { justify-self: start; font-size: 11px; font-weight: 800; color: #fffaf0; background: #6e4a26; padding: 2px 8px; border-radius: 2px; }
+html body.book-v51 #main#main > #dawn .dj-beat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: beat; }
+html body.book-v51 #main#main > #dawn .dj-beat { position: relative; display: grid; align-content: start; gap: 1px; padding: 6px 7px 7px; background: #fffaf0; border: 1px solid #d8c5a6; border-top: 3px solid var(--beat, #7f9a7a); min-width: 0; }
+html body.book-v51 #main#main > #dawn .dj-beat + .dj-beat::before { content: "→"; position: absolute; left: -13px; top: 50%; translate: 0 -50%; font-size: 12px; color: #a35c43; }
+html body.book-v51 #main#main > #dawn .dj-beat[data-kind="동행·대화"] { --beat: #c49a4a; }
+html body.book-v51 #main#main > #dawn .dj-beat[data-kind="관계"] { --beat: #a9452f; background: #fbeee4; }
+html body.book-v51 #main#main > #dawn .dj-beat-kind { font-size: 10px; font-weight: 900; color: var(--beat, #7f9a7a); letter-spacing: .04em; }
+html body.book-v51 #main#main > #dawn .dj-beat-cue { font-size: 10px; color: #806953; }
+html body.book-v51 #main#main > #dawn .dj-beat b { font-size: 12.5px; line-height: 1.3; color: #3e2c1c; word-break: keep-all; }
+html body.book-v51 #main#main > #dawn .dj-beat-sub { font-size: 10.5px; color: #806953; line-height: 1.3; word-break: keep-all; }
+html body.book-v51 #main#main > #dawn .dj-beat-src { font-size: 10px; color: #9a8466; justify-self: end; }
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { width: min(100%, 280px); }
+  html body.book-v51 #main#main > #dawn .dj-beat-list { grid-template-columns: 1fr; gap: 12px; }
+  html body.book-v51 #main#main > #dawn .dj-beat + .dj-beat::before { content: "↓"; left: 50%; top: -12px; translate: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) { html body.book-v51 #main#main > #dawn .dqj-say-next { animation: none; } }
+html body.book-v51 #main#main > #dawn .dqw-goal { margin: 6px 0 2px !important; padding: 5px 10px !important; }
+html body.book-v51 #main#main > #dawn .dqw-goal strong { font-size: 14.5px; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window { margin-top: 16px !important; padding: 24px 30px 14px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window .dqw-head { padding-bottom: 5px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window { padding-bottom: 22px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-quest-window .dqw-credit { position: absolute !important; left: 0; right: 0; bottom: 5px; margin: 0 !important; font-size: 9.5px !important; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-goal-label { display: inline; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqw-goal { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; }
+html body.book-v51 #main#main > #dawn .dqj-say-line { padding-right: 16px; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-beats { margin: 0 0 10px 18px; padding: 8px 10px; background: #f6ecd8; border: 1px dashed #c7a77c; }
+@media (max-width: 600px) { html body.book-v51 #main#main > #dawn .dawn-journey .dj-beats { margin-left: 10px; } html body.book-v51 #main#main > #dawn .vn.dawn-journal .bp-hint { display: none !important; } }
+html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"] > .dj-beats { grid-column: -2 / -1; margin: -1px 0 10px !important; border: 1px solid #cdb489 !important; border-top: 1px dashed #cdb489 !important; border-left: 4px solid #a33d28 !important; border-radius: 0 0 4px 4px; background: #f8efdc !important; }
+html body.book-v51 #main#main > #dawn .dqj-say-ep { white-space: nowrap; } html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { width: min(100%, 320px); }

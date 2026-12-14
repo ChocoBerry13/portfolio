@@ -400,7 +400,13 @@ function configureDawn(scene, [analysis, npc, route], links) {
     close.onclick = () => { closeQuest(); accept.focus({preventScroll: true}); };
     foot.append(go, close);
     const credit = node('small', 'dqw-credit', '장면 사진 © SQUARE ENIX');
-    win.replaceChildren(head, ...(shot.firstChild ? [shot] : []), intro, todo, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot, credit);
+    // 퀘스트 목적 (기존 연계 퀘스트 제목 재사용): 챠이챠 = 2화, 칼라 = 1화 첫 의뢰
+    const goalSrc = [[1, '2화 의뢰'], [0, '1화 의뢰']][i];
+    const goalPanel = goalSrc && all(route, '[data-panel="quest"]')[goalSrc[0]];
+    const goalTitle = goalPanel && one(goalPanel, '.travel-entry h3');
+    const goal = node('div', 'dqw-goal');
+    if (goalTitle) goal.append(node('span', 'dqw-goal-label', '목적 · ' + goalSrc[1]), node('strong', '', goalTitle.textContent));
+    win.replaceChildren(head, ...(goal.firstChild ? [goal] : []), ...(shot.firstChild ? [shot] : []), intro, todo, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot, credit);
     win.style.cssText = '';
     win.hidden = false; openIndex = i;
     const journalMode = stage.classList.contains('dawn-journal');
@@ -462,12 +468,55 @@ function configureDawn(scene, [analysis, npc, route], links) {
   });
   journal.append(node('small', 'dqj-hint', '의뢰를 골라 인물과 장소 바꾸기'));
   stage.prepend(journal);
-  function showJournal(i) {
+  let showJournal = function (i) {
     stage.classList.toggle('q-0', i === 0);
     stage.classList.toggle('q-1', i === 1);
     entries.forEach((entry, k) => { entry.setAttribute('aria-pressed', String(k === i)); });
     openQuest(i);
+  };
+  // 게임 대화 연출 (사용자 방향 2026-12-14): 인물 머리 위 말풍선 → 대사 넘김 → 마지막에 봉인 "!" → 의뢰서. 대사는 기획서 원문만 사용
+  const routePanels = all(route, '[data-panel="quest"]');
+  const episodeNames = all(route, '.choices[data-group="quest"] button').map(x => x.textContent.trim());
+  const npcLine = i => { const sp = one(panels[i], '.speech p'); return sp ? sp.textContent : ''; };
+  const scripts = [
+    [['', npcLine(0)]],
+    routePanels.map((panel, k) => [`${k + 1}화 · ${episodeNames[k] || ''}`, one(panel, '.speech p')?.textContent || '']).filter(x => x[1])
+  ];
+  const say = node('button', 'dqj-say');
+  say.type = 'button';
+  const sayName = node('b', 'dqj-say-name'), sayEp = node('small', 'dqj-say-ep'), sayLine = node('span', 'dqj-say-line'), sayNext = node('i', 'dqj-say-next');
+  say.append(sayName, sayEp, sayLine, sayNext);
+  stage.append(say);
+  const ledge = node('div', 'dqj-ledge'); ledge.setAttribute('aria-hidden', 'true'); stage.append(ledge);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let who = 0, step = 0, typing = 0;
+  function speak() {
+    const lines = scripts[who] || [];
+    const [ep, raw] = lines[step] || ["", ""]; const text = raw.replace(/^[“"]+|[”"]+$/g, "");
+    sayName.textContent = one(panels[who], '.npc-name').textContent;
+    sayEp.textContent = ep; sayEp.hidden = !ep;
+    const last = step >= lines.length - 1;
+    say.classList.toggle('is-last', last);
+    sayNext.textContent = last ? '!' : '▼';
+    say.setAttribute('aria-label', `${sayName.textContent}의 대사: ${text}. ${last ? '의뢰서 보기' : '다음 대사'}`);
+    clearInterval(typing);
+    if (calm.matches) sayLine.textContent = `“${text}”`;
+    else { let n = 0; sayLine.textContent = '“'; typing = setInterval(() => { n += 1; sayLine.textContent = `“${text.slice(0, n)}${n >= text.length ? '”' : ''}`; if (n >= text.length) clearInterval(typing); }, 38); }
+    if (last) { win.classList.remove('dqw-ping'); void win.offsetWidth; win.classList.add('dqw-ping'); }
   }
+  say.onclick = () => {
+    const lines = scripts[who] || [];
+    if (step < lines.length - 1) { step += 1; speak(); }
+    else { const go = one(win, '.dqw-accept'); win.classList.remove('dqw-ping'); void win.offsetWidth; win.classList.add('dqw-ping'); if (compactQuest.matches) win.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block: 'nearest'}); go && go.focus({preventScroll: true}); }
+  };
+  const baseShow = showJournal;
+  showJournal = i => {
+    baseShow(i);
+    who = i; step = 0; speak();
+    const cut = cutouts[i];
+    if (cut && !calm.matches) { cut.classList.remove('dqj-pop'); void cut.offsetWidth; cut.classList.add('dqj-pop'); }
+  };
+  entries.forEach((entry, i) => { entry.onclick = () => showJournal(i); });
   showJournal(Math.max(0, cutouts.findIndex(c => c.classList.contains('active'))));
   // 01 NPC 카드 재구성 (사용자 문구 2026-12-14): 보완법 → 역할 한 줄 → 신규 NPC·이름·특징
   const npcTraits = ['건국왕의 오른팔이자 왕궁 실무자', '도시의 주민 · 소문으로 들은 모험가에게 먼저 다가감'];
@@ -530,6 +579,11 @@ function configureDawn(scene, [analysis, npc, route], links) {
   route.classList.add('dawn-journey');
   const labels = [...path.querySelectorAll('.questpoint')].map(p => [one(p, 'b')?.textContent || '', one(p, 'em, small')?.textContent || '']);
   const flowSteps = ['본편 해금', '인접 동선', '상호작용'];
+  const questBeats = [
+    {type: '물건 찾기형 동행', steps: [['탐색', '현장에서 발견', '가면을 쓴 칼라', '정박 선착장에서 첫 만남'], ['동행·대화', '함께 찾는 물건', '잃어버린 안경', '동행하며 접근 이유를 들음'], ['관계', '마지막에 남는 관계', '툴라이올라의 첫 인연', '다시 찾아와 달라는 인사']]},
+    {type: '왕궁 방문형 동행', steps: [['탐색', '정원에서 재회', '칼라의 본모습', '챙 넓은 모자와 안경'], ['동행·대화', '왕궁에서 넘겨받는 안내', '챠이챠의 손님맞이', '분주한 왕궁의 속사정'], ['관계', '마지막에 남는 관계', '왕궁이 환영하는 손님', '우크라마트와의 접견']]},
+    {type: '도시순회형 동행', steps: [['탐색', '현장에서 확인', '수복 지점 약 세 곳', '도시와 주민의 회복'], ['동행·대화', '짧게 듣는 회고', '챠이챠의 기억', '굴루쟈쟈와 조라쟈'], ['관계', '마지막에 남는 감정', '칼라의 감사', '앞으로 살아갈 도시']]}
+  ];
   all(route, '[data-panel="quest"]').forEach(panel => {
     const i = Number(panel.dataset.index);
     const entry = one(panel, '.travel-entry');
@@ -537,6 +591,21 @@ function configureDawn(scene, [analysis, npc, route], links) {
     const post = node('div', 'dj-post');
     post.append(node('span', 'dj-no', String(i + 1).padStart(2, '0')), node('b', '', labels[i]?.[0] || ''), node('small', '', labels[i]?.[1] || ''));
     panel.prepend(post);
+    // 회차별 순서 (기획서 26~28쪽 원문): 탐색 → 동행·대화 → 관계
+    const beat = questBeats[i];
+    if (beat) {
+      const box = node('div', 'dj-beats');
+      box.append(node('span', 'dj-type', beat.type));
+      const ol = node('ol', 'dj-beat-list');
+      beat.steps.forEach(([kind, cue, title, sub]) => {
+        const li = node('li', 'dj-beat');
+        li.dataset.kind = kind;
+        li.append(node('span', 'dj-beat-kind', kind), node('small', 'dj-beat-cue', cue), node('b', '', title), node('small', 'dj-beat-sub', sub));
+        ol.append(li);
+      });
+      box.append(ol, node('small', 'dj-beat-src', `기획서 ${26 + i}쪽 순서`));
+      entry.after(box);
+    }
     if (i < 2) { const way = node('div', 'dj-way'); way.append(node('span', '', flowSteps.join(' → ') + ' → 다음 만남')); panel.append(way); }
     else panel.append(node('div', 'dj-stamp', '관계 완성'));
     const extra = one(panel, '.dawn-quest-extra');
