@@ -115,7 +115,11 @@ html body.book-v51 #main#main > #map .editorial-route .rq-rec::before { content:
 html body.book-v51 #main#main > #map .editorial-route[aria-pressed="true"] {
   border: 2.5px solid #a8412b !important; box-shadow: inset 0 0 0 3px #fff6dc, 0 6px 10px -4px rgba(60, 35, 10, .45) !important;
 }
-html body.book-v51 #main#main > #map .editorial-route-status { position: absolute !important; top: -10px !important; right: 10px !important; left: auto !important; width: auto !important; height: auto !important; background: #a8412b !important; color: #fff !important; font-size: 11px !important; font-weight: 900 !important; border-radius: 10px !important; padding: 1px 9px !important; }
+html body.book-v51 #main#main > #map .editorial-route-status {
+  position: absolute !important; top: -20px !important; right: 4px !important; left: auto !important; width: 58px !important; height: 48px !important; padding: 0 !important;
+  font-size: 0 !important; color: transparent !important; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2052%22%3E%3Cpath%20d%3D%22M8%2028%20C14%2031%2019%2036%2024%2044%20C32%2028%2044%2014%2058%206%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf0%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8%2028%20C14%2031%2019%2036%2024%2044%20C32%2028%2044%2014%2058%206%22%20fill%3D%22none%22%20stroke%3D%22%234e8a3a%22%20stroke-width%3D%227.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M12%2029%20C16%2031%2019%2034%2023%2039%22%20fill%3D%22none%22%20stroke%3D%22%237fb866%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22/%3E%3C/svg%3E") center / contain no-repeat !important; border-radius: 0 !important;
+  transform: rotate(-6deg); filter: drop-shadow(0 2px 2px rgba(40, 30, 10, .35)); pointer-events: none; z-index: 3;
+}
 html body.book-v51 #main#main > #map .editorial-route-status:empty { display: none !important; }
 html body.book-v51 #main#main > #map .editorial-route { position: relative !important; }
 @media (max-width: 1199px), (max-height: 820px) {
@@ -123,3 +127,12 @@ html body.book-v51 #main#main > #map .editorial-route { position: relative !impo
   html body.book-v51 #main#main > #map .editorial-route .rq-val { font-size: 11.5px; }
   html body.book-v51 #main#main > #map .editorial-route .rq-key { font-size: 10px; }
 }
+
+/* 5) 탐사 시작: 모바일의 나침반 이정표 버튼 그림을 PC에도 사용 (사용자 요청 2026-12-14) */
+html body.book-v51 #main#main > #map .editorial-start {
+  background: var(--art-normal) center / 100% 100% no-repeat !important; background-color: transparent !important; box-shadow: none !important;
+  border: 0 !important; border-radius: 0 !important; clip-path: none !important; min-width: 150px !important; height: 46px !important;
+  padding: 6px 16px 6px 40px !important; color: #fff8ed !important; filter: drop-shadow(0 3px 3px rgba(60, 30, 10, .3));
+}
+html body.book-v51 #main#main > #map .editorial-start:is(:hover, :focus-visible) { background-image: var(--art-hover) !important; background-color: transparent !important; }
+html body.book-v51 #main#main > #map .editorial-start:active { background-image: var(--art-active) !important; }
