@@ -406,6 +406,13 @@ function configureDawn(scene, [analysis, npc, route], links) {
     const goalTitle = goalPanel && one(goalPanel, '.travel-entry h3');
     const goal = node('div', 'dqw-goal');
     if (goalTitle) goal.append(node('span', 'dqw-goal-label', '목적 · ' + goalSrc[1]), node('strong', '', goalTitle.textContent));
+    // 왜 (사용자 기준 2026-12-14: 무엇만큼 왜가 중요): 경험 분석의 발견 쪽지와 연결
+    const slipEl = all(analysis, '.observation-slip')[i];
+    const why = one(stage, '.dqw-why');
+    if (slipEl && why) {
+      why.replaceChildren(node('span', 'dqw-why-label', '왜 · ' + (one(slipEl, '.eyebrow')?.textContent || '')), node('b', '', one(slipEl, 'h3').textContent), node('i', '', '분석 보기 ›'));
+      why.onclick = () => { one(scene, '[data-record-tab="0"]').click(); setTimeout(() => { slipEl.scrollIntoView({block: 'center', behavior: 'smooth'}); slipEl.click(); }, 80); };
+    }
     win.replaceChildren(head, ...(goal.firstChild ? [goal] : []), ...(shot.firstChild ? [shot] : []), intro, todo, ...(note ? [node('small', 'dqw-note', note.textContent)] : []), foot, credit);
     win.style.cssText = '';
     win.hidden = false; openIndex = i;
@@ -467,6 +474,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
     return entry;
   });
   journal.append(node('small', 'dqj-hint', '의뢰를 골라 인물과 장소 바꾸기'));
+  const whyCard = node('button', 'dqw-why'); whyCard.type = 'button'; journal.append(whyCard);
   stage.prepend(journal);
   let showJournal = function (i) {
     stage.classList.toggle('q-0', i === 0);
