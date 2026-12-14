@@ -29,6 +29,8 @@ const allStates = [
   { id: 'dawn-b-mark2', hash: '#dawn-chaicha', scene: 'dawn', click: '#dawn .dqj-entry >> 1' },
   { id: 'dawn-c', hash: '#dawn-route', scene: 'dawn' },
   { id: 'dawn-c3', hash: '#dawn-route', scene: 'dawn', click: '#dawn .questpoint >> 2' },
+  { id: 'dawn-c-beats', hash: '#dawn-route', scene: 'dawn', js: `setTimeout(() => document.querySelector('#dawn .dawn-journey .dj-beats').scrollIntoView({block: 'center'}), 300)` },
+  { id: 'dawn-b-say', hash: '#dawn-chaicha', scene: 'dawn', js: `document.querySelectorAll('#dawn .dqj-entry')[1].click(); setTimeout(() => { const s = document.querySelector('#dawn .dqj-say'); s.click(); s.click(); }, 400)` },
   { id: 'who-ending', hash: '#who-clue', scene: 'who', click: '#who [data-command="ending"] >> 0' },
   { id: 'dungeon', hash: '#dungeon', scene: 'dungeon' },
   { id: 'dungeon-story', hash: '#dungeon-story', scene: 'dungeon' },
