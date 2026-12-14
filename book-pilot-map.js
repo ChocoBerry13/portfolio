@@ -57,50 +57,84 @@ function coast(path, seed) {
 }
 
 
-// 섬 안쪽 숲·산맥 (사용자 요청 2026-12-14): 가장자리에 몰려 있던 원래 나무·산 기호를 숨기고,
-// 등고선 사이 저지대에 숲 군락, 안쪽 등고선을 따라 산맥을 자연스럽게 배치. 스티커에 일부 가려져도 됨.
-function nature(g, pts, c, rand) {
-  const inside = el('path', {d: smooth(scaled(pts, c, .84)), fill: 'none', stroke: 'none'}, g);
-  const ok = (x, y) => { const p = g.ownerSVGElement.createSVGPoint(); p.x = x; p.y = y; return inside.isPointInFill(p); };
+// 섬 안쪽 숲·산맥 (사용자 요청 2026-12-14 개정): 나무·산은 한 규격 크기로 통일하고, 무리 모양(1·2·3·줄·숲)을 섞어
+// 섬 안 빈 곳(이름표·스티커를 피한 자리)에 흩어 배치. 지도가 가로세로 다른 비율로 늘어나도 기호는 늘어나지 않게 보정(fitGlyphs).
+const TREE_S = 1.45, PEAK_S = 1.65;
+const GROUPS = [
+  [[0, 0]],
+  [[0, 0], [12, 3]],
+  [[0, 0], [12, 2], [6, -7]],
+  [[0, 0], [12, 1], [24, -1], [36, 2]],
+  [[0, 0], [12, 2], [24, 0], [6, -8], [18, -7]],
+  [[0, 0], [11, -3], [22, 1], [33, -2], [16, -10], [5, -11]]
+];
+function nature(g, pts, c, rand, blocked) {
+  const inside = el('path', {d: smooth(scaled(pts, c, .88)), fill: 'none', stroke: 'none'}, g);
+  const gb = g.getBBox();
+  // 붉은 별 자리(섬 좌상단)는 비움
+  const starZone = (x, y) => x < gb.x + gb.width * .34 && y < gb.y + gb.height * .26;
+  const ok = (x, y) => { const p = g.ownerSVGElement.createSVGPoint(); p.x = x; p.y = y; return inside.isPointInFill(p) && !blocked(x, y) && !starZone(x, y); };
+  const box = inside.getBBox();
+  // 섬 그룹의 가로세로 배율 차이(k): 간격도 화면 기준으로 맞춰 무리가 찌그러지지 않게
+  const {fx, fy} = glyphFactor(g);
   const glyphs = [];
-  const ring = scaled(pts, c, .7);
-  // 숲 군락 2~3곳
-  const clusters = 2 + Math.floor(rand() * 2);
-  for (let k = 0; k < clusters; k++) {
-    const base = ring[Math.floor(rand() * ring.length)];
-    const n = 7 + Math.floor(rand() * 7);
-    const spread = 18 + rand() * 12;
-    for (let j = 0, t = 0; j < n && t < 60; t++) {
-      const a = rand() * Math.PI * 2, r = Math.sqrt(rand()) * spread;
-      const x = base[0] + Math.cos(a) * r * 1.4, y = base[1] + Math.sin(a) * r * .8;
-      if (!ok(x, y + 4) || glyphs.some(q => Math.abs(q.x - x) < 8 && Math.abs(q.y - y) < 5)) continue;
-      glyphs.push({type: 'tree', x, y, s: 1.2 + rand() * .5}); j++;
-    }
+  const spots = [];
+  const far = (x, y, d) => spots.every(q => Math.hypot((q[0] - x) / fx, (q[1] - y) / fy) > d);
+  // 산 한 줄(같은 크기 3봉)
+  for (let t = 0; t < 80; t++) {
+    const x = box.x + rand() * box.width, y = box.y + rand() * box.height;
+    const row = [[0, 0], [17, 2], [34, -1]];
+    if (!row.every(([dx, dy]) => ok(x + dx * fx, y + dy * fy) && ok(x + (dx - 14) * fx, y + (dy + 8) * fy) && ok(x + (dx + 14) * fx, y + (dy + 8) * fy) && ok(x + dx * fx, y + (dy - 14) * fy))) continue;
+    row.forEach(([dx, dy]) => glyphs.push({type: 'peak', x: x + dx * fx, y: y + dy * fy, s: PEAK_S}));
+    spots.push([x + 17 * fx, y]);
+    break;
   }
-  // 산맥 1줄: 안쪽 등고선을 따라 3~5봉우리
-  const inner = scaled(pts, c, .6);
-  const start = Math.floor(rand() * inner.length), peaks = 3 + Math.floor(rand() * 3), step = 3 + Math.floor(rand() * 2);
-  for (let j = 0; j < peaks; j++) {
-    const p = inner[(start + j * step) % inner.length];
-    if (!ok(p[0], p[1])) continue;
-    glyphs.push({type: 'peak', x: p[0], y: p[1], s: (j === Math.floor(peaks / 2) ? 2 : 1.3 + rand() * .45)});
+  // 나무 무리 4~6곳
+  const want = 4 + Math.floor(rand() * 3);
+  let placed = 0;
+  for (let t = 0; placed < want && t < 700; t++) {
+    const shape = GROUPS[Math.floor(rand() * GROUPS.length)];
+    const flip = rand() < .5 ? -1 : 1;
+    const x = box.x + rand() * box.width, y = box.y + rand() * box.height;
+    const members = shape.map(([dx, dy]) => [x + dx * flip * fx, y + dy * fy]);
+    if (!far(x, y, 40)) continue;
+    if (!members.every(([mx, my]) => ok(mx, my + 8 * fy) && ok(mx, my - 13 * fy) && ok(mx - 8 * fx, my) && ok(mx + 8 * fx, my))) continue;
+    members.forEach(([mx, my]) => glyphs.push({type: 'tree', x: mx, y: my, s: TREE_S}));
+    spots.push([x, y]); placed++;
   }
   inside.remove();
   glyphs.sort((a, b) => a.y - b.y);
   const layer = el('g', {class: 'bp-nature', 'aria-hidden': 'true'}, g);
   for (const q of glyphs) {
-    const t = `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.s.toFixed(2)})`;
+    const node = el('g', {class: q.type === 'tree' ? 'bp-tree' : 'bp-peak', 'data-x': q.x.toFixed(1), 'data-y': q.y.toFixed(1), 'data-s': q.s}, layer);
     if (q.type === 'tree') {
-      const tr = el('g', {class: 'bp-tree', transform: t}, layer);
-      el('path', {d: 'M0 4 V7', class: 'bp-trunk'}, tr);
-      el('path', {d: 'M0 -9 L4.6 -1.5 H2.4 L5.6 4.4 H-5.6 L-2.4 -1.5 H-4.6 Z'}, tr);
+      el('path', {d: 'M0 4 V7', class: 'bp-trunk'}, node);
+      el('path', {d: 'M0 -9 L4.6 -1.5 H2.4 L5.6 4.4 H-5.6 L-2.4 -1.5 H-4.6 Z'}, node);
     } else {
-      const pk = el('g', {class: 'bp-peak', transform: t}, layer);
-      el('path', {d: 'M-13 6 L-1 -12 L12 6 Z'}, pk);
-      el('path', {d: 'M-1 -12 L12 6 H3 L1 -2 Z', class: 'bp-peak-shade'}, pk);
-      el('path', {d: 'M-4.6 -6.6 L-1 -12 L2.8 -6.4 L0.6 -7.6 L-1.6 -5.8 Z', class: 'bp-peak-snow'}, pk);
+      el('path', {d: 'M-13 6 L-1 -12 L12 6 Z'}, node);
+      el('path', {d: 'M-1 -12 L12 6 H3 L1 -2 Z', class: 'bp-peak-shade'}, node);
+      el('path', {d: 'M-4.6 -6.6 L-1 -12 L2.8 -6.4 L0.6 -7.6 L-1.6 -5.8 Z', class: 'bp-peak-snow'}, node);
     }
   }
+}
+// 지도 SVG는 preserveAspectRatio="none" → 화면 비율에 따라 가로세로가 따로 늘어남. 기호만 역보정해 늘어나 보이지 않게 함.
+// 화면 기준 같은 크기: 지도 전체 배율(sv)을 기준으로, 섬 그룹의 가로·세로 배율(ax, ay)을 나눠 보정
+function glyphFactor(node) {
+  const svg = node.ownerSVGElement || node;
+  const sm = svg.getScreenCTM(), m = node.getScreenCTM();
+  if (!sm || !m) return {fx: 1, fy: 1};
+  const sv = Math.min(Math.hypot(sm.a, sm.b), Math.hypot(sm.c, sm.d));
+  const ax = Math.hypot(m.a, m.b) || 1, ay = Math.hypot(m.c, m.d) || 1;
+  return {fx: sv / ax, fy: sv / ay};
+}
+function fitGlyphs(svg) {
+  svg.querySelectorAll('.bp-nature').forEach(layer => {
+    const {fx, fy} = glyphFactor(layer);
+    layer.querySelectorAll(':scope > g').forEach(n => {
+      const s = +n.dataset.s;
+      n.setAttribute('transform', `translate(${n.dataset.x} ${n.dataset.y}) scale(${(s * fx).toFixed(3)} ${(s * fy).toFixed(3)})`);
+    });
+  });
 }
 
 
@@ -129,6 +163,21 @@ function decorate(svg) {
   svg.classList.add('bp-map');
   const inv = svg.getCTM().inverse();
   const user = node => inv.multiply(node.getCTM());
+  // 이름표·스티커(지도 위 HTML) 자리를 지도 좌표 사각형으로 환산 → 나무·산이 그 자리를 피함
+  const screenInv = svg.getScreenCTM() && svg.getScreenCTM().inverse();
+  const atlasHost = svg.closest('.editorial-atlas') || svg.parentElement;
+  const keepOut = [];
+  if (screenInv && atlasHost) atlasHost.querySelectorAll('.editorial-map-label, .editorial-sticker img, .editorial-sticker > span').forEach(n => {
+    const b = n.getBoundingClientRect(); if (!b.width) return;
+    const p1 = svg.createSVGPoint(); p1.x = b.left - 4; p1.y = b.top - 4;
+    const p2 = svg.createSVGPoint(); p2.x = b.right + 4; p2.y = b.bottom + 4;
+    const a1 = p1.matrixTransform(screenInv), a2 = p2.matrixTransform(screenInv);
+    keepOut.push([a1.x, a1.y, a2.x, a2.y]);
+  });
+  const blockedIn = g => {
+    const m = user(g);
+    return (x, y) => { const X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f; return keepOut.some(([a, b, c2, d]) => X > a && X < c2 && Y > b && Y < d); };
+  };
   const centers = [];
   const faces = [];
   regions.forEach((g, r) => {
@@ -173,7 +222,7 @@ function decorate(svg) {
       // 부속섬 그리기는 seaIslets()로 이동 (사용자 요청 2026-12-14). 숲·산 배치가 바뀌지 않도록 난수 소비는 그대로 유지.
       k++;
     }
-    nature(g, pts, c, rand);
+    nature(g, pts, c, rand, blockedIn(g));
     const m = user(g);
     const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
     centers.push({x: m.a * cx + m.c * cy + m.e, y: m.b * cx + m.d * cy + m.f, bx: m.a * box.x + m.c * box.y + m.e, by: m.b * box.x + m.d * box.y + m.f, bw: box.width * Math.hypot(m.a, m.b), bh: box.height * Math.hypot(m.c, m.d)});
@@ -208,6 +257,7 @@ function decorate(svg) {
     el('path', {d: 'M-11 -9 L7 0 L-11 9 L-6 0 Z', class: 'bp-arrow', transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`}, arrows);
   }
   seaIslets(svg, regions, faces, route, user);
+  fitGlyphs(svg);
   doodle(svg);
   requestAnimationFrame(() => replayDoodle(svg));
   // 강세 별 (사용자 손그림 예시 2026-12-14): 한 붓 펜 별. 03 대표작 3개, 04 창작 경험 2개, 07 모아보기 1개
@@ -317,7 +367,7 @@ addEventListener('hashchange', () => setTimeout(() => {
   run();
   if (location.hash === '#map' || location.hash === '') document.querySelectorAll('svg.editorial-atlas-desktop').forEach(replayDoodle);
 }, 300));
-addEventListener('resize', () => setTimeout(run, 300));
+addEventListener('resize', () => setTimeout(() => { run(); document.querySelectorAll('svg.editorial-atlas-desktop[data-bp-map]').forEach(fitGlyphs); }, 300));
 
 // 모바일 월드맵 (사용자 결정 2026-12-14): PC 섬 지도를 좌우로 밀어 탐색하도록 감싸기
 (function bpMobileRoute() {

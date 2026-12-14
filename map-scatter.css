@@ -44,24 +44,24 @@ html body.book-v51 #main#main > #map .editorial-sticker:is(:hover, :focus-visibl
   html body.book-v51 #main#main > #map .editorial-atlas-region .editorial-sticker > span { white-space: nowrap; text-align: center; }
 
   /* 단독 섬: 중앙에서 조금씩 비켜 놓아 기계적 정렬을 피함 */
-  html body.book-v51 #main#main > #map [data-region="0"] .editorial-sticker { --sx: 54%; --sy: 63%; --sr: -3deg; }
-  html body.book-v51 #main#main > #map [data-region="1"] .editorial-sticker { --sx: 46%; --sy: 64%; --sr: 3deg; }
-  html body.book-v51 #main#main > #map [data-region="4"] .editorial-sticker { --sx: 53%; --sy: 65%; --sr: -2deg; }
-  html body.book-v51 #main#main > #map [data-region="5"] .editorial-sticker { --sx: 45%; --sy: 66%; --sr: 2.5deg; }
-  html body.book-v51 #main#main > #map [data-region="6"] .editorial-sticker { --sx: 57%; --sy: 66%; --sr: -2.5deg; }
+  html body.book-v51 #main#main > #map [data-region="0"] .editorial-sticker { --sx: 50%; --sy: 57%; --sr: -3deg; }
+  html body.book-v51 #main#main > #map [data-region="1"] .editorial-sticker { --sx: 52%; --sy: 57%; --sr: 3deg; }
+  html body.book-v51 #main#main > #map [data-region="4"] .editorial-sticker { --sx: 49%; --sy: 59%; --sr: -2deg; }
+  html body.book-v51 #main#main > #map [data-region="5"] .editorial-sticker { --sx: 40%; --sy: 60%; --sr: 2.5deg; }
+  html body.book-v51 #main#main > #map [data-region="6"] .editorial-sticker { --sx: 52%; --sy: 59%; --sr: -2.5deg; }
 
   /* 03 대표작(4곳): 엇갈린 마을 배치 */
   html body.book-v51 #main#main > #map [data-region="2"] { --lx: 44%; }
-  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(1) { --sx: 26%; --sy: 42%; --sr: -4deg; }
-  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(2) { --sx: 73%; --sy: 45%; --sr: 3deg; }
-  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(3) { --sx: 38%; --sy: 75%; --sr: 2deg; }
-  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(4) { --sx: 79%; --sy: 73%; --sr: -3deg; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(1) { --sx: 23%; --sy: 45%; --sr: -4deg; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(2) { --sx: 75%; --sy: 39%; --sr: 3deg; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(3) { --sx: 31%; --sy: 77%; --sr: 2deg; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(4) { --sx: 69%; --sy: 65%; --sr: -3deg; }
 
   /* 04 창작 경험(3곳): 섬 전체 폭을 쓰도록 배치 영역 확장, 콘셉트 봇을 중앙 아래에 크게 */
   html body.book-v51 #main#main > #map [data-region="3"] > .editorial-stickers { inset: 0 -6% -4% -6% !important; }
   html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker img { height: 64px !important; max-width: 86px !important; }
   html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(1) { --sx: 20%; --sy: 52%; --sr: -4deg; }
-  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) { --sx: 50%; --sy: 70%; --sr: 2deg; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) { --sx: 50%; --sy: 64%; --sr: 2deg; }
   html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) img { height: 74px !important; max-width: 90px !important; }
   html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(3) { --sx: 81%; --sy: 55%; --sr: -2deg; }
   html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(3) > span { white-space: normal; width: 84px; }
@@ -73,6 +73,12 @@ html body.book-v51 #main#main > #map .editorial-sticker:is(:hover, :focus-visibl
   html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(1) { --sx: 18%; --sy: 56%; }
   html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) { --sy: 68%; }
   html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(3) { --sx: 83%; --sy: 57%; }
+  /* 좁은 화면: 이름표와 겹치지 않게 아래로 */
+  html body.book-v51 #main#main > #map :is([data-region="0"], [data-region="1"], [data-region="4"], [data-region="5"], [data-region="6"]) .editorial-sticker { --sy: 66%; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(1) { --sx: 22%; --sy: 44%; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(2) { --sx: 76%; --sy: 36%; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(3) { --sx: 30%; --sy: 79%; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(4) { --sx: 76%; --sy: 76%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html body.book-v51 #main#main > #map .editorial-sticker img { transition: none; }
