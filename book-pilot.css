@@ -2844,3 +2844,21 @@ html body.book-v51 #main#main > #dawn .dawn-journey .dj-stamp {
   html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab:is(.active, [aria-current]) { height: 47px !important; background: #a33d28 !important; }
   html body.book-v51.book-v51 #main#main#main { margin-top: 46px !important; }
 }
+/* ===== 묶음 1 (사용성 검사 B2·B3·D1·E1, 2026-12-14): 낮은·좁은 화면은 의뢰 창을 무대 아래 흐름에 두어 하단 장 이동을 가리지 않음 ===== */
+html body.book-v51 #main#main > #dawn .dawn-quest-window.dqw-flow {
+  position: relative !important; inset: auto !important; top: auto !important; left: auto !important; right: auto !important; width: auto !important; max-height: none !important;
+  margin: 30px 0 8px !important; z-index: 1 !important;
+}
+@media (min-width: 601px) and (max-width: 1199px), (min-width: 601px) and (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup.dawn-journal { height: auto !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "journal" "char" !important; grid-template-rows: auto auto !important; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dawn-cutout img { height: 210px !important; max-height: none !important; }
+  html body.book-v51 #main#main > #dawn [data-panel="npc"], html body.book-v51 #main#main > #dawn .record-content:has(.dawn-journal) { overflow-y: auto !important; }
+}
+/* 터치 크기 44px */
+@media (max-width: 1199px), (pointer: coarse) {
+  html body.book-v51 #main#main > #dawn :is(.dqw-accept, .dqw-close, .dj-more summary) { min-height: 44px !important; display: inline-flex !important; align-items: center !important; justify-content: center; }
+  html body.book-v51 #main :is(.record-prev, .record-next) { min-height: 44px !important; display: inline-flex !important; flex-direction: column; justify-content: center; }
+}
+@media (min-width: 901px) and (max-width: 1199px), (min-width: 901px) and (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .record-content:has(.dawn-journal) { max-height: max(300px, calc(436px + (100vh - 768px) * .58)) !important; overflow-y: auto !important; overscroll-behavior: contain; padding-right: 6px; }
+}

@@ -405,6 +405,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
     win.hidden = false; openIndex = i;
     const journalMode = stage.classList.contains('dawn-journal');
     if (journalMode && !compactQuest.matches) stage.append(win);
+    else if (journalMode) { stage.after(win); win.classList.add('dqw-flow'); }
     else if (narrowQuest.matches) stage.after(win);
     else if (compactQuest.matches) {
       stage.after(win);
