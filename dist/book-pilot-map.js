@@ -289,6 +289,7 @@ addEventListener('resize', () => setTimeout(run, 300));
   const mq = matchMedia('(max-width: 600px)');
   function draw() {
     if (!mq.matches) { route.replaceChildren(); return; }
+    borrowIslands();
     const box = at.getBoundingClientRect();
     const pts = [...at.querySelectorAll('.editorial-atlas-region')].map(r => {
       const b = r.getBoundingClientRect();
@@ -304,7 +305,72 @@ addEventListener('resize', () => setTimeout(run, 300));
     }
     const path = document.createElementNS(NS, 'path');
     path.setAttribute('d', d);
-    route.replaceChildren(path);
+    path.setAttribute('class', 'bp-route-path');
+    route.replaceChildren(sea(box, pts), path);
+  }
+  // 섬 그림을 PC 지도와 같게 (사용자 결정 2026-12-14): 숨은 PC 지도를 잠깐 그려 장식을 만든 뒤, 섬 그룹을 복제해 모바일 섬 자리에 넣는다.
+  function borrowIslands() {
+    const D = document.querySelector('svg.editorial-atlas-desktop');
+    const slots = [...at.querySelectorAll('.editorial-atlas-region svg.video-island')];
+    if (!D || slots.length < 7 || at.dataset.bpBorrowed) return;
+    const st = D.style, saved = st.cssText;
+    if (!D.getBoundingClientRect().width) {
+      st.setProperty('display', 'block', 'important'); st.setProperty('position', 'fixed', 'important');
+      st.setProperty('left', '-12000px', 'important'); st.setProperty('top', '0', 'important');
+      st.setProperty('width', '1000px', 'important'); st.setProperty('height', '690px', 'important'); st.setProperty('visibility', 'hidden', 'important');
+    }
+    try {
+      decorate(D);
+      const lands = [...D.querySelectorAll('g.land-region')];
+      if (lands.length < 7) return;
+      const inv = D.getCTM().inverse();
+      const defs = D.querySelector('defs');
+      slots.forEach((M, r) => {
+        const g = lands[r]; if (!g) return;
+        const m = inv.multiply(g.getCTM());
+        const b = g.getBBox();
+        const xs = [b.x, b.x + b.width], ys = [b.y, b.y + b.height];
+        const cs = xs.flatMap(x => ys.map(y => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]));
+        const x0 = Math.min(...cs.map(c => c[0])), x1 = Math.max(...cs.map(c => c[0]));
+        const y0 = Math.min(...cs.map(c => c[1])), y1 = Math.max(...cs.map(c => c[1]));
+        const sfx = '-m' + r;
+        const dc = defs.cloneNode(true);
+        dc.querySelectorAll('[id]').forEach(n => n.id += sfx);
+        const gc = g.cloneNode(true);
+        gc.setAttribute('transform', `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);
+        gc.removeAttribute('id');
+        gc.querySelectorAll('[fill^="url(#"], [stroke^="url(#"]').forEach(n => {
+          for (const a of ['fill', 'stroke']) { const v = n.getAttribute(a); if (v && v.startsWith('url(#')) n.setAttribute(a, v.replace(/\)$/, sfx + ')')); }
+        });
+        M.replaceChildren(dc, gc);
+        const pad = 4;
+        M.setAttribute('viewBox', `${(x0 - pad).toFixed(1)} ${(y0 - pad).toFixed(1)} ${(x1 - x0 + pad * 2).toFixed(1)} ${(y1 - y0 + pad * 2).toFixed(1)}`);
+        M.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        M.classList.add('bp-map', 'bp-borrowed');
+      });
+      at.dataset.bpBorrowed = '1';
+    } finally { st.cssText = saved; }
+  }
+  // 섬 사이 바다: 잔물결과 돛단배
+  function sea(box, pts) {
+    const layer = document.createElementNS(NS, 'g');
+    layer.setAttribute('class', 'bp-route-sea');
+    const rand = rng(2026);
+    for (let k = 0; k < 26; k++) {
+      const x = 18 + rand() * (box.width - 36), y = 30 + rand() * (box.height - 60);
+      const w = document.createElementNS(NS, 'path');
+      w.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)} q5 -4 10 0 t10 0`);
+      layer.append(w);
+    }
+    if (pts.length > 4) {
+      const a = pts[3], b = pts[4];
+      const ship = document.createElementNS(NS, 'g');
+      ship.setAttribute('class', 'bp-route-ship');
+      ship.setAttribute('transform', `translate(${(box.width * .16).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)})`);
+      ship.innerHTML = '<path d="M-16 4 H16 L10 12 H-10 Z"/><path d="M0 4 V-22"/><path class="sail" d="M1 -20 L14 0 H1 Z"/><path class="sail" d="M-1 -16 L-11 0 H-1 Z"/>';
+      layer.append(ship);
+    }
+    return layer;
   }
   let t; const later = () => { clearTimeout(t); t = setTimeout(draw, 120); };
   addEventListener('resize', later); mq.addEventListener('change', later);
