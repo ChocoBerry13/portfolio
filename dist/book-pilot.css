@@ -2862,3 +2862,32 @@ html body.book-v51 #main#main > #dawn .dawn-quest-window.dqw-flow {
 @media (min-width: 901px) and (max-width: 1199px), (min-width: 901px) and (max-height: 820px) {
   html body.book-v51 #main#main > #dawn .record-content:has(.dawn-journal) { max-height: max(300px, calc(436px + (100vh - 768px) * .58)) !important; overflow-y: auto !important; overscroll-behavior: contain; padding-right: 6px; }
 }
+/* ===== 묶음 2 (사용성 검사 C1·C2·E2): 여정 일지 길잡이 + 좁은 화면은 팻말을 칸 위로 ===== */
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; position: sticky; top: 0; z-index: 3; padding: 6px 0; background: #fffaf0; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide button { min-height: 36px; padding: 4px 12px; border: 1px solid #9c6f3f; border-radius: 18px; background: #f4e8cc; color: #6e4a26; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide button:hover { background: #b98a55; color: #fffaf0; }
+@media (max-width: 1300px), (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"] { grid-template-columns: minmax(0, 1fr) !important; padding-left: 40px !important; }
+  html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"]::before { left: 16px; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .dj-post { justify-self: start; margin: 0 0 8px -30px; grid-template-columns: 30px auto; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .dj-post small { display: none; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry { grid-template-columns: minmax(170px, 38%) minmax(0, 1fr) !important; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry::before { display: none; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .dj-way { padding-left: 0; }
+}
+@media (max-width: 900px) { html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 1199px), (pointer: coarse) { html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide button { min-height: 44px; } }
+/* ===== 묶음 3 (사용성 검사 A1): 작은 지도·세로 목록에서는 별을 이름표 옆 배지로 ===== */
+@media (max-width: 1199px), (max-height: 760px) {
+  svg.bp-map .bp-stars { display: none !important; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region:is([data-region="2"], [data-region="3"], [data-region="6"]) .editorial-map-label::after {
+    display: inline-block; margin-left: 4px; color: #d0201a; font-size: .85em; letter-spacing: -1px; text-shadow: 0 1px 0 #fffaf0; vertical-align: 1px;
+  }
+  html body.book-v51 #main#main > #map .editorial-atlas-region[data-region="2"] .editorial-map-label::after { content: "★★★"; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region[data-region="3"] .editorial-map-label::after { content: "★★"; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region[data-region="6"] .editorial-map-label::after { content: "★"; }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  html body.book-v51.v51-shell-repair #main #map .editorial-atlas-spread { grid-template-columns: minmax(0, 1fr) minmax(210px, 240px) !important; }
+  html body.book-v51 #main#main > #map .editorial-guide { font-size: 13px; }
+}

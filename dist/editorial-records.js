@@ -546,6 +546,16 @@ function configureDawn(scene, [analysis, npc, route], links) {
     }
   });
   quests.select = (orig => index => orig(index))(quests.select);
+  const guide = node('nav', 'dj-guide'); guide.setAttribute('aria-label', '세 만남 바로 가기');
+  all(route, '[data-panel="quest"]').forEach(panel => {
+    const i = Number(panel.dataset.index);
+    const b = node('button', '', String(i + 1).padStart(2, '0') + ' ' + (labels[i]?.[0] || ''));
+    b.type = 'button';
+    b.onclick = () => { const box = panel.closest('.record-content'); if (box && box.scrollHeight > box.clientHeight) box.scrollTo({top: panel.offsetTop - box.offsetTop - 6, behavior: 'smooth'}); else panel.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+    guide.append(b);
+  });
+  const firstQuest = one(route, '[data-panel="quest"]');
+  if (firstQuest) firstQuest.before(guide);
   all(route, '[data-panel="quest"]').forEach(panel => { panel.hidden = false; new MutationObserver(() => { if (panel.hidden) panel.hidden = false; }).observe(panel, {attributes: true, attributeFilter: ['hidden']}); });
   path.addEventListener('click', event => {
     const point = event.target.closest('.questpoint');
