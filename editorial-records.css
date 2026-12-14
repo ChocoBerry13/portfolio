@@ -1924,3 +1924,12 @@
   #main > .has-records .scrap-comparison { gap: 8px; }
   #main > .has-records .scrap-comparison figure img { height: 101px; object-fit: contain; }
 }
+
+/* 2026-12-14 Who Am I 최종 판단 봉인: 해제 시 봉인 표지를 고해상도 최종 선택 화면 한 장으로 대체 */
+.edition-records #clue-ending .inline-seal[data-sealed="false"] > .seal-cover,
+html body.book-v51 #main#main > #who .ending-view .inline-seal[data-sealed="false"] > .seal-cover { display:none !important; }
+.edition-records #clue-ending .ending-content { grid-template-columns:minmax(0,1fr) !important; }
+.edition-records #clue-ending .ending-content > figure:nth-of-type(2),
+html body.book-v51 #main#main > #who .ending-view .ending-content > figure:nth-of-type(2) { display:none !important; }
+.edition-records #clue-ending .ending-content > figure:first-of-type { grid-column:1 / -1 !important; }
+.edition-records #clue-ending .ending-content > figure:first-of-type img { height:auto !important; max-height:none !important; aspect-ratio:16 / 9; object-fit:contain; }

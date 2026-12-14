@@ -302,7 +302,7 @@ function configureWho(scene, [emotion, clue, writing], links) {
   back.onclick = () => { swap(false); showEnding.focus({preventScroll: true}); };
   const comparison = one(design, '.refine-ending');
   if (comparison) one(ending, '.change').replaceWith(comparison);
-  appendOriginal(clue, '원본 조사 설계 기록', ...all(design, '.case-body > p').map(item => item.cloneNode(true)));
+  /* 2026-12-14 사용자 요청: 부록 '원본 조사 설계 기록' 삭제 */
   appendOriginal(writing, '날짜별 원본 기록', one(scene, '.fold'));
   return () => { current.select(0); groups.select(0); swap(false); };
 }
@@ -443,7 +443,8 @@ function configureDawn(scene, [analysis, npc, route], links) {
     mark.setAttribute('aria-label', one(panels[i], '.npc-name').textContent + ' 의뢰 보기');
     mark.onclick = event => { event.stopPropagation(); openIndex === i ? closeQuest() : openQuest(i); };
     stage.append(mark);
-    cutout.addEventListener('click', () => { if (openIndex >= 0 && openIndex !== i) setTimeout(() => openQuest(i)); });
+    // 사용자가 직접 누른 클릭만 의뢰 창을 바꿈 (프로그램 클릭끼리 서로 다시 여는 순환 방지, 2026-12-14)
+    cutout.addEventListener('click', event => { if (event.isTrusted && openIndex >= 0 && openIndex !== i) setTimeout(() => openQuest(i)); });
   });
   win.addEventListener('keydown', event => { if (event.key === 'Escape') { closeQuest(); accept.focus({preventScroll: true}); } });
   accept.setAttribute('role', 'button');
@@ -473,6 +474,8 @@ function configureDawn(scene, [analysis, npc, route], links) {
     journal.append(entry);
     return entry;
   });
+  // 순서 (사용자 요청 2026-12-14): 연계 퀘스트 1·2화 순서에 맞춰 칼라를 먼저, 시종장을 다음에 표시
+  if (entries[1]) journal.insertBefore(entries[1], entries[0]);
   journal.append(node('small', 'dqj-hint', '의뢰를 골라 인물과 장소 바꾸기'));
   const whyCard = node('button', 'dqw-why'); whyCard.type = 'button'; journal.append(whyCard);
   stage.prepend(journal);
@@ -525,7 +528,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
     if (cut && !calm.matches) { cut.classList.remove('dqj-pop'); void cut.offsetWidth; cut.classList.add('dqj-pop'); }
   };
   entries.forEach((entry, i) => { entry.onclick = () => showJournal(i); });
-  showJournal(Math.max(0, cutouts.findIndex(c => c.classList.contains('active'))));
+  showJournal(cutouts.length > 1 ? 1 : 0);
   // 01 NPC 카드 재구성 (사용자 문구 2026-12-14): 보완법 → 역할 한 줄 → 신규 NPC·이름·특징
   const npcTraits = ['건국왕의 오른팔이자 왕궁 실무자', '도시의 주민 · 소문으로 들은 모험가에게 먼저 다가감'];
   const npcRoles = ['세계의 규칙을 이해시키는 인물', '플레이어와 세계를 연결하는 인물'];
@@ -551,10 +554,14 @@ function configureDawn(scene, [analysis, npc, route], links) {
   });
   const people = selection(npc, 'npc', index => legacy[index].dispatchEvent(new Event('click')));
   legacy.forEach((control, index) => control.addEventListener('click', event => { if (event.isTrusted) people.select(index); }));
+  // 첫 화면은 칼라 (사용자 요청 2026-12-14). 기존 선택 초기화(시종장)를 덮어씀
+  // 인물 컷아웃의 지연 열기(setTimeout)가 끝난 뒤 칼라로 맞춤
+  if (cutouts.length > 1) setTimeout(() => showJournal(1));
   all(analysis, '[data-command^="npc-"]').forEach(control => {
     control.onclick = () => {
       one(scene, '[data-record-tab="1"]').click();
       people.select(Number(control.dataset.command.split('-')[1]));
+      showJournal(Number(control.dataset.command.split('-')[1]));
       one(scene, '[data-record-tab="1"]').focus({preventScroll: true});
     };
   });
