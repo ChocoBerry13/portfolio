@@ -665,3 +665,14 @@ dialog .dialog-head .close { float: none; flex: none; }
   }
   .folio .memo::before, .folio .memo::after { display: none !important; }
 }
+/* 2026-12-14 모바일 제보: 타로 안내 쪽지가 소제목을 가림 → 소제목 아래 줄로 / 보관소 사진 없는 테이프 제거 */
+@media (max-width: 600px) {
+  .folio[data-work="tarot"] .reading-table { position: relative; }
+  .folio[data-work="tarot"] .bp-card-hint { position: static !important; display: table; margin: 4px 0 8px auto; font-size: 17px; }
+  .folio[data-work="archive"] .fixed .photo::before, .folio[data-work="archive"] .fixed .photo::after { content: none !important; display: none !important; }
+}
+/* 테이프만 남은 안내 문단: 모바일에서 메모지로 (2026-12-14 제보) */
+@media (max-width: 600px) {
+  .folio[data-work] .fixed .intro-slip { position: relative; background: #fff8e6 !important; border: 1px solid #e0cda8 !important; padding: 12px 14px 10px !important; margin-top: 10px; box-shadow: 1px 2px 4px rgba(60, 35, 10, .14) !important; transform: rotate(-.6deg); }
+  .folio[data-work] .fixed .intro-slip::before { left: 50% !important; margin-left: -18px; width: 36px !important; height: 12px !important; top: -7px !important; }
+}

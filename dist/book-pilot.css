@@ -3146,3 +3146,24 @@ html body.book-v51 #main#main > #dawn .dqj .dqw-why i { justify-self: end; }
 @media (max-width: 1199px), (max-height: 820px) { html body.book-v51 #main#main > #dawn .dqj .dqw-why { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; } html body.book-v51 #main#main > #dawn .dqj .dqw-why i { justify-self: auto; } }
 html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { min-width: 230px; z-index: 6; }
 @media (max-width: 1199px), (max-height: 820px) { html body.book-v51 #main#main > #dawn .vn.dawn-journal .bp-hint { display: none !important; } }
+/* ===== 2026-12-14 모바일 제보 5건 (PC 변경 없음) ===== */
+@media (max-width: 600px) {
+  /* 1. 장 리본 제목 가운데 정렬 (01~04가 왼쪽으로 쏠림) */
+  html body.book-v51 #main#main .v51-titleband .book-ribbon { justify-content: center !important; text-align: center !important; }
+  /* 3. 하단 이동 버튼: 눌린 뒤 남는 PC용 버튼 그림 제거 + 화살표 */
+  html body.book-v51.v51-shell-repair > footer.journey :is(#prev, #next, .compass):is(:hover, :focus, :focus-visible, :active) { background-image: none !important; }
+  html body.book-v51.v51-shell-repair > footer.journey :is(#prev, #next) { position: relative !important; }
+  html body.book-v51.v51-shell-repair > footer.journey #prev { padding-left: 26px !important; }
+  html body.book-v51.v51-shell-repair > footer.journey #next { padding-right: 26px !important; }
+  html body.book-v51.v51-shell-repair > footer.journey #prev::before, html body.book-v51.v51-shell-repair > footer.journey #next::after {
+    position: absolute; top: 50%; translate: 0 -54%; font: 700 28px/1 system-ui, sans-serif; pointer-events: none;
+  }
+  html body.book-v51.v51-shell-repair > footer.journey #prev::before { content: "‹" !important; display: block !important; background: none !important; width: auto !important; height: auto !important; left: 9px; color: #8a6a48; }
+  html body.book-v51.v51-shell-repair > footer.journey #next::after { content: "›" !important; display: block !important; right: 9px; color: #fffaf0; }
+  html body.book-v51.v51-shell-repair > footer.journey #prev:disabled::before { opacity: .35; }
+  /* 4. 기획 관점 메모 쪽지: 제목 위에 겹치지 않게 흐름 안 2×2, 소제목 표시 */
+  html body.book-v51 #main .bp-phil .bp-phil-strip { position: static !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px !important; margin: 4px 0 14px; }
+  html body.book-v51 #main .bp-phil .bp-phil-tab { min-width: 0 !important; padding: 14px 10px 8px 12px !important; flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }
+  html body.book-v51 #main .bp-phil .bp-phil-tab > span { display: inline !important; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body.book-v51 #main .bp-phil .bp-phil-tab[aria-current] { transform: rotate(-1.5deg) !important; padding: 14px 10px 8px 12px !important; }
+}
