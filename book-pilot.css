@@ -2808,3 +2808,39 @@ html body.book-v51 #main#main > #dawn .dawn-journey .dj-stamp {
   html body.book-v51 #main#main > #dawn .dawn-journey .dj-way { padding-left: 0; }
 }
 @media (min-width: 761px) { html body.book-v51 #main#main > #dawn .dawn-journey .record-content { max-height: max(300px, calc(436px + (100vh - 768px) * .58)) !important; padding-right: 6px; overscroll-behavior: contain; } }
+/* ===== 모바일: 오른쪽 세로 목차 → 상단에 매달린 책갈피 띠 (2026-12-14) ===== */
+@media (max-width: 600px) {
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index {
+    left: 0 !important; right: 0 !important; top: 44px !important; width: auto !important; height: 34px !important; bottom: auto !important;
+    display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: flex-start !important; gap: 2px !important;
+    padding: 0 8px !important; margin: 0 !important; background: linear-gradient(#efe4cc, #e6d6b4) !important; border-bottom: 1px solid #cdb489 !important;
+    box-shadow: 0 2px 6px -3px rgba(60,35,10,.35) !important; overflow: visible !important; z-index: 40 !important; transform: none !important;
+  }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab {
+    position: relative !important; flex: 1 1 0 !important; min-width: 0 !important; max-width: 46px !important; width: auto !important; height: 30px !important; margin: 0 !important; padding: 2px 0 6px !important;
+    display: grid !important; place-items: center !important; align-content: start !important; gap: 0 !important;
+    background: #b98a55 !important; background-image: none !important; color: #fffaf0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: 0 2px 3px rgba(60,35,10,.3) !important;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%) !important; transform: none !important; opacity: 1 !important;
+    transition: height .25s ease, background-color .2s ease !important; text-decoration: none !important;
+  }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab > span { display: none !important; }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab > .video-rail-label { display: block !important; font-size: 10.5px !important; font-weight: 700 !important; line-height: 1.1 !important; color: #fffaf0 !important; writing-mode: horizontal-tb !important; transform: none !important; position: static !important; }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab > .book-tab-num { display: block !important; font-size: 8.5px !important; line-height: 1 !important; opacity: .85; color: #fffaf0 !important; position: static !important; }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab:is(.active, [aria-current="page"], [aria-current="true"], .current, .is-active) { height: 42px !important; background: #a33d28 !important; }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab::before, html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab::after { display: none !important; }
+  html body.book-v51.book-v51 #main#main#main { width: auto !important; max-width: none !important; margin-right: 0 !important; margin-top: 38px !important; }
+}
+@media (max-width: 600px) {
+  html body.book-v51.book-v51.book-v51.book-v51 { grid-template-columns: minmax(0, 1fr) !important; }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index > .book-chapters {
+    display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: flex-start !important; gap: 3px !important;
+    width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; transform: none !important; position: static !important;
+  }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index > .book-chapters > * { flex: 1 1 0 !important; min-width: 0 !important; max-width: 46px !important; }
+}
+@media (max-width: 600px) {
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index { height: 40px !important; }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab { height: 38px !important; padding-top: 5px !important; }
+  html body.book-v51.book-v51.book-v51 > .book-index.book-index .book-tab:is(.active, [aria-current]) { height: 47px !important; background: #a33d28 !important; }
+  html body.book-v51.book-v51 #main#main#main { margin-top: 46px !important; }
+}
