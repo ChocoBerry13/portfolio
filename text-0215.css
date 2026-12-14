@@ -49,3 +49,7 @@ html body.book-v51 #main .record-preview:empty { display: none; }
 @media (min-width: 901px) {
   html body.book-v51 #main#main > #works .s03-heading h1 { font-size: clamp(22px, 1.95vw, 30px) !important; white-space: nowrap; }
 }
+/* 03-D 왼쪽 특징 줄: 길어진 항목이 단 밖으로 넘치지 않게 (T0477) */
+html body.book-v51 #main#main > #dungeon .feature-slip > div { flex-wrap: wrap; row-gap: 2px; }
+html body.book-v51 #main#main > #dungeon .feature-slip > div > b { white-space: normal; font-size: 14px; min-width: 0; }
+html body.book-v51 #main#main > #dungeon .feature-slip > div > span { white-space: normal; margin-left: auto; }
