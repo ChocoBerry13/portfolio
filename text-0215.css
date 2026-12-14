@@ -62,3 +62,5 @@ html body.book-v51 #main > #works .s03-extra .s03-extra-cover::after {
   clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
 }
 @media (max-width: 600px) { html body.book-v51 #main > #works .s03-extra .s03-extra-cover::after { font-size: 17px; top: 8px; left: -8px; } }
+/* 2026-12-15 큰 화면: 섹션의 가운데 정렬(justify-items:center) 때문에 기록 페이지 폭이 내용 길이만큼 줄어들던 문제. 모든 기록 페이지를 같은 폭으로 */
+html body.book-v51 #main > section > .folio-host { justify-self: stretch; width: 100%; }
