@@ -9,8 +9,8 @@ function make(tag, text, className) {
 }
 
 const mapSub = find('#map .map-sub');
-const quick = make('a', '대표작 바로 보기 →', 'refine-quick');
-quick.href = '#works';
+const quick = make('a', '포트폴리오만 보기 →', 'refine-quick');
+quick.href = '#archive';
 find('#map .r-works').append(quick);
 const mapHint = mapSub.querySelector('span');
 if (mapHint) {
