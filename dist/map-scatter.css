@@ -1,0 +1,85 @@
+/* 2026-12-14 월드맵 목차 아이콘: 스티커 질감 강화 + 섬 안 분산 배치(PC 지도 전용).
+   기존 규칙은 건드리지 않고 이 파일에서만 덮어씀. 되돌릴 때는 index.html의 이 파일 링크 한 줄만 제거. */
+
+/* 1) 스티커 질감: 흰 테두리 바깥 얇은 잉크선 + 바닥에 붙은 그림자 + 살짝 기울기 (모든 폭) */
+html body.book-v51 #main#main > #map .editorial-sticker img {
+  filter:
+    drop-shadow(0 0 .6px rgba(74, 52, 35, .75))
+    drop-shadow(1px 2px 0 rgba(120, 88, 52, .30))
+    drop-shadow(0 5px 5px rgba(60, 35, 10, .30)) !important;
+  transition: transform .18s ease, filter .18s ease;
+}
+html body.book-v51 #main#main > #map .editorial-sticker:is(:hover, :focus-visible) img {
+  transform: translateY(-4px) rotate(-2deg) scale(1.08) !important;
+  filter:
+    drop-shadow(0 0 .6px rgba(74, 52, 35, .8))
+    drop-shadow(2px 4px 0 rgba(120, 88, 52, .28))
+    drop-shadow(0 11px 9px rgba(60, 35, 10, .34)) !important;
+}
+
+/* 2) 섬 안 분산 배치: 이름표는 섬 위쪽, 스티커는 섬 중앙부에 마을처럼 흩어 둠 */
+@media (min-width: 901px) {
+  html body.book-v51 #main#main > #map .editorial-atlas-region > .editorial-map-label {
+    position: absolute !important; z-index: 3; left: var(--lx, 50%); top: var(--ly, 14%); transform: translateX(-50%) rotate(var(--lr, 0deg)); margin: 0 !important;
+  }
+  html body.book-v51 #main#main > #map [data-region="0"] { --ly: 15%; --lr: -1deg; }
+  html body.book-v51 #main#main > #map [data-region="1"] { --ly: 14%; --lr: 1deg; }
+  html body.book-v51 #main#main > #map [data-region="2"] { --ly: 16%; --lx: 48%; }
+  html body.book-v51 #main#main > #map [data-region="3"] { --ly: 7%; --lr: -1deg; }
+  html body.book-v51 #main#main > #map [data-region="4"] { --ly: 11%; --lr: 1deg; }
+  html body.book-v51 #main#main > #map [data-region="5"] { --ly: 9%; }
+  html body.book-v51 #main#main > #map [data-region="6"] { --ly: 9%; --lr: -1deg; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region > .editorial-stickers {
+    position: absolute !important; inset: 0 !important; display: block !important; width: auto !important; height: auto !important;
+    grid-template-columns: none !important; pointer-events: none; z-index: 2;
+  }
+  html body.book-v51 #main#main > #map .editorial-atlas-region > .editorial-stickers > .editorial-sticker {
+    position: absolute !important; left: var(--sx, 50%); top: var(--sy, 62%);
+    width: max-content !important; max-width: 170px; min-height: 0 !important; margin: 0 !important;
+    display: flex !important; flex-direction: column; align-items: center; gap: 0;
+    transform: translate(-50%, -50%) rotate(var(--sr, 0deg)); pointer-events: auto;
+  }
+  html body.book-v51 #main#main > #map .editorial-atlas-region > .editorial-stickers > .editorial-sticker:is(:hover, :focus-visible) { z-index: 4; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region .editorial-sticker img { height: 60px !important; max-width: 84px !important; }
+  html body.book-v51 #main#main > #map .editorial-atlas-region .editorial-sticker > span { white-space: nowrap; text-align: center; }
+
+  /* 단독 섬: 중앙에서 조금씩 비켜 놓아 기계적 정렬을 피함 */
+  html body.book-v51 #main#main > #map [data-region="0"] .editorial-sticker { --sx: 54%; --sy: 63%; --sr: -3deg; }
+  html body.book-v51 #main#main > #map [data-region="1"] .editorial-sticker { --sx: 46%; --sy: 64%; --sr: 3deg; }
+  html body.book-v51 #main#main > #map [data-region="4"] .editorial-sticker { --sx: 53%; --sy: 65%; --sr: -2deg; }
+  html body.book-v51 #main#main > #map [data-region="5"] .editorial-sticker { --sx: 45%; --sy: 66%; --sr: 2.5deg; }
+  html body.book-v51 #main#main > #map [data-region="6"] .editorial-sticker { --sx: 57%; --sy: 66%; --sr: -2.5deg; }
+
+  /* 03 대표작(4곳): 엇갈린 마을 배치 */
+  html body.book-v51 #main#main > #map [data-region="2"] { --lx: 44%; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(1) { --sx: 26%; --sy: 42%; --sr: -4deg; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(2) { --sx: 73%; --sy: 45%; --sr: 3deg; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(3) { --sx: 38%; --sy: 75%; --sr: 2deg; }
+  html body.book-v51 #main#main > #map [data-region="2"] .editorial-sticker:nth-child(4) { --sx: 79%; --sy: 73%; --sr: -3deg; }
+
+  /* 04 창작 경험(3곳): 섬 전체 폭을 쓰도록 배치 영역 확장, 콘셉트 봇을 중앙 아래에 크게 */
+  html body.book-v51 #main#main > #map [data-region="3"] > .editorial-stickers { inset: 0 -6% -4% -6% !important; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker img { height: 64px !important; max-width: 86px !important; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(1) { --sx: 20%; --sy: 52%; --sr: -4deg; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) { --sx: 50%; --sy: 70%; --sr: 2deg; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) img { height: 74px !important; max-width: 90px !important; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(3) { --sx: 81%; --sy: 55%; --sr: -2deg; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(3) > span { white-space: normal; width: 84px; }
+}
+@media (min-width: 901px) and (max-width: 1199px), (min-width: 901px) and (max-height: 760px) {
+  html body.book-v51 #main#main > #map .editorial-atlas-region .editorial-sticker img { height: 46px !important; max-width: 64px !important; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker img { height: 46px !important; max-width: 62px !important; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) img { height: 54px !important; max-width: 66px !important; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(1) { --sx: 18%; --sy: 56%; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) { --sy: 68%; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(3) { --sx: 83%; --sy: 57%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.book-v51 #main#main > #map .editorial-sticker img { transition: none; }
+}
+
+/* 3) 미니 섬: 섬 배경 띠(세이지 녹색 + 크림)와 같은 색의 옅은 작은 섬, 검은 외곽선 제거 */
+html body.book-v51 svg.bp-map .bp-islets { pointer-events: none; }
+html body.book-v51 svg.bp-map .bp-islets .bp-islet-band { fill: rgb(132, 151, 125) !important; stroke: none !important; opacity: .32; }
+html body.book-v51 svg.bp-map .bp-islets .bp-islet { fill: rgb(243, 229, 191) !important; stroke: rgb(181, 155, 106) !important; stroke-width: 1 !important; opacity: .95; vector-effect: non-scaling-stroke; }
+html body.book-v51 svg.bp-map .bp-islets .bp-islet-top { fill: rgb(225, 206, 160) !important; stroke: none !important; opacity: .8; }
