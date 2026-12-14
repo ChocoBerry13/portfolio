@@ -170,8 +170,7 @@ function decorate(svg) {
         const ang = Math.PI * 2 * j / 14, rr = rad * (.75 + rand() * .45);
         islet.push([x + Math.cos(ang) * rr * 1.3, y + Math.sin(ang) * rr]);
       }
-      el('path', {d: smooth(scaled(islet, [x, y], 1.35)), class: 'bp-ripple'}, g, g.firstChild);
-      el('path', {d: smooth(islet), class: 'bp-islet'}, g);
+      // 부속섬 그리기는 seaIslets()로 이동 (사용자 요청 2026-12-14). 숲·산 배치가 바뀌지 않도록 난수 소비는 그대로 유지.
       k++;
     }
     nature(g, pts, c, rand);
@@ -208,6 +207,7 @@ function decorate(svg) {
     const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
     el('path', {d: 'M-11 -9 L7 0 L-11 9 L-6 0 Z', class: 'bp-arrow', transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`}, arrows);
   }
+  seaIslets(svg, regions, faces, route, user);
   doodle(svg);
   requestAnimationFrame(() => replayDoodle(svg));
   // 강세 별 (사용자 손그림 예시 2026-12-14): 한 붓 펜 별. 03 대표작 3개, 04 창작 경험 2개, 07 모아보기 1개
@@ -249,6 +249,56 @@ function decorate(svg) {
       const pos = el('g', {transform: `translate(${(spot.x + j * 34).toFixed(1)} ${(spot.y + (j % 2 ? -7 : 3)).toFixed(1)})`}, doodles);
       const g = el('g', {class: 'bp-star', style: `--i:${k++}`}, pos);
       el('path', {d}, g);
+    }
+  });
+}
+
+// 미니 섬 (사용자 요청 2026-12-14): 본섬·배경 띠·항로와 겹치지 않는 빈 바다에만, 섬 배경 띠와 같은 색의 옅은 작은 섬으로.
+// 섬 그룹 밖, 모든 섬보다 뒤층에 두어 배경 역할만 하게 함.
+function seaIslets(svg, regions, faces, route, user) {
+  const vb = svg.viewBox.baseVal, W = vb.width || 1000, H = vb.height || 690;
+  const rand = rng(20261214);
+  const layer = el('g', {class: 'bp-islets', 'aria-hidden': 'true'});
+  svg.insertBefore(layer, regions[0]);
+  const lands = regions.map(g => g.querySelector(':scope > path.coast-outer') || g.querySelector(':scope > path.land-hit')).filter(Boolean);
+  const inLand = (x, y) => lands.some(f => {
+    const pt = svg.createSVGPoint(); pt.x = x; pt.y = y;
+    const lp = pt.matrixTransform(user(f).inverse());
+    return f.isPointInFill(lp);
+  });
+  const routePts = [];
+  const total = route.getTotalLength();
+  for (let t = 0; t <= total; t += 6) { const p = route.getPointAtLength(t); routePts.push([p.x, p.y]); }
+  // 이름표·손글씨·나침반 자리(지도 우하단)는 비워 둠
+  const reserved = [[W * .7, H * .6, W, H], [0, 0, W * .24, H * .2]]; // 우하단 나침반, 좌상단 리본 걸침 자리
+  const placed = [];
+  const want = 9;
+  for (let tries = 0; placed.length < want && tries < 900; tries++) {
+    const rad = 5 + rand() * 8;
+    const x = 34 + rand() * (W - 68), y = 34 + rand() * (H - 68);
+    if (reserved.some(([a, b, c, d]) => x > a && x < c && y > b && y < d)) continue;
+    const clear = rad * 1.4 + 24;
+    let bad = false;
+    for (let j = 0; j < 16 && !bad; j++) {
+      const a = Math.PI * 2 * j / 16;
+      if (inLand(x + Math.cos(a) * clear, y + Math.sin(a) * clear * .8)) bad = true;
+    }
+    if (bad || inLand(x, y)) continue;
+    if (routePts.some(([px, py]) => Math.hypot(px - x, py - y) < rad * 1.4 + 14)) continue;
+    if (placed.some(q => Math.hypot(q.x - x, q.y - y) < q.rad + rad + 46)) continue;
+    placed.push({x, y, rad});
+  }
+  placed.forEach(({x, y, rad}) => {
+    const n = 12, pts = [];
+    for (let j = 0; j < n; j++) {
+      const a = Math.PI * 2 * j / n, rr = rad * (.72 + rand() * .45);
+      pts.push([x + Math.cos(a) * rr * 1.35, y + Math.sin(a) * rr]);
+    }
+    el('path', {d: smooth(scaled(pts, [x, y], 1.55)), class: 'bp-islet-band'}, layer);
+    el('path', {d: smooth(pts), class: 'bp-islet'}, layer);
+    if (rad > 9 && rand() > .4) {
+      const k = [x + (rand() - .5) * rad, y + (rand() - .5) * rad * .6];
+      el('path', {d: smooth(scaled(pts, k, .45)), class: 'bp-islet-top'}, layer);
     }
   });
 }
