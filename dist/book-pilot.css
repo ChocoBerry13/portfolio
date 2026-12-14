@@ -3223,3 +3223,19 @@ html body.book-v51 #main#main > #dawn .vn.dawn-journal > .bp-hint.is-inside::aft
   html body.book-v51 #main#main > :is(#dawn, #cats) > .edition-records { zoom: 1.2; }
   html body.book-v51 #main#main > #dawn .dawn-journey .record-content { max-height: max(300px, calc((436px + (100vh - 768px) * .58) / 1.2 - 40px)) !important; }
 }
+/* 2026-12-14 대사창 확장 (사용자 요청): 일지 아래~인물 발밑 하단 빈 영역 전체를 가로로 채우는 FF14식 넓은 대사창 */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say {
+  grid-column: journal-start / char-end; justify-self: stretch; width: auto; max-width: none; min-width: 0;
+  margin: 0 2px 40px; padding: 18px 44px 16px 22px; min-height: 84px;
+}
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-line { font-size: 15.5px; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-name { left: 18px; font-size: 12.5px; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-next { right: 16px; bottom: 10px; }
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say.is-last .dqj-say-next { right: 14px; bottom: 10px; }
+@media (max-width: 1199px), (max-height: 820px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { width: auto; margin: 0 4px 18px; min-height: 0; padding: 16px 40px 12px 18px; }
+}
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { width: auto; margin: 0 0 12px; }
+  html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-line { font-size: 14.5px; }
+}
