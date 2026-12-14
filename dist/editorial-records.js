@@ -525,31 +525,27 @@ function configureDawn(scene, [analysis, npc, route], links) {
       if (flow) slot.append(flow.cloneNode(true));
     }
   });
-  // 여정 길 + 팻말 도감 (사용자 결정 2026-12-14)
-  route.classList.add('dawn-trail');
-  const walker = node('span', 'dawn-walker'); walker.setAttribute('aria-hidden', 'true');
-  path.append(walker);
+  // 세로 여정 일지 (사용자 결정 2026-12-14): 세 만남을 위에서 아래로 한 길에 모두 표시
+  route.classList.add('dawn-journey');
+  const labels = [...path.querySelectorAll('.questpoint')].map(p => [one(p, 'b')?.textContent || '', one(p, 'em, small')?.textContent || '']);
+  const flowSteps = ['본편 해금', '인접 동선', '상호작용'];
   all(route, '[data-panel="quest"]').forEach(panel => {
     const i = Number(panel.dataset.index);
     const entry = one(panel, '.travel-entry');
     if (!entry) return;
-    const tag = node('span', 'dawn-dex-no', '퀘스트 ' + (i + 1) + ' / 3');
-    entry.append(tag);
-    const next = node('button', 'dawn-dex-next', i < 2 ? '다음 만남으로 ›' : '관계 완성 ✓');
-    next.type = 'button';
-    next.onclick = () => { if (i < 2) quests.select(i + 1); else one(scene, '[data-record-tab="0"]')?.focus({preventScroll: true}); };
-    if (i === 2) next.disabled = true;
-    entry.append(next);
+    const post = node('div', 'dj-post');
+    post.append(node('span', 'dj-no', String(i + 1).padStart(2, '0')), node('b', '', labels[i]?.[0] || ''), node('small', '', labels[i]?.[1] || ''));
+    panel.prepend(post);
+    if (i < 2) { const way = node('div', 'dj-way'); way.append(node('span', '', flowSteps.join(' → ') + ' → 다음 만남')); panel.append(way); }
+    else panel.append(node('div', 'dj-stamp', '관계 완성'));
+    const extra = one(panel, '.dawn-quest-extra');
+    if (extra) {
+      const more = node('details', 'dj-more'); more.append(node('summary', '', '자세히'));
+      extra.replaceWith(more); more.append(extra);
+    }
   });
-  const moveWalker = () => {
-    const on = [...path.children].findIndex(c => c.classList && c.classList.contains('questpoint') && (c.classList.contains('active') || c.getAttribute('aria-pressed') === 'true'));
-    const pts = [...path.querySelectorAll('.questpoint')];
-    const k = Math.max(0, on);
-    path.style.setProperty('--trail', ((k + .5) / pts.length * 100) + '%');
-    pts.forEach((p, i) => p.classList.toggle('passed', i <= k));
-  };
-  new MutationObserver(moveWalker).observe(path, {subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed']});
-  moveWalker();
+  quests.select = (orig => index => orig(index))(quests.select);
+  all(route, '[data-panel="quest"]').forEach(panel => { panel.hidden = false; new MutationObserver(() => { if (panel.hidden) panel.hidden = false; }).observe(panel, {attributes: true, attributeFilter: ['hidden']}); });
   path.addEventListener('click', event => {
     const point = event.target.closest('.questpoint');
     if (point && !syncing) quests.select([...path.children].indexOf(point));

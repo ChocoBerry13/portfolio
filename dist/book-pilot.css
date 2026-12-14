@@ -2761,3 +2761,50 @@ html body.book-v51 #main#main > #dawn .dawn-trail .questpath.dawn-road { padding
 html body.book-v51 #main#main > #dawn .dawn-trail .questpath.dawn-road::before { bottom: 9px !important; }
 html body.book-v51 #main#main > #dawn .dawn-trail .dawn-road .questpoint::after { bottom: -14px !important; height: 14px !important; }
 @media (max-width: 600px) { html body.book-v51 #main#main > #dawn .dawn-trail .dawn-dex-next { position: static; justify-self: stretch; margin-top: 8px; } }
+/* ===== 연계 퀘스트: 세로 여정 일지 (2026-12-14) — 이전 '여정 길' 장식은 끄고 세 만남을 한 길에 ===== */
+html body.book-v51 #main#main > #dawn .dawn-journey .questpath.dawn-road,
+html body.book-v51 #main#main > #dawn .dawn-journey :is(.dawn-walker, .dawn-dex-no, .dawn-dex-next) { display: none !important; }
+html body.book-v51 #main#main > #dawn .dawn-journey .record-content { overflow-y: auto !important; }
+html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"] {
+  display: grid !important; grid-template-columns: 150px minmax(0, 1fr); column-gap: 18px; position: relative; padding: 0 0 0 4px !important; margin: 0 !important; animation: none !important;
+}
+/* 세로 점선 길 */
+html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"]::before {
+  content: ""; position: absolute; left: 28px; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(#9a7a4e 0 8px, transparent 8px 15px); z-index: 0;
+}
+/* 팻말 */
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-post {
+  position: relative; z-index: 1; align-self: start; display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; align-items: center; margin-top: 4px;
+  padding: 8px 10px; background: linear-gradient(#b98a55, #9c6f3f); color: #fffaf0; border: 1px solid #6e4a26; border-radius: 5px; box-shadow: 0 3px 0 #6e4a26; transform: rotate(-1.5deg);
+}
+html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"]:nth-of-type(2n) .dj-post { transform: rotate(1.5deg); }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-no { grid-row: 1 / 3; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fffaf0; color: #6e4a26; border: 2px solid #6e4a26; font-weight: 800; font-size: 13px; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-post b { font-size: 14.5px; line-height: 1.25; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-post small { font-size: 11px; color: #f6e6c4; line-height: 1.3; }
+/* 도감 칸 */
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry {
+  position: relative; display: grid !important; grid-template-columns: minmax(150px, 34%) minmax(0, 1fr) !important; gap: 12px !important; align-items: start;
+  background: #fffaf0 !important; border: 1px solid #cdb489 !important; border-left: 4px solid #a33d28 !important; border-radius: 4px; padding: 10px 12px !important; margin: 0 !important; box-shadow: 0 4px 10px -8px rgba(60,35,10,.5);
+}
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry::before { content: ""; position: absolute; left: -22px; top: 22px; width: 18px; height: 2px; background: #a33d28; }
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry img { max-height: 120px !important; width: 100% !important; object-fit: cover !important; object-position: 50% 20% !important; }
+html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry > div:first-child > h3 { font-size: 15px !important; margin-top: 6px !important; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-more { margin-top: 6px; font-size: 12.5px; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-more summary { cursor: pointer; color: #a33d28; font-weight: 700; list-style: none; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-more summary::before { content: "＋ "; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-more[open] summary::before { content: "－ "; }
+/* 길 위 이정표 · 끝 도장 */
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-way { grid-column: 1 / -1; position: relative; z-index: 1; padding: 8px 0 8px 52px; font-size: 11.5px; color: #7a5a34; font-weight: 700; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-way span { background: #f4e8cc; border: 1px dashed #b5935f; border-radius: 12px; padding: 2px 10px; }
+html body.book-v51 #main#main > #dawn .dawn-journey .dj-stamp {
+  grid-column: 1 / -1; justify-self: start; position: relative; z-index: 1; margin: 10px 0 4px 6px; padding: 6px 14px; border: 3px double #a33d28; border-radius: 6px; color: #a33d28; font-weight: 800; letter-spacing: .1em; transform: rotate(-4deg); background: #fffaf0;
+}
+@media (max-width: 760px) {
+  html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"] { grid-template-columns: 1fr; padding-left: 40px !important; }
+  html body.book-v51 #main#main > #dawn .dawn-journey [data-panel="quest"]::before { left: 16px; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .dj-post { justify-self: start; margin: 0 0 8px -30px; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry { grid-template-columns: 1fr !important; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .travel-entry::before { display: none; }
+  html body.book-v51 #main#main > #dawn .dawn-journey .dj-way { padding-left: 0; }
+}
+@media (min-width: 761px) { html body.book-v51 #main#main > #dawn .dawn-journey .record-content { max-height: max(300px, calc(436px + (100vh - 768px) * .58)) !important; padding-right: 6px; overscroll-behavior: contain; } }
