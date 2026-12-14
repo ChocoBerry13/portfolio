@@ -117,8 +117,8 @@ function mount(work, configure) {
     previous.disabled = index === 0;
     next.disabled = index === panels.length - 1;
     // 하단 넘김 (사용자 의견 2026-12-14): 상단 탭과 겹치는 버튼 대신 '이전 장' 글자 링크 · 진행 점 · '다음 장' 책 모서리
-    previous.replaceChildren(node('small', '', '‹ 이전 장'), node('b', '', work.tabs[index - 1]?.label ?? ''));
-    next.replaceChildren(node('small', '', '다음 장'), node('b', '', work.tabs[index + 1]?.label ?? ''), node('i', '', '›'));
+    previous.replaceChildren(node('small', '', `‹ 기록 ${index}/${work.tabs.length}`), node('b', '', work.tabs[index - 1]?.label ?? ''));
+    next.replaceChildren(node('small', '', `기록 ${index + 2}/${work.tabs.length}`), node('b', '', work.tabs[index + 1]?.label ?? ''), node('i', '', '›'));
     count.replaceChildren(...panels.map((_, i) => node('i', i === index ? 'on' : '')), node('span', 'sr-only', (index + 1) + ' / ' + panels.length));
     reset();
     paper.getAnimations({subtree: true}).forEach(animation => animation.cancel());

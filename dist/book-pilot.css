@@ -2891,3 +2891,26 @@ html body.book-v51 #main#main > #dawn .dawn-journey .dj-guide button:hover { bac
   html body.book-v51.v51-shell-repair #main #map .editorial-atlas-spread { grid-template-columns: minmax(0, 1fr) minmax(210px, 240px) !important; }
   html body.book-v51 #main#main > #map .editorial-guide { font-size: 13px; }
 }
+/* ===== 모바일 월드맵: PC 섬 지도를 그대로, 좌우로 밀어 탐색 (사용자 결정 2026-12-14) ===== */
+@media (max-width: 600px) {
+  html body.book-v51 #main#main > #map.editorial-ready .editorial-atlas-spread { display: block !important; }
+  html body.book-v51 #main#main > #map .bp-mobile-pan { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 0 -6px; padding: 0 6px 6px; scroll-snap-type: x proximity; }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-pan > .editorial-atlas {
+    display: block !important; position: relative !important; width: 760px !important; max-width: none !important; height: auto !important; aspect-ratio: 1000 / 690 !important; max-height: none !important;
+    padding: 0 !important; gap: 0 !important; overflow: hidden !important; background: #dce2cc !important; border: 1px solid #acb4a0 !important; border-radius: 7px !important; contain: none !important;
+  }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-pan .editorial-atlas-desktop { display: block !important; }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-pan .editorial-atlas-mobile, html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-pan .video-island { display: none !important; }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-pan .editorial-atlas-region {
+    position: absolute !important; left: var(--d-x) !important; top: var(--d-y) !important; width: var(--d-width) !important; height: var(--d-height) !important; min-height: 0 !important;
+    padding: 4px 8px !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; gap: 3px !important; right: auto !important; bottom: auto !important;
+  }
+  html body.book-v51 #main#main > #map.editorial-ready .bp-mobile-pan .editorial-atlas-region::after { display: none !important; }
+  html body.book-v51 #main#main > #map .bp-mobile-pan .editorial-map-label { min-height: 0 !important; padding: 3px 10px !important; font-size: 12px !important; white-space: nowrap !important; background: #fffaf0 !important; }
+  html body.book-v51 #main#main > #map .bp-mobile-pan .editorial-sticker { min-height: 0 !important; font-size: 11px !important; width: auto !important; }
+  html body.book-v51 #main#main > #map .bp-mobile-pan .editorial-sticker img { height: 46px !important; max-width: 70px !important; }
+  html body.book-v51 #main#main > #map .bp-mobile-pan .editorial-atlas-region .editorial-map-label::after { content: none !important; }
+  html body.book-v51 #main#main > #map .bp-mobile-pan svg.bp-map .bp-stars { display: inline !important; }
+  html body.book-v51 #main#main > #map .bp-pan-hint { display: block; margin: 6px 0 4px; font-size: 12px; color: #7a5a34; font-weight: 700; }
+}
+@media (min-width: 601px) { html body.book-v51 #main#main > #map .bp-pan-hint { display: none; } }

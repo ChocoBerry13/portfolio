@@ -268,3 +268,17 @@ addEventListener('hashchange', () => setTimeout(() => {
   if (location.hash === '#map' || location.hash === '') document.querySelectorAll('svg.editorial-atlas-desktop').forEach(replayDoodle);
 }, 300));
 addEventListener('resize', () => setTimeout(run, 300));
+
+// 모바일 월드맵 (사용자 결정 2026-12-14): PC 섬 지도를 좌우로 밀어 탐색하도록 감싸기
+(function bpMobilePan() {
+  const at = document.querySelector('#map .editorial-atlas');
+  if (!at) { setTimeout(bpMobilePan, 300); return; }
+  if (at.parentElement.classList.contains('bp-mobile-pan')) return;
+  const pan = document.createElement('div');
+  pan.className = 'bp-mobile-pan';
+  at.before(pan); pan.append(at);
+  const hint = document.createElement('small');
+  hint.className = 'bp-pan-hint';
+  hint.textContent = '← 지도를 좌우로 밀어 탐색 →';
+  pan.before(hint);
+})();
