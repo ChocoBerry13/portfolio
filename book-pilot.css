@@ -3239,3 +3239,21 @@ html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say.is-last .dqj-say
   html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say { width: auto; margin: 0 0 12px; }
   html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-say-line { font-size: 14.5px; }
 }
+
+/* Keep start separate from the two direct destinations. */
+#map .map-mobile-links { display: none; }
+#map .map-shortcuts { display: flex; gap: 6px; justify-content: center; }
+html body.book-v51 #main#main > #map .editorial-guide-actions { flex-wrap: wrap; }
+html body.book-v51 #main#main > #map .map-shortcuts a.refine-quick {
+  display: inline-flex !important; width: auto !important; min-width: 0 !important;
+  padding-inline: 7px !important; white-space: nowrap; align-items: center;
+}
+@media (max-width: 600px) {
+  #map .map-shortcuts { display: none; }
+  #map .map-mobile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #main #map .map-mobile-links a.video-map-quick { min-width: 0; padding-inline: 2px; }
+  #main #map .map-mobile-links a + a { background: #f3dfc8; color: #783d2e; }
+  html body.book-v51 #main > #works.s03 .s03-work-pair > .s03-proof {
+    grid-column: 1 / -1; width: 100%; min-width: 0; scroll-margin-top: 100px;
+  }
+}

@@ -1,5 +1,7 @@
-import { legacyChapters, lookupRecord } from './editorial-records.js?v=20261215a';
+import { lookupRecord } from './editorial-records.js?v=20261215a';
 import { bookPages, bookGroups } from './book-data.js?v=20261215a';
+
+import { readingOrder, pageNumber } from './reading-order.js';
 
 // Chapter movement and local reading use independent state, even for direct links.
 const main = document.querySelector('main');
@@ -164,11 +166,7 @@ function update(index) {
   active = index;
   document.documentElement.dataset.v44Current = page.id;
   openingPosition.textContent = page.code + ' · ' + page.label;
-  position.textContent = String(index + 1).padStart(2, '0') + ' / ' + chapters.length;
-  back.querySelector('b').textContent = bookPages[index - 1]?.short ?? '첫 페이지';
-  next.querySelector('b').textContent = bookPages[index + 1]?.short ?? '마지막 페이지';
-  back.disabled = index === 0;
-  next.disabled = index === chapters.length - 1;
+  position.textContent = String(pageNumber(page.id)).padStart(2, '0') + ' / ' + readingOrder.length;
 
   for (const link of document.querySelectorAll('.book-tab')) {
     const selected = Number(link.dataset.bookGroup) === page.group;
@@ -241,21 +239,16 @@ function spreadRoute(hash) {
 }
 
 function adjacentPage(direction) {
-  const spreads = editorialSpreads[ids[active]];
-  const inside = spreads?.[activeSpread + direction];
-  if (inside) return inside;
-  let neighborIndex = active + direction;
-  while (legacyChapters.has(bookPages[neighborIndex]?.id)) neighborIndex += direction;
-  const neighbor = bookPages[neighborIndex];
+  const neighbor = readingOrder[pageNumber(ids[active]) - 1 + direction];
   if (!neighbor) return null;
-  const priorSpreads = editorialSpreads[neighbor.id];
-  if (direction < 0 && priorSpreads) return priorSpreads.at(-1);
   return [neighbor.id, neighbor.short];
 }
 
 function updateEditorialNavigation() {
   const previous = adjacentPage(-1);
   const following = adjacentPage(1);
+  back.disabled = !previous;
+  next.disabled = !following;
   back.querySelector('b').textContent = previous?.[1] ?? '첫 페이지';
   next.querySelector('b').textContent = following?.[1] ?? '마지막 페이지';
 }
@@ -313,7 +306,10 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
     pages.unshift(page);
   }
   pages.forEach(page => readerActions.get(page)?.());
-  if (save && location.hash !== '#' + hash) history.pushState(null,'','#'+hash);
+  if (save && location.hash !== '#' + hash) {
+    history.replaceState({...history.state, readingY: scrollY, mainY: main.scrollTop}, '');
+    history.pushState(null, '', '#' + hash);
+  }
   const previous = active;
   const chapter = chapters[index];
   const changed = previous !== index;
@@ -404,7 +400,14 @@ document.addEventListener('click', event => {
   if (navigate(link.hash.slice(1), {save: true})) event.preventDefault();
 });
 function restoreRoute() {
-  navigate(location.hash.slice(1) || 'map') || navigate('map');
+  const {readingY, mainY} = history.state || {};
+  const hash = location.hash;
+  navigate(hash.slice(1) || 'map') || navigate('map');
+  if (Number.isFinite(readingY)) requestAnimationFrame(() => {
+    if (location.hash !== hash) return;
+    main.scrollTop = mainY;
+    window.scrollTo({top: readingY, behavior: 'instant'});
+  });
 }
 window.addEventListener('popstate', restoreRoute);
 window.addEventListener('hashchange', restoreRoute);

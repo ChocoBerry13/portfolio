@@ -1,5 +1,5 @@
 import { stage03, philosophyEssayHeads } from './editorial-03-data.js?v=20261215a';
-import { bookPages } from './book-data.js?v=20261215a';
+import { pageNumber } from './reading-order.js';
 import { works as recordWorks } from './editorial-records-data.js?v=20261215a';
 
 function make(tag, className, text) {
@@ -259,6 +259,16 @@ export function mountWorks(scene) {
   main.append(groups, proof);
 
   const buttons = [];
+  const mobile = matchMedia('(max-width:600px)');
+  let selected = 0;
+  function placePreview() {
+    if (mobile.matches) buttons[selected].parentElement.after(proof);
+    else main.append(proof);
+  }
+  mobile.addEventListener('change', placePreview);
+  groups.addEventListener('pointerleave', () => {
+    if (!mobile.matches) select(selected);
+  });
   for (const [groupIndex, [title, caption]] of [
     ['팀 프로젝트 작업물', 'TEAM PROJECT'],
     ['개인 콘텐츠 기획안', 'PERSONAL DESIGN']
@@ -277,12 +287,21 @@ export function mountWorks(scene) {
       cover.setAttribute('aria-label', item.title + ' 작품 보기');
       const button = make('button', 's03-work-name', item.title);
       button.type = 'button';
-      button.addEventListener('click', () => select(index));
+      card.addEventListener('pointerenter', event => {
+        if (!mobile.matches && event.pointerType === 'mouse') select(index);
+      });
+      function commitSelection() {
+        selected = index;
+        select(index);
+        placePreview();
+      }
+      button.addEventListener('click', commitSelection);
+      cover.addEventListener('click', commitSelection);
       buttons.push(button);
       const meta = make('div', 's03-meta');
       meta.append(...item.meta.map(text => make('span', '', text)));
       // V53 차례 행: 점선 리더 + 쪽번호(전시 장 링크) + 팀/개인 배지. 쪽번호는 bookPages 순서 기준
-      const page = bookPages.findIndex(entry => '#' + entry.id === item.link) + 1;
+      const page = pageNumber(item.link.slice(1));
       const leader = make('span', 'bp-leader');
       leader.setAttribute('aria-hidden', 'true');
       const folio = link(String(page).padStart(2, '0'), item.link, 'bp-folio');
@@ -326,6 +345,7 @@ export function mountWorks(scene) {
     });
   }
   select(0);
+  placePreview();
 
   stage03.extra.forEach((item, index) => {
     const card = make('article', 's03-extra');
