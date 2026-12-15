@@ -1,4 +1,3 @@
-import { typeRecord } from './record-typing.js?v=type15';
 import { works } from './editorial-records-data.js?v=copy15';
 import { selectRecordEmotion } from './who-exhibit.js?v=20261215a';
 
@@ -129,7 +128,6 @@ function mount(work, configure) {
       paper.style.setProperty('--turn-dir', direction);
       void stack.offsetWidth;
       paper.classList.add('stack-motion');
-      typeRecord(panels[index]);
     }
   }
 
@@ -499,7 +497,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
   stage.append(say);
   const ledge = node('div', 'dqj-ledge'); ledge.setAttribute('aria-hidden', 'true'); stage.append(ledge);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let who = 0, step = 0, typing = 0;
+  let who = 0, step = 0;
   function speak() {
     const lines = scripts[who] || [];
     const [ep, raw] = lines[step] || ["", ""]; const text = raw.replace(/^[“"]+|[”"]+$/g, "");
@@ -509,9 +507,7 @@ function configureDawn(scene, [analysis, npc, route], links) {
     say.classList.toggle('is-last', last);
     sayNext.textContent = last ? '!' : '▼';
     say.setAttribute('aria-label', `${sayName.textContent}의 대사: ${text}. ${last ? '의뢰서 보기' : '다음 대사'}`);
-    clearInterval(typing);
-    if (calm.matches) sayLine.textContent = `“${text}”`;
-    else { let n = 0; sayLine.textContent = '“'; typing = setInterval(() => { n += 1; sayLine.textContent = `“${text.slice(0, n)}${n >= text.length ? '”' : ''}`; if (n >= text.length) clearInterval(typing); }, 38); }
+    sayLine.textContent = `“${text}”`;
     if (last) { win.classList.remove('dqw-ping'); void win.offsetWidth; win.classList.add('dqw-ping'); }
   }
   say.onclick = () => {

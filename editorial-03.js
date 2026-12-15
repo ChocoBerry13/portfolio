@@ -1,5 +1,5 @@
 import { stage03, philosophyEssayHeads } from './editorial-03-data.js?v=copy15';
-import { pageNumber } from './reading-order.js?v=type15';
+import { pageNumber } from './reading-order.js?v=instant15';
 import { works as recordWorks } from './editorial-records-data.js?v=copy15';
 
 function make(tag, className, text) {
@@ -168,29 +168,7 @@ export function mountPhilosophy(scene, openEssay) {
     cards.hidden = open !== 0;
     strip.hidden = open === 0;
     if (reduce.matches || was === open) return;
-    if (open && !was) strip.animate([{opacity: 0}, {opacity: 1}], {duration: 360, easing: 'ease-out'});
-    if (open) type(cases[open - 1]);
-    else cards.animate([{opacity: 0, filter: 'blur(3px)'}, {opacity: 1, filter: 'blur(0)'}], {duration: 420, easing: 'ease-out'});
-  }
-  // 펼침: 제목이 타자로 쳐지듯 한 글자씩 나타나고, 나머지는 잉크가 번지듯 차례로 떠오름
-  let typing = 0;
-  function type(c) {
-    clearInterval(typing);
-    const h = c.querySelector('.bp-phil-side > .bp-phil-headline');
-    const rest = [...c.querySelectorAll('.bp-phil-label, .bp-phil-box, .bp-phil-figure, .bp-phil-prose > *, .bp-phil-curl')];
-    rest.forEach((n, i) => n.animate([{opacity: 0, transform: 'translateY(6px)', filter: 'blur(2px)'}, {opacity: 1, transform: 'none', filter: 'blur(0)'}],
-      {duration: 480, delay: 120 + i * 70, easing: 'ease-out', fill: 'backwards'}));
-    if (!h) return;
-    const full = h.dataset.full || (h.dataset.full = h.textContent);
-    h.setAttribute('aria-label', full);
-    h.classList.add('bp-typing');
-    let n = 0;
-    h.textContent = '';
-    typing = setInterval(() => {
-      n += 1;
-      h.textContent = full.slice(0, n);
-      if (n >= full.length) { clearInterval(typing); setTimeout(() => h.classList.remove('bp-typing'), 900); }
-    }, Math.max(18, Math.min(42, 900 / full.length)));
+    if (!open) cards.animate([{opacity: 0, filter: 'blur(3px)'}, {opacity: 1, filter: 'blur(0)'}], {duration: 420, easing: 'ease-out'});
   }
   let folding = false;
   // 닫힘: 접지 않고 잉크가 옅어지듯 자연스럽게 사라짐
@@ -199,7 +177,6 @@ export function mountPhilosophy(scene, openEssay) {
     const c = cases[current - 1];
     if (reduce.matches) { location.hash = '#philosophy'; return; }
     folding = true;
-    clearInterval(typing);
     const anim = c.animate([
       {opacity: 1, filter: 'blur(0)', transform: 'none'},
       {opacity: 0, filter: 'blur(4px)', transform: 'translateY(-8px)'}

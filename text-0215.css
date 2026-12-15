@@ -107,3 +107,135 @@ html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-text small {
   #main .edition-records .bp-turn > button:last-child b {grid-area:2/1;}
   #main .edition-records .bp-turn > button:last-child i {grid-area:1/2/3/3;}
 }
+
+/* Keep the label visible until the desktop tab art has decoded. */
+@media (min-width:901px) {
+  html body.book-v51 > nav.book-index .book-tab.book-tab {
+    --v51-hover:var(--v51-normal);
+    --v51-active:var(--v51-normal);
+  }
+  html body.book-v51 > nav.book-index .book-tab.book-tab:not([data-paper-ready]) {
+    border-image:none !important;
+    background:#e6c08a !important;
+    color:#462c1b !important;
+    clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);
+  }
+  html body.book-v51 > nav.book-index .book-tab.book-tab:not([data-paper-ready])::after {
+    content:attr(aria-label); display:grid; place-items:center;
+    height:44px; padding-right:10px; font:700 14px/1.2 sans-serif;
+  }
+}
+
+/* Keep the map and all its hotspots on the same 1000 × 690 plane. */
+@media (min-width: 1100px) {
+  html body.book-v51.v51-shell-repair #main#main > #map {
+    --atlas-height: max(400px, calc(100 * var(--vh, 1vh) - 316px));
+    --guide-min: clamp(396px, 30%, 455px);
+  }
+  html body.book-v51 #main#main > #map .mh-row {
+    margin-top:-20px; margin-bottom:0;
+  }
+  html body.book-v51 #main#main > #map .mh-row > h1 {
+    transform:translateY(8px);
+  }
+  html body.book-v51.v51-shell-repair #main#main > #map .editorial-atlas-spread {
+    grid-template-columns:minmax(0, min(calc(var(--atlas-height) * 1000 / 690), calc(100% - var(--guide-min) - 22px))) minmax(var(--guide-min),1fr) !important;
+    column-gap:22px !important;
+  }
+  html body.book-v51.v51-shell-repair #main#main > #map .editorial-atlas {
+    width:100% !important; height:auto !important; max-height:none !important;
+    aspect-ratio:1000 / 690 !important;
+  }
+  html body.book-v51.v51-shell-repair #main#main > #map .editorial-guide {
+    width:100% !important; max-width:none !important;
+  }
+}
+@media (min-width:901px) {
+  html body.book-v51.v51-shell-repair:has(#map.stage-current) > .journey {
+    height:auto !important; min-height:49px !important;
+    padding-block:2px !important; margin-bottom:10px !important;
+  }
+  html body.book-v51 #main#main > #map .editorial-guide-actions { justify-content:center; gap:6px; }
+  html body.book-v51 #main#main > #map .editorial-routes {flex:1 0 auto;}
+  html body.book-v51 #main#main > #map .editorial-route {align-content:center;align-items:center !important;}
+}
+@media (min-width:901px) and (max-width:1099px) {
+  html body.book-v51 #main#main > #map .editorial-guide {gap:2px !important;}
+  html body.book-v51 #main#main > #map .editorial-routes {gap:6px !important;}
+  html body.book-v51 #main#main > #map .editorial-route {padding:4px 6px !important;}
+  html body.book-v51 #main#main > #map .editorial-guide-actions {gap:2px; margin-top:2px !important;}
+  html body.book-v51 #main#main > #map .mh-row {margin-top:-10px; margin-bottom:0;}
+}
+@media (min-width:1100px) and (max-height:820px) {
+  html body.book-v51.v51-shell-repair #main#main > #map {--atlas-height:calc(100 * var(--vh,1vh) - 286px);}
+}
+@media (min-width:901px) {
+  html body.book-study.book-v51.v51-shell-repair:has(#map.stage-current) > .journey .nav-mid {
+    display:flex; gap:12px; align-items:center;
+  }
+}
+@media (min-width:1600px) and (min-height:970px) {
+  html body.book-v51 #main#main > #map .editorial-route {
+    grid-template-columns:78px minmax(0,1fr) !important; gap:16px !important;
+  }
+  html body.book-v51 #main#main > #map .editorial-route::before {width:78px; height:76px;}
+  html body.book-v51 #main#main > #map .editorial-route .rq-row {line-height:1.55;}
+}
+@media (min-width:1100px) and (min-height:821px) {
+  html body.book-v51 #main#main > #map .v51-titleband > .v51-memo {
+    min-height:0 !important; height:auto !important; padding-block:10px !important;
+  }
+}
+@media (min-width:1200px) and (max-width:1550px) {
+  html body.book-v51 #main#main > #map .mh-ribbon {width:390px; height:80px;}
+  html body.book-v51 #main#main > #map .mh-ribbon strong {font-size:54px;}
+  html body.book-v51 #main#main > #map .mh-ribbon .mh-role {font-size:25px;}
+}
+@media (min-width:1600px) and (min-height:970px) {
+  html body.book-v51 #main#main > #map .editorial-route .rq-val {font-size:15px;}
+  html body.book-v51 #main#main > #map .editorial-route .rq-key {font-size:12px;}
+  html body.book-v51 #main#main > #map .editorial-route-words b {font-size:19px !important;}
+}
+
+/* Scale the artwork, keeping the labels and touch targets in the map grid. */
+@media (min-width:901px) {
+  #map .editorial-atlas {container:atlas / inline-size;}
+}
+@container atlas (min-width:680px) {
+  html body.book-v51 #main#main > #map .editorial-atlas-region .editorial-sticker img {
+    height:clamp(72px,8.5cqw,78px) !important;
+    max-width:clamp(101px,11.9cqw,109px) !important;
+  }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker img {
+    height:clamp(77px,9cqw,83px) !important;
+    max-width:clamp(103px,12cqw,112px) !important;
+  }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(2) img {
+    height:clamp(89px,10.5cqw,96px) !important;
+    max-width:clamp(108px,12.6cqw,117px) !important;
+  }
+}
+@container atlas (max-width:920px) {
+  #map .editorial-atlas .editorial-atlas-region[data-region] { --ly:5% !important; }
+  #map .editorial-atlas [data-region="2"] .editorial-sticker:nth-child(1) { --sy:38% !important; }
+  #map .editorial-atlas [data-region="2"] .editorial-sticker:nth-child(2) { --sy:35% !important; }
+  #map .editorial-atlas [data-region="2"] .editorial-sticker:nth-child(3) { --sy:79% !important; --sx:26% !important; }
+  #map .editorial-atlas [data-region="2"] .editorial-sticker:nth-child(4) { --sy:75% !important; --sx:78% !important; }
+  #map .editorial-atlas [data-region="3"] .editorial-sticker:nth-child(1) { --sx:15% !important; --sy:56% !important; }
+  #map .editorial-atlas [data-region="3"] .editorial-sticker:nth-child(3) { --sx:85% !important; --sy:60% !important; }
+  html body.book-v51 #main#main > #map [data-region="3"] .editorial-sticker:nth-child(n) img {
+    max-width:11.6cqw !important; height:9.5cqw !important;
+  }
+}
+@container atlas (max-width:740px) {
+  html body.book-v51 #main#main > #map .editorial-atlas-region:not([data-region="3"]) .editorial-sticker img {
+    height:9.3cqw !important; max-width:13cqw !important;
+  }
+  #map .editorial-atlas [data-region="2"] { --lx:49% !important; }
+}
+@container atlas (min-width:740px) and (max-width:920px) {
+  #map .editorial-atlas .editorial-atlas-region[data-region="2"] { --ly:9% !important; }
+}
+@container atlas (max-width:740px) {
+  #map .editorial-atlas .editorial-atlas-region:is([data-region="4"],[data-region="5"],[data-region="6"]) { --ly:0% !important; }
+}

@@ -7,7 +7,38 @@ for(const [id,[label,copy]] of Object.entries(notes)){
  const page=document.getElementById(id),ribbon=page?.querySelector('.book-ribbon');if(!ribbon||ribbon.parentElement.classList.contains('v51-titleband'))continue;
  const band=document.createElement('div');band.className='v51-titleband';ribbon.before(band);band.append(ribbon);const note=document.createElement('aside');note.className='v51-memo';note.setAttribute('aria-label',label);const k=document.createElement('span');k.className='v51-memo-kicker';k.textContent=label;const t=document.createElement('strong');const b=MEMO_BREAK[id];if(b&&copy.startsWith(b)){const a=document.createElement('span'),c=document.createElement('span');a.className=c.className='v51-memo-line';a.textContent=b;c.textContent=copy.slice(b.length).trim();t.append(a,' ',c)}else t.textContent=copy;if(copy.length>24)note.classList.add('v51-memo-long');note.append(k,t);band.append(note);
 }
-document.querySelectorAll('.book-tab[data-book-group]').forEach(a=>{const n=String(a.dataset.bookGroup).padStart(2,'0');if(!a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.textContent.trim().replace(/\s+/g,' '));for(const [v,state] of [['normal','default'],['hover','hover'],['active','active']])a.style.setProperty('--v51-'+v,`url("assets/book51/toc-${n}-${state}.webp${n==='01'?'?v=20261215a':''}")`);});
+const rail = matchMedia('(min-width:901px)');
+const tabs = [...document.querySelectorAll('.book-tab[data-book-group]')];
+for (const tab of tabs) {
+  if (!tab.hasAttribute('aria-label')) tab.setAttribute('aria-label',tab.textContent.trim().replace(/\s+/g,' '));
+}
+async function loadTabs() {
+  if (!rail.matches) return;
+  rail.removeEventListener('change',loadTabs);
+  const decode = async (tab, state) => {
+    const n = String(tab.dataset.bookGroup).padStart(2,'0');
+    const image = new Image();
+    image.src = 'assets/book51/toc-'+n+'-'+state+'.webp'+(n==='01'?'?v=20261215a':'');
+    try {
+      await image.decode();
+      return 'url("'+image.src+'")';
+    } catch { return null; }
+  };
+  const desktop = tabs.filter(tab=>tab.closest('.book-index'));
+  await Promise.all(desktop.map(async tab=>{
+    const normal = await decode(tab,'default');
+    if (normal) tab.style.setProperty('--v51-normal',normal);
+  }));
+  for (const tab of desktop) {
+    if (!tab.style.getPropertyValue('--v51-normal')) continue;
+    tab.dataset.paperReady = '';
+    for (const state of ['active','hover']) decode(tab,state).then(url=>{
+      if (url) tab.style.setProperty('--v51-'+state,url);
+    });
+  }
+}
+rail.addEventListener('change',loadTabs);
+loadTabs();
 const mobile=document.querySelector('.book-mobile .book-chapters');if(mobile&&!mobile.parentElement.classList.contains('v51-mobile-index')){const wrap=document.createElement('div');wrap.className='v51-mobile-index';mobile.before(wrap);wrap.append(mobile);for(const [dir,label] of [[-1,'앞 목차 보기'],[1,'뒤 목차 보기']]){const b=document.createElement('button');b.type='button';b.className='v51-index-arrow';b.setAttribute('aria-label',label);b.textContent=dir<0?'‹':'›';b.addEventListener('click',()=>mobile.scrollBy({left:dir*220,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));if(dir<0)wrap.prepend(b);else wrap.append(b);}}
 })();
 /* Mobile Dawn: retain every analysis paragraph, exchange only the display slot. */
