@@ -117,7 +117,7 @@ function showGameLog() {
     const rows = data.game_records.filter(record =>
       (genre.value === '전체' || record[1] === genre.value) && record.join(' ').toLowerCase().includes(queryText)
     );
-    count.textContent = rows.length + ' / 40건 · V1 기록 기준';
+    count.textContent = rows.length + ' / 40건 · 기존 기록 기준';
     rows.forEach(record => {
       const card = add(body, 'article');
       card.className = 'game-log-card';

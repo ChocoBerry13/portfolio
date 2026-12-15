@@ -1,6 +1,6 @@
-import { stage03, philosophyEssayHeads } from './editorial-03-data.js?v=20261215a';
-import { pageNumber } from './reading-order.js';
-import { works as recordWorks } from './editorial-records-data.js?v=20261215a';
+import { stage03, philosophyEssayHeads } from './editorial-03-data.js?v=copy15';
+import { pageNumber } from './reading-order.js?v=copy15';
+import { works as recordWorks } from './editorial-records-data.js?v=copy15';
 
 function make(tag, className, text) {
   const node = document.createElement(tag);

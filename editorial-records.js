@@ -1,4 +1,4 @@
-import { works } from './editorial-records-data.js?v=20261215a';
+import { works } from './editorial-records-data.js?v=copy15';
 import { selectRecordEmotion } from './who-exhibit.js?v=20261215a';
 
 const aliases = {'who-design': ['who', 1], 'cats-play': ['cats', 1], 'dawn-quests': ['dawn', 2]};

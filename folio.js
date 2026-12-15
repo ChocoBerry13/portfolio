@@ -33,9 +33,9 @@ function bind(scene,setup,index,theme){
  const sync=()=>activate(section.classList.contains('stage-current'));
  new MutationObserver(sync).observe(section,{attributes:true,attributeFilter:['class']});sync();
 }
-import setup0 from './creative-notes.js?v=20261215a';
+import setup0 from './creative-notes.js?v=copy15';
 ['tarot', 'bot', 'story'].forEach((id,i)=>bind(id,setup0,i,'creative-notes'));
-import setup1 from './experience-notes.js?v=desk15';
+import setup1 from './experience-notes.js?v=copy15';
 ['professional','player','player-social','archive'].forEach((id,i)=>bind(id,setup1,i,'experience-notes'));
 // 강조 쪽지 문구를 의미 단위 두 줄로 나눔(문구 불변, 줄 구분 span만 추가)
 function splitMemoLines(memo){

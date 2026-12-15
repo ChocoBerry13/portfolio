@@ -1,4 +1,4 @@
-import { stage03 } from './editorial-03-data.js?v=20261215a';
+import { stage03 } from './editorial-03-data.js?v=copy15';
 const find = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const assetBase = 'assets/proposal-expansion/';
