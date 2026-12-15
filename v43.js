@@ -334,7 +334,7 @@ function navigate(hash,{save = false, animate = true, focus = true} = {}) {
     window.scrollTo({top: 0, behavior: 'instant'});
     if (animate && previous >= 0 && !reduced.matches) {
       pageAnimation = chapter.animate(
-        [{opacity: .62, transform: 'translateX(' + Math.sign(index - previous) * (matchMedia('(max-width:600px)').matches ? 8 : 18) + 'px)'}, {opacity: 1, transform: 'translateX(0)'}],
+        [{opacity: .62, transform: 'translateX(' + Math.sign(index - previous) * (matchMedia('(max-width:600px)').matches ? 5 : 18) + 'px)'}, {opacity: 1, transform: 'translateX(0)'}],
         {duration: 240, easing: 'cubic-bezier(.2,.75,.2,1)'}
       );
     }

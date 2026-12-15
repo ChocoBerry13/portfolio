@@ -798,3 +798,10 @@ dialog .dialog-head .close { float: none; flex: none; }
     margin: 0 !important;
   }
 }
+
+@media (max-width:600px) {
+  .folio .record-nav.bp-turn > button:enabled, .folio .read-link {
+    min-height:44px !important; align-items:center !important;
+  }
+}
+.folio :is(.tab,.read-link):focus-visible {outline:2px solid #2f5d8a; outline-offset:2px}

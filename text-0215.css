@@ -64,3 +64,46 @@ html body.book-v51 #main > #works .s03-extra .s03-extra-cover::after {
 @media (max-width: 600px) { html body.book-v51 #main > #works .s03-extra .s03-extra-cover::after { font-size: 17px; top: 8px; left: -8px; } }
 /* 2026-12-15 큰 화면: 섹션의 가운데 정렬(justify-items:center) 때문에 기록 페이지 폭이 내용 길이만큼 줄어들던 문제. 모든 기록 페이지를 같은 폭으로 */
 html body.book-v51 #main > section > .folio-host { justify-self: stretch; width: 100%; }
+
+/* Preserve full NPC descriptions and balance short labels in narrow columns. */
+html body.book-v51 #main#main > #dawn .vn.dawn-journal .dqj-text small {
+  white-space: normal; overflow: visible; text-wrap: balance; word-break: keep-all;
+}
+#main .edition-records :is(.feature-slip b,.feature-slip span,.tab span,.room-note-row small,.dj-beat-sub,.bp-turn b,figcaption),
+#main .editorial-metric span { text-wrap: balance; }
+#main .edition-records :is(.intro-slip,.dqw-sec p,.dqw-row p) { text-wrap: pretty; }
+@media(max-width:600px) {
+  #main #works .bp-extra-summary { flex-wrap: wrap; gap: 6px 10px; }
+  #main #works .bp-extra-hint { display:block; order: 1; flex-basis:100%; text-wrap:balance; }
+  html body.book-v51 #main#main > #identity .editorial-essay-area > p { display:block !important; text-wrap:balance; }
+}
+
+@media (max-width:600px) {
+  html body.book-v51 #main#main .edition-records .record-nav.bp-turn > button.action:enabled {
+    min-height:44px !important; margin-right:0 !important; align-items:center !important;
+  }
+  html body.book-v51 #main#main #works .bp-strength-link,
+  #identity a:is([href^="mailto:"],[href^="tel:"]) {
+    display:grid; align-items:center; min-height:44px !important;
+  }
+}
+#main :is(.bp-extra-summary,.bp-strength-link,.edition-records .tab):focus-visible {
+  outline: 2px solid #2f5d8a; outline-offset: 2px;
+}
+@media (max-width:600px) {
+  html body.book-v51 #main#main > #who :is(.room-note-row > button.room-switch.room-reveal,button.read-link,.inline-actions button.action) {
+    min-height:44px !important;
+  }
+  html body.book-v51 #main#main .edition-records .record-nav.bp-turn > button.action:enabled b {
+    text-wrap:balance; word-break:keep-all;
+  }
+}
+@media (max-width:420px) {
+  html body.book-v51 #main#main .edition-records .record-nav.bp-turn > button.action:last-child:enabled {
+    grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto;
+    gap:2px 6px; padding:7px 20px 7px 10px !important;
+  }
+  #main .edition-records .bp-turn > button:last-child small {grid-area:1/1; white-space:nowrap;}
+  #main .edition-records .bp-turn > button:last-child b {grid-area:2/1;}
+  #main .edition-records .bp-turn > button:last-child i {grid-area:1/2/3/3;}
+}
