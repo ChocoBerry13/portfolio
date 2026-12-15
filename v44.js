@@ -1,4 +1,4 @@
-import { mountPhilosophy, mountWorks } from './editorial-03.js?v=copy15';
+import { mountPhilosophy, mountWorks } from './editorial-03.js?v=type15';
 import { philosophyEssayHeads } from './editorial-03-data.js?v=copy15';
 import { mountEditorialIdentity } from './editorial-identity.js?v=20261215a';
 

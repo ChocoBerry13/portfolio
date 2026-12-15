@@ -1,5 +1,5 @@
 import { bookPages } from './book-data.js?v=20261215a';
-import { legacyChapters } from './editorial-records.js?v=copy15';
+import { legacyChapters } from './editorial-records.js?v=type15';
 
 // A legacy deep link opens a record inside an existing work, not another page.
 export const readingOrder = bookPages.filter(page => !legacyChapters.has(page.id));

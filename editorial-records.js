@@ -1,3 +1,4 @@
+import { typeRecord } from './record-typing.js?v=type15';
 import { works } from './editorial-records-data.js?v=copy15';
 import { selectRecordEmotion } from './who-exhibit.js?v=20261215a';
 
@@ -128,8 +129,7 @@ function mount(work, configure) {
       paper.style.setProperty('--turn-dir', direction);
       void stack.offsetWidth;
       paper.classList.add('stack-motion');
-      panels[index].animate([{opacity: .5, transform: matchMedia('(max-width:600px)').matches ? 'none' : `translateX(${12 * direction}px) rotate(${.6 * direction}deg)`},
-        {opacity: 1, transform: 'none'}], {duration: matchMedia('(max-width:600px)').matches?160:320, easing: 'ease-out'});
+      typeRecord(panels[index]);
     }
   }
 
