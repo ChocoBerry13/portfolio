@@ -592,15 +592,30 @@
   html body.book-v51 #main > #dungeon .record-side > .record-label { padding-right: 222px !important; }
   /* 던전밥은 기록 탭이 쪽지 바로 아래라 본문을 한 줄 내림 */
   html body.book-v51 #main > #dungeon > .edition-records { margin-top: 26px !important; }
-  /* C. 우측 갈피: 높이·색이 조금씩 다른 색인 탭, 현재 장만 더 돌출 (시범 2장을 보고 있을 때만) */
-  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab {
-    transition: transform .2s ease;
+  /* The rail starts 8px inside the 24px book edge. Keep each tab on that edge. */
+  html body.book-v51 > nav.book-index .book-tab[data-book-group] {
+    --tab-x: 2px;
+    --tab-angle: -.6deg;
+    --tab-height: 1;
+    transform: translateX(var(--tab-x)) rotate(var(--tab-angle)) scaleY(var(--tab-height)) !important;
+    z-index: 1;
   }
-  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab:nth-child(3n+1) { transform: translateX(3px) rotate(-.6deg); filter: saturate(1.15) hue-rotate(-6deg); }
-  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab:nth-child(3n+2) { transform: translateX(-2px) rotate(.5deg) scaleY(.94); filter: brightness(1.04); }
-  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab:nth-child(3n) { transform: translateX(5px) rotate(-.3deg) scaleY(1.05); filter: sepia(.15); }
-  html body.book-v51:has(#main > :is(#works, #dungeon).stage-current) > .book-index .book-tab:is([aria-current], .is-active, .active) {
-    transform: translateX(-12px) rotate(-1deg) !important;
+  html body.book-v51 > nav.book-index .book-tab[data-book-group]:nth-child(3n+2) {
+    --tab-x: -2px; --tab-angle: .5deg; --tab-height: .94;
+  }
+  html body.book-v51 > nav.book-index .book-tab[data-book-group]:nth-child(3n) {
+    --tab-x: 4px; --tab-angle: -.3deg; --tab-height: 1.05;
+  }
+  html body.book-v51 > nav.book-index .book-tab[data-book-group]:is(:hover,:focus-visible) {
+    --tab-x: -6px; z-index: 2;
+  }
+  /* Keep the outer tip clickable as the artwork moves toward the page. */
+  html body.book-v51 > nav.book-index .book-tab[data-book-group]:hover::before {
+    content: ""; position: absolute; inset: 0 -11px 0 100%;
+  }
+  html body.book-v51 > nav.book-index .book-tab[data-book-group]:is(.active,.is-active,[aria-current=location],[aria-current=page]) {
+    --tab-x: -12px; --tab-angle: -1deg; --tab-height: 1;
+    z-index: 3;
     filter: drop-shadow(2px 3px 3px rgba(90, 50, 30, .3)) !important;
   }
 
