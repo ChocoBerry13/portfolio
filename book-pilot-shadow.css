@@ -785,3 +785,16 @@ dialog .dialog-head .close { float: none; flex: none; }
   .folio[data-work="professional"] .project-sheet > .project-detail { padding-top: 16px !important; padding-bottom: 16px !important; }
   .folio[data-work="professional"] .project-detail > .pd-copy strong, .folio[data-work="professional"] .project-detail > .pd-copy h3 { font-size: 19px !important; }
 }
+
+/* Final PDF and in-book reading share one centered action group. */
+.folio[data-work="archive"] .book-detail > .links:has(> a.doc-source:first-child + button.doc-inbook:last-child) {
+  justify-content: center !important;
+  align-self: center;
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .folio[data-work="archive"] .record-content .book-detail > .links:has(> a.doc-source:first-child + button.doc-inbook:last-child) > .doc {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+}
