@@ -3272,3 +3272,48 @@ html body.book-v51 #main#main > #map .map-shortcuts a.refine-quick {
     grid-column: 1 / -1; width: 100%; min-width: 0; scroll-margin-top: 100px;
   }
 }
+
+/* Keep the four works and the live preview above the proposal disclosure.
+   On shorter windows the paper grows with its contents, never over the button. */
+@media (min-width:901px) {
+  html body.book-v51 #main#main > #works.s03 > .s03-paper:not(.s03-extra-grid):not([hidden]) {
+    flex:1 0 auto !important;
+    min-height:min-content !important;
+    grid-template-rows:auto;
+  }
+  html body.book-v51 #main#main > #works.s03 .s03-work-groups .s03-work-group {
+    margin-block:0 !important;
+  }
+  html body.book-v51 #main#main > #works.s03 .s03-work-pair > article.s03-work {
+    margin-block:clamp(0px,calc(5 * var(--vh,1vh) - 44px),8px) !important;
+  }
+  html body.book-v51 #main#main > #works.s03 > .bp-extra-fold {
+    flex:none; margin-top:6px;
+  }
+  html body.book-v51 #main#main > #works.s03 .bp-extra-summary {
+    position:relative; z-index:1; padding-block:6px;
+  }
+  html body.book-v51 #main#main > #works.s03 .s03-work .bp-folio {
+    min-height:24px !important; height:24px !important; padding-block:0 !important;
+  }
+}
+@media (min-width:901px) and (max-height:820px) {
+  html body.book-v51 #main#main > #works.s03 .s03-work-pair > article.s03-work {
+    padding-block:2px !important;
+  }
+  html body.book-v51 #main#main > #works.s03 .s03-work :is(.s03-meta,.s03-role,p) {
+    margin-block:0 !important; line-height:1.25 !important;
+  }
+}
+@media (min-width:901px) {
+  html body.book-v51 #main#main > #works.s03 .s03-work-groups { justify-content:space-evenly; }
+  html body.book-v51 #main#main > #works.s03 .s03-proof {
+    grid-template-rows:minmax(106px,1fr) auto auto auto !important;
+  }
+  html body.book-v51 #main#main > #works.s03 .bp-plate {
+    contain:size; min-height:0; align-self:stretch;
+  }
+  html body.book-v51 #main#main > #works.s03 .bp-plate img {
+    height:100%; width:100% !important; object-fit:contain;
+  }
+}
