@@ -1,0 +1,11 @@
+/* V5.4 D안(사용자 확정 2026-12-18): 제목(h1~h3) 나눔스퀘어 네오 Bold, 본문 Pretendard. 원본 fonts-source/NanumSquareNeo (OFL) */
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-aLt.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-bRg.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-cBd.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-dEb.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-eHv.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+html[data-v54-final] { --v54-head: "NanumSquare Neo", "Pretendard Variable", "Malgun Gothic", sans-serif; }
+@layer v54-editorial {
+  html[data-v54-final] body :is(h1, h2, h3),
+  html[data-v54-final] body :is(h1, h2, h3) :not(.book-chapter-no, .book-chapter-title) { font-weight: 700 !important; }
+}

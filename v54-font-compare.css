@@ -4,11 +4,7 @@
 @font-face { font-family: "NanumSquare"; src: url("assets/fonts/nanumsquare/NanumSquareR.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
 @font-face { font-family: "NanumSquare"; src: url("assets/fonts/nanumsquare/NanumSquareB.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
 @font-face { font-family: "NanumSquare"; src: url("assets/fonts/nanumsquare/NanumSquareEB.woff2") format("woff2"); font-weight: 800 900; font-display: swap; }
-@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-aLt.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-bRg.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
-@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-cBd.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
-@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-dEb.woff2") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-eHv.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 html[data-v54][data-v54-font="nsq"] { --v54-body: "NanumSquare", "Pretendard Variable", "Malgun Gothic", sans-serif; }
 html[data-v54][data-v54-font="neo"] { --v54-body: "NanumSquare Neo", "Pretendard Variable", "Malgun Gothic", sans-serif; }
-html[data-v54][data-v54-font="mix"] { --v54-head: "NanumSquare Neo", "Pretendard Variable", sans-serif; }
+/* 비교용: 제목도 본문과 같은 글꼴로(A·B·C 재현). ?font=pre 는 A안 */
+html[data-v54][data-v54-font="pre"], html[data-v54][data-v54-font="nsq"], html[data-v54][data-v54-font="neo"] { --v54-head: var(--v54-body); }

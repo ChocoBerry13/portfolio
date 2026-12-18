@@ -103,5 +103,5 @@
   .folio .memo span { text-wrap: balance; word-break: keep-all; }
 }
 @layer v54-editorial {
-  .folio :is(h1, h2, h3), .folio :is(h1, h2, h3) * { font-family: var(--v54-head, var(--v54-body, "Pretendard Variable", sans-serif)) !important; }
+  .folio :is(h1, h2, h3), .folio :is(h1, h2, h3) * { font-family: var(--v54-head, var(--v54-body, "Pretendard Variable", sans-serif)) !important; font-weight: 700 !important; }
 }

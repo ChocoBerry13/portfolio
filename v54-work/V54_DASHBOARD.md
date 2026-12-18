@@ -95,3 +95,8 @@
 
 ### 글꼴 대조 시안(사용자 선택 대기)
 `?font=nsq`(나눔스퀘어), `?font=neo`(나눔스퀘어 네오), `?font=mix`(제목만 네오). 기본 화면은 Pretendard 유지.
+
+### D안 확정·공개 반영 (2026-12-18 사용자 승인)
+- 제목(h1~h3) 나눔스퀘어 네오 Bold(700), 본문 Pretendard. `v54-head.css`(기본 로드). 비교 재현은 `?font=pre|nsq|neo`.
+- 재검수: 72화면 콘솔 오류·404·가로 넘침·요약 노출·깨진 이미지·잘림 0건, 손글씨 요소 직전 커밋과 동일, TRPG 1440×900 기록 하단 824px. PASS.
+- 공개 반영: main fast-forward(이전 main e21da1d는 backup/v53-before-v54-e21da1d로 보존).
