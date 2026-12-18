@@ -25,7 +25,7 @@
 | 3개 페이지 원래 화면 | PASS | 브라우저 실제 페이지/기록 탭 확인 |
 | A/B/C 서체 구현 | PASS | 로컬 실제 브라우저 렌더 및 지정 글꼴 로딩 |
 | TRPG Shadow DOM | PASS | 2번째 탭 직접 선택 및 폰트 변경 |
-| 공개 검수 배포 | PENDING | 별도 Site, main 변경 없음 |
+| 공개 검수 배포 | PASS | [검수 주소](https://narrative-portfolio-v54-review.risenthyme1.chatgpt.site/v54-review), 독립 공개 Site |
 | 전체 페이지 공통 적용 | NOT_RUN | 사용자 방향 선택 승인 대기 |
 | TRPG 역량 원문 복원 | NOT_RUN | 04 단계 대기 |
 | 모든 게임/PDF/영상/외부 자료/기기별 회귀 QA | NOT_RUN | 05에서 실시 |
@@ -35,3 +35,11 @@
 - 프로필의 강조 메모가 두 번째 탭을 일부 가리는 기존 현상은 1200px 이상에서 탭 패딩을 조정. 820/390px의 역할 두 줄을 분리하고 601~900px의 사진을 기존 비율로 표시.
 - 원본 1,352개 파일의 SHA256 대조: 기존 원본 중 index.html 한 파일(비교 스크립트 참조)만 변경, 누락 없음.
 - 외부 웹폰트 로딩 중일 때 첫 초기화가 다소 지연될 수 있음; 모바일 네트워크 안정성은 03/05에서 확인.
+
+## 02 공개 검수 배포 및 검증 (2026-12-18)
+- 공개 검수: https://narrative-portfolio-v54-review.risenthyme1.chatgpt.site/v54-review (GitHub 별도 저장소 권한 미확보로 독립 Sites 활용). 운영 GitHub Pages 설정 무변경.
+- 소스 정본: GitHub work/v54-typography-editorial, 비교 코드 커밋 162137537fad2ba399f941eacd00582df6b1eb37. 호스팅 전용 전체 스냅샷 커밋 09a2bf4e76e1b4c751a2df674494f8c2cd0cbce9, 공개 배포 succeeded.
+- 공개 URL 실제 접속, B안 프로필·대표작·TRPG 이동 및 기록 이미지 확인, A/C TRPG 글꼴 로딩 확인 PASS. 820px C안 리본/메모는 전환 직후 잠시 미표시 상태였으나 로딩 완료 후 원본 장식 확인 PASS. 비교용 폭은 실제 기기 QA 대체 아님.
+- 전후 실제 화면 12장 내부 증거 캡처 확보. 원본 3장과 A/B/C 9장. 원래 공개본의 화면과 비교용 호스팅 직접 검증을 구분함.
+- 최종 main 비교: e21da1ddbf2866112647a630d8320dea44ce9ccb와 identical (0 changes). main/운영본 배포 변경 금지 유지.
+- 전체 기기 회귀 검수, 게임/영상/PDF/외부 링크 작동 및 TRPG 원문 복원은 NOT_RUN. 03~06은 사용자 선정/승인 후 수행.
