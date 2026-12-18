@@ -7,5 +7,6 @@
 html[data-v54-final] { --v54-head: "NanumSquare Neo", "Pretendard Variable", "Malgun Gothic", sans-serif; }
 @layer v54-editorial {
   html[data-v54-final] body :is(h1, h2, h3),
-  html[data-v54-final] body :is(h1, h2, h3) :not(.book-chapter-no, .book-chapter-title) { font-weight: 700 !important; }
+  html[data-v54-final] body :is(h1, h2, h3) :not(.book-chapter-no, .book-chapter-title) { font-weight: var(--v54-head-w, 800) !important; }
 }
+html[data-v54-final][data-v54-headw="eb"] { --v54-head-w: 800; }

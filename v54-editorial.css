@@ -65,3 +65,11 @@
   html[data-v54-final] body :is(h1, h2, h3),
   html[data-v54-final] body :is(h1, h2, h3) :not(.book-chapter-no, .book-chapter-title) { font-family: var(--v54-head, var(--v54-body)) !important; }
 }
+/* 2026-12-18 사용자 요청: 좌측 설명·우측 기록 구성의 모든 기록 제목 아래 여백 확보(일괄) */
+@layer v54-editorial {
+  html[data-v54-final] #main .record-inner > h2 { margin-bottom: 14px !important; }
+}
+@layer v54-editorial {
+  /* Who Am I: 제목 위로 걸치는 안내 스티커·폴더 탭 몫까지 여백 */
+  html[data-v54-final] #main #who .record-inner > h2 { margin-bottom: 28px !important; }
+}

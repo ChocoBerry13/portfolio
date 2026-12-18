@@ -18,7 +18,8 @@
     if (variant === 'a') style('https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css');
     if (variant === 'b') style('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap');
     style('v54-preview.css');
-    if (final) { style('v54-head.css?v=54-06'); style('v54-editorial.css?v=54-06'); style('v54-hand.css?v=54-06'); }
+    if (final) { style('v54-head.css?v=54-07'); style('v54-editorial.css?v=54-07'); style('v54-hand.css?v=54-07'); }
+    if (final && params.get('head') === 'eb') root.dataset.v54Headw = 'eb';
     const font = params.get('font');
     if (final && ['pre','nsq','neo'].includes(font)) { root.dataset.v54Font = font; style('v54-font-compare.css'); }
   }
