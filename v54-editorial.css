@@ -1,0 +1,54 @@
+/* V5.4-03. The approved C face applies only to the default current portfolio.
+   Explicit baseline/A/B/C query routes keep the historical comparison intact.
+   A named layer puts this limited typography/visibility contract ahead of legacy
+   important declarations; artwork, layout structure and link data are untouched. */
+@layer v54-editorial {
+  html[data-v54-final] body,
+  html[data-v54-final] body *,
+  html[data-v54-final] body *::before,
+  html[data-v54-final] body *::after {
+    font-family: var(--v54-body) !important;
+  }
+  /* Only editorial pull quotes / slogan messages, not quoted game dialogue. */
+  html[data-v54-final] :is(.editorial-profile > p,.origin-quote,.bp-phil-pull),
+  html[data-v54-final] :is(.editorial-profile > p,.origin-quote,.bp-phil-pull) *,
+  html[data-v54-final] :is(.editorial-profile > p,.origin-quote,.bp-phil-pull)::before,
+  html[data-v54-final] :is(.editorial-profile > p,.origin-quote,.bp-phil-pull)::after {
+    font-family: "BP Hand", "Nanum Pen Script", cursive !important;
+    font-weight: 400 !important;
+  }
+  html[data-v54-final] .editorial-profile > p {
+    font-size: clamp(24px, 2.1vw, 32px) !important;
+    line-height: 1.35 !important;
+  }
+  /* User-approved red area only. Original text/data and blue label remain. */
+  html[data-v54-final] #main .record-preview { display: none !important; }
+  html[data-v54-final] #main .record-label > strong,
+  html[data-v54-final] #main .record-label > strong::before {
+    font-size: 13px !important; line-height: 1.4 !important; font-weight: 600 !important;
+  }
+  html[data-v54-final] #main .book-chapter-title {
+    font-size: clamp(22px, 2.65vw, 38px) !important;
+    font-weight: 650 !important;
+    line-height: 1.2 !important;
+  }
+  html[data-v54-final] #main .book-chapter-no {
+    font-size: clamp(16px, 1.7vw, 24px) !important;
+    font-weight: 650 !important; line-height: 1.2 !important;
+  }
+  html[data-v54-final] #main .edition-records .fixed h1 {
+    font-size: clamp(25px, 2.55vw, 36px) !important; line-height: 1.25 !important;
+  }
+  html[data-v54-final] #main .edition-records .record-inner > h2 {
+    font-size: clamp(21px, 1.95vw, 28px) !important; line-height: 1.35 !important;
+  }
+  html[data-v54-final] #main .book-ribbon {
+    min-height: 0 !important;
+  }
+  html[data-v54-final] #main .bp-phil-pull { line-height: 1.35 !important; }
+  /* Common chapter tabs and fixed note text stay in their original containers. */
+  html[data-v54-final] #main .edition-records .tab,
+  html[data-v54-final] #main .edition-records .record-nav {
+    letter-spacing: -.015em !important;
+  }
+}

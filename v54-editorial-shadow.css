@@ -1,0 +1,27 @@
+/* V5.4-03: all seven existing open folio Shadow DOMs.
+   This sheet is loaded only by the approved final portfolio. */
+@layer v54-editorial {
+  :host, .folio, .folio *, .folio *::before, .folio *::after {
+    font-family: var(--v54-body, "Pretendard Variable", "Noto Sans KR", sans-serif) !important;
+  }
+  /* Never hide .record-label, its strong label, or unrelated captions. */
+  .folio .record-preview { display: none !important; }
+  .folio .record-label > strong,
+  .folio .record-label > strong::before {
+    font-size: 13px !important; line-height: 1.4 !important; font-weight: 600 !important;
+  }
+  .folio .top > .ribbon {
+    font-size: clamp(24px, 2.65vw, 38px) !important;
+    line-height: 1.2 !important; font-weight: 650 !important;
+    min-height: 0 !important;
+  }
+  .folio .fixed h1 {
+    font-size: clamp(25px, 2.55vw, 36px) !important; line-height: 1.25 !important;
+  }
+  .folio .record-inner > h2 {
+    font-size: clamp(21px, 1.95vw, 28px) !important; line-height: 1.35 !important;
+  }
+  @media (max-width: 900px) {
+    .folio .top > .ribbon { font-size: 23px !important; }
+  }
+}

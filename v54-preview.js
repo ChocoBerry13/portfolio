@@ -1,8 +1,10 @@
-/* Opt-in only, no production or default route behavior changes. */
+/* V5.4: approved C typography by default; explicit baseline/A/B/C retain historical comparison. */
 (() => {
   const params = new URLSearchParams(location.search);
   const variant = params.get('v54');
-  const valid = ['a','b','c'].includes(variant);
+  const comparison = ['baseline','a','b','c'].includes(variant);
+  const final = !comparison;
+  const valid = final || ['a','b','c'].includes(variant);
   const root = document.documentElement;
   const style = (url, parent = document.head) => {
     const link = document.createElement('link');
@@ -10,11 +12,13 @@
     parent.append(link); return link;
   };
   if (valid) {
-    root.dataset.v54 = variant;
+    root.dataset.v54 = final ? 'c' : variant;
+    if (final) root.dataset.v54Final = '';
     style('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
     if (variant === 'a') style('https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css');
     if (variant === 'b') style('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap');
     style('v54-preview.css');
+    if (final) style('v54-editorial.css');
   }
   const trpg = params.get('record') === 'trpg' && location.hash === '#player-social';
   if (!valid && !trpg) return;
