@@ -1,0 +1,46 @@
+/* TRPG comparison only. Loaded inside the #player-social host's existing shadow root. */
+.folio[data-work="player-social"], .folio[data-work="player-social"] * {
+  font-family: var(--v54-body) !important;
+  letter-spacing: -.015em;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.folio[data-work="player-social"] .top > .ribbon,
+.folio[data-work="player-social"] :is(h1,h2) {
+  font-family: var(--v54-title) !important;
+  font-weight: var(--v54-title-weight) !important;
+  letter-spacing: -.025em !important;
+}
+.folio[data-work="player-social"] .top > .ribbon {
+  font-size: clamp(25px,2.65vw,38px) !important;
+  line-height: 1.2 !important; min-height: 50px !important;
+}
+.folio[data-work="player-social"] .fixed h1 {
+  font-size: clamp(28px,2.55vw,36px) !important; line-height: 1.3 !important;
+}
+.folio[data-work="player-social"] .record-inner > h2 {
+  font-size: clamp(23px,1.95vw,28px) !important;
+  line-height: 1.35 !important; margin-bottom: 10px !important;
+}
+.folio[data-work="player-social"] .fixed::before,
+.folio[data-work="player-social"] .record-label > strong::before {
+  font-family: var(--v54-body) !important; font-size: 12px !important;
+  font-weight: 600 !important; line-height: 1.4 !important;
+}
+.folio[data-work="player-social"] :is(.role-grid,.session-grid) { gap: 9px !important; }
+.folio[data-work="player-social"] .role-grid button { padding: 12px !important; }
+.folio[data-work="player-social"] .role-grid button strong { font-size: 17px !important; line-height: 1.35 !important; }
+.folio[data-work="player-social"] .role-grid button small { font-size: 14px !important; line-height: 1.5 !important; }
+.folio[data-work="player-social"] .session-grid button b { font-size: 14px !important; line-height: 1.4 !important; }
+.folio[data-work="player-social"] .session-grid button small { font-size: 12px !important; line-height: 1.45 !important; }
+.folio[data-work="player-social"] .fixed :is(.intro,.role), .folio[data-work="player-social"] .detail-slip {
+  font-size: 15px !important; line-height: 1.6 !important;
+}
+.folio[data-work="player-social"] :is(.photo figcaption,.fine) {
+  font-size: 12px !important; line-height: 1.4 !important;
+}
+.folio[data-work="player-social"] .features strong { font-size: 23px !important; line-height: 1.3 !important; font-variant-numeric: tabular-nums; }
+.folio[data-work="player-social"] .features small { font-size: 12px !important; line-height: 1.4 !important; }
+.folio[data-work="player-social"] .method-tags span { font-size: 13px !important; line-height: 1.5 !important; }
+@media (max-width:900px) {
+  .folio[data-work="player-social"] .top > .ribbon { min-height: 0 !important; font-size: 24px !important; }
+}

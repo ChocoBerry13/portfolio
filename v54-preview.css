@@ -1,0 +1,168 @@
+/* V5.4-02 only: selected comparison scenes, same editorial spacing in A/B/C.
+   No rules when query is absent or baseline is selected. */
+html[data-v54] {
+  --v54-body: "Pretendard Variable", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --v54-title: var(--v54-body);
+  --v54-title-weight: 700;
+}
+html[data-v54="a"] { --v54-title: "MaruBuri", "Noto Serif KR", serif; --v54-title-weight: 400; }
+html[data-v54="b"] { --v54-title: "Noto Serif KR", serif; --v54-title-weight: 600; }
+
+/* Preserve chapter tape, book frame, memo, artwork, links and existing flow. */
+html[data-v54] body.book-v51 #main#main > :is(#identity,#works),
+html[data-v54] body.book-v51 #main#main > :is(#identity,#works) * {
+  font-family: var(--v54-body) !important;
+  letter-spacing: -.015em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[data-v54] body.book-v51 #main#main > :is(#identity,#works) :is(h1,h2,.book-chapter-title),
+html[data-v54] body.book-v51 #main#main > #identity .editorial-profile > p {
+  font-family: var(--v54-title) !important;
+  font-weight: var(--v54-title-weight) !important;
+  letter-spacing: -.025em !important;
+}
+html[data-v54] body.book-v51 #main#main > :is(#identity,#works) :is(.book-chapter-title,.book-chapter-no) {
+  line-height: 1.15 !important;
+}
+html[data-v54] body.book-v51 #main#main > :is(#identity,#works) .book-chapter-title {
+  font-size: clamp(24px,2.65vw,38px) !important;
+}
+html[data-v54] body.book-v51 #main#main > :is(#identity,#works) .book-chapter-no {
+  font-size: clamp(18px,1.7vw,24px) !important;
+  font-weight: 650 !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-v54] body.book-v51 #main#main > :is(#identity,#works) .book-ribbon {
+  min-height: 54px !important;
+  align-items: center !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-profile > h2 {
+  font-size: clamp(26px,2.45vw,35px) !important;
+  line-height: 1.25 !important;
+  margin-bottom: 12px !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-profile > h2::before {
+  font: 600 14px/1.35 var(--v54-body) !important;
+  letter-spacing: .01em;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-profile > p {
+  font-size: clamp(18px,1.53vw,23px) !important;
+  white-space: normal !important;
+  max-width: none !important;
+  line-height: 1.6 !important;
+  margin-block: 13px 16px !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-profile-name > h3 {
+  font-size: clamp(24px,2.15vw,32px) !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-profile-name :is(p,small,address) {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-stat strong {
+  font-size: clamp(22px,1.85vw,28px) !important;
+  font-weight: 700 !important; font-variant-numeric: tabular-nums;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-metric > :not(.editorial-stat) {
+  font-size: 14px !important; line-height: 1.55 !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-panel-title {
+  font-size: clamp(20px,1.8vw,25px) !important;
+  line-height: 1.3 !important;
+  margin-bottom: 10px !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-skill {
+  font-size: 16px !important; line-height: 1.4 !important;
+  padding-block: 9px !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-skill p {
+  font-size: 14px !important; line-height: 1.5 !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-skill-cards { gap: 6px !important; }
+html[data-v54] body.book-v51 #main#main > #identity .editorial-evidence > h4 {
+  font-size: 16px !important; line-height: 1.4 !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity :is(.id-evi-hint,.editorial-essay-area > p) {
+  font-size: 13px !important; line-height: 1.45 !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-case-claim {
+  font-size: 14px !important; line-height: 1.5 !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-case-links a { font-size: 14px !important; }
+
+html[data-v54] body.book-v51 #main#main > #works .s03-heading h1 {
+  font-size: clamp(24px,2.0vw,34px) !important; line-height: 1.3 !important;
+  white-space: normal !important;
+  text-wrap: pretty;
+}
+html[data-v54] body.book-v51 #main#main > #works .s03-heading > p {
+  font-size: clamp(15px,1.35vw,18px) !important;
+  line-height: 1.45 !important; font-weight: 500 !important;
+}
+html[data-v54] body.book-v51 #main#main > #works .s03-work-groups::before,
+html[data-v54] body.book-v51 #main#main > #works .s03-proof-stamp small::before,
+html[data-v54] body.book-v51 #main#main > #works .s03-extra-cover::after {
+  font-family: var(--v54-body) !important; font-size: 12px !important;
+  line-height: 1.4 !important; font-weight: 600 !important;
+}
+html[data-v54] body.book-v51 #main#main > #works .s03-work-name {
+  font-size: 18px !important; font-weight: 650 !important; line-height: 1.3 !important;
+}
+html[data-v54] body.book-v51 #main#main > #works .s03-work :is(.s03-role,p) {
+  font-size: 14.5px !important; line-height: 1.45 !important;
+}
+html[data-v54] body.book-v51 #main#main > #works .s03-work .s03-meta {
+  font-size: 12px !important; line-height: 1.45 !important;
+}
+html[data-v54] body.book-v51 #main#main > #works .bp-kind {
+  font-size: 12px !important; line-height: 1.45 !important; font-weight: 600 !important;
+}
+html[data-v54] body.book-v51 #main#main > #works :is(.bp-strengths-head,.bp-extra-toggle) {
+  font-size: 15px !important; font-weight: 650 !important; line-height: 1.35 !important;
+}
+html[data-v54] body.book-v51 #main#main > #works .s03-proof-stamp strong {
+  font-size: 24px !important; line-height: 1.3 !important;
+}
+html[data-v54] body.book-v51 #main#main > #works .bp-strength-link {
+  font-size: 14px !important; line-height: 1.45 !important;
+}
+@media (min-width:901px) {
+  html[data-v54] body.book-v51 #main#main > #identity .editorial-experience > .editorial-metric {
+    padding-block: 9px !important;
+  }
+  html[data-v54] body.book-v51 #main#main > #works .s03-work-pair > article.s03-work {
+    padding-block: 7px !important;
+  }
+}
+@media (max-width:900px) {
+  html[data-v54] body.book-v51 #main#main > :is(#identity,#works) .book-ribbon { min-height: unset !important; }
+  html[data-v54] body.book-v51 #main#main > #identity .editorial-profile > p { margin-block: 12px 15px !important; }
+  html[data-v54] body.book-v51 #main#main > #works .s03-work :is(.s03-role,p) { font-size: 15px !important; }
+}
+/* Keep authored accent colors, but use a consistent heading face across inline spans. */
+html[data-v54] body.book-v51 #main#main > #works .s03-heading h1 *,
+html[data-v54] body.book-v51 #main#main > #identity .editorial-profile > p * {
+  font-family: var(--v54-title) !important;
+  font-weight: var(--v54-title-weight) !important;
+  letter-spacing: inherit !important;
+}
+@media (min-width:1200px) {
+  /* Avoid the existing memo partially covering the second profile tab. */
+  html[data-v54] body.book-v51 #main#main > #identity .editorial-chapter-tabs {
+    padding-right: 322px !important;
+  }
+}
+/* At 820/390 px the role names previously ran together. Keep two actual rows. */
+html[data-v54] body.book-v51 #main#main > #identity .editorial-roles {
+  display: grid !important; gap: 4px !important;
+}
+html[data-v54] body.book-v51 #main#main > #identity .editorial-role {
+  display: flex !important; flex-wrap: wrap !important; gap: 2px 6px !important;
+  align-items: baseline !important;
+}
+@media (min-width:601px) and (max-width:900px) {
+  html[data-v54] body.book-v51 #main#main > #identity .editorial-portrait .photo {
+    width: min(100%, 180px) !important; max-width: 180px !important;
+  }
+}
