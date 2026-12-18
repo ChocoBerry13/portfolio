@@ -52,3 +52,16 @@
     letter-spacing: -.015em !important;
   }
 }
+/* V5.4 Claude 글꼴 체계 보정: 작은 본문 가독성(14.5px → 15px) */
+@layer v54-editorial {
+  html[data-v54-final] .bp-phil-lead { font-size: 15px !important; line-height: 1.6 !important; }
+}
+/* 노란 메모 줄: Pretendard 폭 변화로 한 단어만 다음 줄로 떨어지는 현상 방지 */
+@layer v54-editorial {
+  html[data-v54-final] .v51-memo-line { text-wrap: balance; word-break: keep-all; }
+}
+/* 제목 글꼴 분리용 변수(기본은 본문과 동일). 비교 시안 ?font=mix에서만 --v54-head 지정 */
+@layer v54-editorial {
+  html[data-v54-final] body :is(h1, h2, h3),
+  html[data-v54-final] body :is(h1, h2, h3) :not(.book-chapter-no, .book-chapter-title) { font-family: var(--v54-head, var(--v54-body)) !important; }
+}

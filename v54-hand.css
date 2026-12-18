@@ -1,0 +1,148 @@
+/* V5.4 Claude: 손글씨(BP Hand) 역할 복원. 장 표제·슬로건·소품 라벨·조작 안내만.
+   선택자는 V5.3(e21da1d) 원본에서 BP Hand를 쓰던 규칙을 그대로 옮김(하위 요소·앞뒤 장식 포함).
+   본문·카드 제목·수치·버튼은 Pretendard 유지. 제외: .bp-strengths-head(문장형 주장). */
+@layer v54-editorial {
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-no,
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-no *,
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-no::before,
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-no::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-title,
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-title *,
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-title::before,
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-title::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main > #works.s03 .s03-work-groups::before,
+html[data-v54-final] body.book-v51 #main > #works.s03 .s03-proof-stamp small::before,
+html[data-v54-final] body.book-v51 #main > #dungeon .fixed > .index-tag::before,
+html[data-v54-final] body.book-v51 #main > #dungeon .fixed > .features::before,
+html[data-v54-final] body.book-v51 #main > #dungeon .record-side > .record-label > strong::before,
+html[data-v54-final] body.book-v51 #main > #dungeon #record-dungeon-cases [data-panel="case"] > .eyebrow::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main > #works.s03 .bp-kind,
+html[data-v54-final] body.book-v51 #main > #works.s03 .bp-kind *,
+html[data-v54-final] body.book-v51 #main > #works.s03 .bp-kind::before,
+html[data-v54-final] body.book-v51 #main > #works.s03 .bp-kind::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > #who .fixed::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > #who .fixed > .links::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > #who .record-side > .record-label > strong::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > #identity .editorial-profile > h2::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > :is(#cats, #dawn) .fixed::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > :is(#cats, #dawn) .record-side > .record-label > strong::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > #philosophy > .s03-heading > h2::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > #identity .editorial-profile > p,
+html[data-v54-final] body.book-v51 #main#main > #identity .editorial-profile > p *,
+html[data-v54-final] body.book-v51 #main#main > #identity .editorial-profile > p::before,
+html[data-v54-final] body.book-v51 #main#main > #identity .editorial-profile > p::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > section > .scene-head.s03-heading > p,
+html[data-v54-final] body.book-v51 #main#main > section > .scene-head.s03-heading > p *,
+html[data-v54-final] body.book-v51 #main#main > section > .scene-head.s03-heading > p::before,
+html[data-v54-final] body.book-v51 #main#main > section > .scene-head.s03-heading > p::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+html[data-v54-final] .bp-phil-ribbon > b,
+html[data-v54-final] .bp-phil-ribbon > b *,
+html[data-v54-final] .bp-phil-ribbon > b::before,
+html[data-v54-final] .bp-phil-ribbon > b::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] .bp-phil-open,
+html[data-v54-final] .bp-phil-open *,
+html[data-v54-final] .bp-phil-open::before,
+html[data-v54-final] .bp-phil-open::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] .bp-phil-tab > b,
+html[data-v54-final] .bp-phil-tab > b *,
+html[data-v54-final] .bp-phil-tab > b::before,
+html[data-v54-final] .bp-phil-tab > b::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] .bp-phil-topic,
+html[data-v54-final] .bp-phil-topic *,
+html[data-v54-final] .bp-phil-topic::before,
+html[data-v54-final] .bp-phil-topic::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] .bp-phil-pull,
+html[data-v54-final] .bp-phil-pull *,
+html[data-v54-final] .bp-phil-pull::before,
+html[data-v54-final] .bp-phil-pull::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] .bp-phil-curl > span,
+html[data-v54-final] .bp-phil-curl > span *,
+html[data-v54-final] .bp-phil-curl > span::before,
+html[data-v54-final] .bp-phil-curl > span::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] .bp-extra-toggle,
+html[data-v54-final] .bp-extra-toggle *,
+html[data-v54-final] .bp-extra-toggle::before,
+html[data-v54-final] .bp-extra-toggle::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] body.book-v51 #main#main > #who .clue-view > small,
+html[data-v54-final] body.book-v51 #main#main > #who .clue-view > small *,
+html[data-v54-final] body.book-v51 #main#main > #who .clue-view > small::before,
+html[data-v54-final] body.book-v51 #main#main > #who .clue-view > small::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] svg.bp-map .bp-doodle text,
+html[data-v54-final] svg.bp-map .bp-doodle text *,
+html[data-v54-final] svg.bp-map .bp-doodle text::before,
+html[data-v54-final] svg.bp-map .bp-doodle text::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] .bp-hint,
+html[data-v54-final] .bp-hint *,
+html[data-v54-final] .bp-hint::before,
+html[data-v54-final] .bp-hint::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+@media (max-width: 600px) {
+html[data-v54-final] body.book-v51 #map .editorial-atlas::before { font: 22px/1.2 "BP Hand", cursive !important; }
+}
+html[data-v54-final] #map .mh-key,
+html[data-v54-final] #map .mh-key *,
+html[data-v54-final] #map .mh-key::before,
+html[data-v54-final] #map .mh-key::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+@media (min-width: 901px) {
+html[data-v54-final] #map .mh-ribbon > .mh-name,
+html[data-v54-final] #map .mh-ribbon > .mh-name *,
+html[data-v54-final] #map .mh-ribbon > .mh-name::before,
+html[data-v54-final] #map .mh-ribbon > .mh-name::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+html[data-v54-final] #map .mh-tag,
+html[data-v54-final] #map .mh-tag *,
+html[data-v54-final] #map .mh-tag::before,
+html[data-v54-final] #map .mh-tag::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+html[data-v54-final] body.book-v51 #main#main > #identity .id-evi-hint,
+html[data-v54-final] body.book-v51 #main#main > #identity .id-evi-hint *,
+html[data-v54-final] body.book-v51 #main#main > #identity .id-evi-hint::before,
+html[data-v54-final] body.book-v51 #main#main > #identity .id-evi-hint::after { font-family: "BP Hand", "Nanum Pen Script", cursive !important; font-weight: 400 !important; }
+html[data-v54-final] body.book-v51 #main > #works .s03-extra .s03-extra-cover::after { font-family: "BP Hand", "Nanum Pen Script", cursive !important; font-weight: 400 !important; }
+
+/* GPT·비교 시안의 크기·굵기 덮어쓰기에서 손글씨 요소만 V5.3 실측값으로 회귀 */
+@media (min-width: 901px) {
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-no { font-size: 36px !important; }
+html[data-v54-final] body.book-v51 #main#main > section[id] .book-ribbon .book-chapter-title { font-size: 56px !important; line-height: 1 !important; }
+html[data-v54-final] body.book-v51 #main#main > #identity .editorial-profile > h2::before { font-size: 24px !important; line-height: 1 !important; }
+html[data-v54-final] body.book-v51 #main#main > #identity .id-evi-hint { font-size: 19px !important; line-height: 1.1 !important; }
+html[data-v54-final] body.book-v51 #main#main > #works .s03-heading > p { font-size: 27px !important; line-height: 1.2 !important; }
+html[data-v54-final] body.book-v51 #main#main > #works .s03-work-groups::before,
+html[data-v54-final] body.book-v51 #main#main > #works .s03-proof-stamp small::before,
+html[data-v54-final] body.book-v51 #main#main > #works .s03-extra-cover::after { font-size: 19px !important; }
+html[data-v54-final] body.book-v51 #main#main > #works .bp-kind { font-size: 16px !important; }
+html[data-v54-final] body.book-v51 #main#main > #works .bp-extra-toggle { font-size: 20px !important; }
+html[data-v54-final] body.book-v51 #main#main > section .record-label > strong::before { font-size: 16px !important; }
+}
+@media (max-width: 900px) {
+html[data-v54-final] body.book-v51 #main#main > #identity .id-evi-hint { font-size: 19px !important; line-height: 1.1 !important; }
+html[data-v54-final] body.book-v51 #main#main > #works .bp-extra-toggle { font-size: 20px !important; }
+html[data-v54-final] body.book-v51 #main#main > #works .s03-extra-cover::after { font-size: 17px !important; }
+}
+}

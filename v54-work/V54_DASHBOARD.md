@@ -43,3 +43,55 @@
 - 전후 실제 화면 12장 내부 증거 캡처 확보. 원본 3장과 A/B/C 9장. 원래 공개본의 화면과 비교용 호스팅 직접 검증을 구분함.
 - 최종 main 비교: e21da1ddbf2866112647a630d8320dea44ce9ccb와 identical (0 changes). main/운영본 배포 변경 금지 유지.
 - 전체 기기 회귀 검수, 게임/영상/PDF/외부 링크 작동 및 TRPG 원문 복원은 NOT_RUN. 03~06은 사용자 선정/승인 후 수행.
+
+---
+
+## Claude 승계 (2026-12-18, 기준 HEAD 17ceafc)
+
+### 단계 상태
+| 단계 | 상태 | 근거 |
+|---|---|---|
+| 02 비교 시안 | 유지 (GPT 보고값, 재실행 안 함) | `?v54=a/b/c/baseline` 경로 보존 |
+| 03 글꼴·요약 비표시 | 완료 | Pretendard 기본 + 손글씨 역할 복원, `.record-preview` 72화면 전부 비표시 |
+| 04 TRPG | 완료(재구성) | TRPG 01 탭·레이드 02 탭, 도식·아이콘·주사위, 1440×900 넘침 해소 |
+| 05 전체 검수 | 완료(아래 NOT_RUN 제외) | 자동 순회 72화면 + 조작 검수 |
+| 06 공개 반영 | 승인 대기 | main·Pages 무변경 |
+
+### GPT 구현 확인 결과
+| ID | 항목 | 판정 | 처리 |
+|---|---|---|---|
+| G1 | Pretendard 전체 적용 | PASS(적용) / FAIL(범위) | 유지, 손글씨 역할만 예외 복원 |
+| G2 | 손글씨 예외 3곳 | FAIL | 실작동 1곳(프로필 인용). 기획 관점 슬로건 선택자 누락 → 복원 |
+| G3 | 월드맵 이름 리본·낙서 | FAIL | 손글씨 복원으로 넘침·잘림 해소 |
+| G4 | 대표작 안내 스티커 겹침 | FAIL | 손글씨 복원으로 V5.3 폭 회귀 |
+| G5 | 요약 문구 비표시 | PASS | 유지(데이터·파란 라벨 보존) |
+| G6 | TRPG 1440×900 넘침 | FAIL | 재배치 후 기록 하단 824px(<900) |
+| G7 | TRPG 중복·글 벽 | FAIL | 도식·흐름 칩·중복 제거 |
+| G9 | 글꼴 외부 CDN 의존 | 개선 | `assets/fonts/pretendard/`(OFL) 자체 보관 |
+
+### Claude 변경 파일
+- 신규: `v54-hand.css`, `v54-hand-shadow.css`(V5.3 원본에서 BP Hand 쓰던 선택자 자동 추출·복원, 크기는 V5.3 실측값), `v54-trpg.css`, `v54-font-compare.css`(비교 전용), `assets/fonts/pretendard/`, `assets/fonts/nanumsquare/`, `assets/fonts/nanumsquareneo/`, `fonts-source/`
+- 수정: `experience-notes.js`(TRPG 탭 순서·trpg54·주사위·왼쪽 동기화), `v54-preview.js`(자체 글꼴·hand 로드·`?font=` 비교), `folio.js`(Shadow 시트 2개 추가, 캐시 54-05), `v54-editorial.css`·`v54-editorial-shadow.css`(제목 변수·메모 줄바꿈·15px 보정), `index.html`·`book-data.js`·`video-editorial.js`(목차 표기 TRPG·레이드)
+
+### 05 검수 (환경: 로컬 http.server + Chrome headless/Playwright, 커밋 본 브랜치 최신)
+| ID | 장면/뷰포트 | 결과 | 판정 |
+|---|---|---|---|
+| Q01 | 18개 해시 × 1920×1080·1366×768·768×1024·390×844 | 72화면 순회 | PASS |
+| Q02 | 글꼴 | 로드 글꼴 BP Hand·Pretendard Variable, 손글씨 요소 V5.3 대조 일치(화살표 기호 일부 손글씨화는 허용) | PASS |
+| Q03 | 요약 비표시 | 72화면 모두 표시 0 | PASS |
+| Q04 | TRPG | 탭 2개 전환, 역할·구성·세션 선택, 주사위→세션 선택·구성 강조·왼쪽 사진 교체, 1440×900 넘침 없음 | PASS |
+| Q05 | 월드맵 | 리본·낙서 잘림 해소 확인(1440) | PASS |
+| Q06 | 자기소개·대표작 | 잘림 검출 0 | PASS |
+| Q07 | 하단 넘김·외곽 목차 | 1440·390 모두 map→archive 15쪽 순서 정상, 목차 8개 이동 정상 | PASS |
+| Q08 | 기획서 모아보기 | 서가 4칸(4·2·3·4권) 전환 | PASS |
+| Q09 | PDF·영상·게임 | PDF 14종 200, 영상 2종 재생(currentTime 증가), 게임 링크 새 창 지정 확인 | PASS / 게임 외부 페이지 실행 NOT_RUN(컨테이너 망 차단) |
+| Q10 | 모바일·태블릿 가로 넘침 | 0건 | PASS |
+| Q11 | 콘솔 오류·404·깨진 이미지 | 0건 | PASS |
+| Q12 | 탭 회귀 | 창작 3종·실무·게임 분석·TRPG 탭 h2 전환 정상 | PASS |
+| - | 실기기(iOS Safari·Android) | 미실행 | NOT_RUN |
+| - | 운영 주소 반영 | 승인 대기 | NOT_RUN |
+
+증거: 프로젝트 파일 `v54-claude/qa/`(72장 + result.json), `v54-claude/trpg-*.png`, `v54-claude/font-compare/`.
+
+### 글꼴 대조 시안(사용자 선택 대기)
+`?font=nsq`(나눔스퀘어), `?font=neo`(나눔스퀘어 네오), `?font=mix`(제목만 네오). 기본 화면은 Pretendard 유지.

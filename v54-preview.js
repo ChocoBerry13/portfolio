@@ -14,11 +14,13 @@
   if (valid) {
     root.dataset.v54 = final ? 'c' : variant;
     if (final) root.dataset.v54Final = '';
-    style('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+    style('assets/fonts/pretendard/pretendardvariable-dynamic-subset.css');
     if (variant === 'a') style('https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css');
     if (variant === 'b') style('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap');
     style('v54-preview.css');
-    if (final) style('v54-editorial.css');
+    if (final) { style('v54-editorial.css'); style('v54-hand.css'); }
+    const font = params.get('font');
+    if (final && ['nsq','neo','mix'].includes(font)) { root.dataset.v54Font = font; style('v54-font-compare.css'); }
   }
   const trpg = params.get('record') === 'trpg' && location.hash === '#player-social';
   if (!valid && !trpg) return;
@@ -35,7 +37,7 @@
       link.dataset.v54Shadow = '';
     }
     if (trpg) {
-      const tab = shadow.querySelector('.tab[data-tab="1"]');
+      const tab = shadow.querySelector(final ? '.tab[data-tab="0"]' : '.tab[data-tab="1"]');
       if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
     }
   };

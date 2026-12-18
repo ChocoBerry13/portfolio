@@ -3,7 +3,7 @@ const phone = matchMedia('(min-width:301px) and (max-width:600px)');
 const groups = [
  [['works','대표작'],['who','Who Am I'],['cats','야옹이는 못말려!'],['dawn','황금의 유산'],['dungeon','던전밥']],
  [['tarot','타로 창작'],['bot','콘셉트 봇'],['story','창작 캐릭터']],
- [['player','게임 분석'],['player-social','레이드·TRPG']]
+ [['player','게임 분석'],['player-social','TRPG·레이드']]
 ];
 function mountVideoEditorial(){
  const railLabels=['지도','프로필','관점','작품','창작','실무','경험','서재'];

@@ -1,0 +1,14 @@
+/* V5.4 Claude: 본문 글꼴 비교 전용(?font=nsq 나눔스퀘어, ?font=neo 나눔스퀘어 네오). 기본 화면에는 로드되지 않음.
+   손글씨 복원·레이아웃은 동일, --v54-body만 교체. 원본: fonts-source/ (OFL) */
+@font-face { font-family: "NanumSquare"; src: url("assets/fonts/nanumsquare/NanumSquareL.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "NanumSquare"; src: url("assets/fonts/nanumsquare/NanumSquareR.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "NanumSquare"; src: url("assets/fonts/nanumsquare/NanumSquareB.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "NanumSquare"; src: url("assets/fonts/nanumsquare/NanumSquareEB.woff2") format("woff2"); font-weight: 800 900; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-aLt.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-bRg.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-cBd.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-dEb.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "NanumSquare Neo"; src: url("assets/fonts/nanumsquareneo/NanumSquareNeoTTF-eHv.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+html[data-v54][data-v54-font="nsq"] { --v54-body: "NanumSquare", "Pretendard Variable", "Malgun Gothic", sans-serif; }
+html[data-v54][data-v54-font="neo"] { --v54-body: "NanumSquare Neo", "Pretendard Variable", "Malgun Gothic", sans-serif; }
+html[data-v54][data-v54-font="mix"] { --v54-head: "NanumSquare Neo", "Pretendard Variable", sans-serif; }

@@ -99,3 +99,9 @@
   .folio[data-work="player-social"] .fixed:has(.trpg-left) > .links:empty { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
   .folio[data-work="player-social"] .trpg-left { margin-top: 6px; gap: 8px; }
 }
+@layer v54-editorial {
+  .folio .memo span { text-wrap: balance; word-break: keep-all; }
+}
+@layer v54-editorial {
+  .folio :is(h1, h2, h3), .folio :is(h1, h2, h3) * { font-family: var(--v54-head, var(--v54-body, "Pretendard Variable", sans-serif)) !important; }
+}

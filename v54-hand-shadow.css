@@ -1,0 +1,61 @@
+/* V5.4 Claude: Shadow DOM 손글씨 역할 복원(V5.3 book-pilot-shadow.css 원본 선택자). */
+@layer v54-editorial {
+.folio .memo-note small,
+.folio .memo-note small *,
+.folio .memo-note small::before,
+.folio .memo-note small::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+@media (min-width: 901px) {
+.folio .top > .ribbon,
+.folio .top > .ribbon *,
+.folio .top > .ribbon::before,
+.folio .top > .ribbon::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio[data-work="professional"] .fixed::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio[data-work="professional"] .project-detail > small::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio[data-work="professional"] .record-label > strong::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio[data-work="tarot"] .fixed::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio[data-work="tarot"] .record-label > strong::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio[data-work="tarot"] .reading-table .section-label::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio:is([data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .fixed::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio:is([data-work="bot"], [data-work="story"], [data-work="player"], [data-work="player-social"], [data-work="archive"]) .record-label > strong::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+@media (min-width: 901px) {
+.folio[data-work="player"] .lens-subject figcaption,
+.folio[data-work="player"] .lens-subject figcaption *,
+.folio[data-work="player"] .lens-subject figcaption::before,
+.folio[data-work="player"] .lens-subject figcaption::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}
+.folio[data-work="tarot"] .bp-card-hint,
+.folio[data-work="tarot"] .bp-card-hint *,
+.folio[data-work="tarot"] .bp-card-hint::before,
+.folio[data-work="tarot"] .bp-card-hint::after { font: 19px/1.1 "BP Hand", cursive !important; }
+.folio[data-work="professional"] .project-detail > .pd-copy > small::before { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+.folio[data-work="bot"] .bot-about .ba-k,
+.folio[data-work="bot"] .bot-about .ba-k *,
+.folio[data-work="bot"] .bot-about .ba-k::before,
+.folio[data-work="bot"] .bot-about .ba-k::after { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+
+/* 손글씨 요소 크기 V5.3 실측값 회귀 */
+@media (min-width: 901px) {
+.folio .top > .ribbon { font-size: 50px !important; line-height: 1 !important; min-height: 0 !important; }
+.folio .record-label > strong::before { font-size: 16px !important; }
+.folio[data-work] .fixed::before { font-size: 19px !important; line-height: 1 !important; }
+}
+.folio[data-work="player-social"] .t54-dice,
+.folio[data-work="player-social"] .t54-dice span { font-family: "BP Hand", cursive !important; font-weight: 400 !important; }
+}

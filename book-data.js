@@ -114,7 +114,7 @@ export const bookPages = [
   {
     "id": "player-social",
     "label": "함께 만드는 플레이",
-    "short": "레이드·TRPG",
+    "short": "TRPG·레이드",
     "code": "06",
     "group": 6
   },
