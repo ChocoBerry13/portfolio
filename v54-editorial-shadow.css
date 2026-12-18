@@ -25,3 +25,77 @@
     .folio .top > .ribbon { font-size: 23px !important; }
   }
 }
+/* V5.4-04: source-verified TRPG text ahead of the original evidence.
+   Only #player-social / TRPG receives these layout adjustments. */
+@layer v54-trpg {
+  .folio[data-work="player-social"] .record-content:has(.trpg-context) {
+    gap: 10px !important;
+  }
+  .folio[data-work="player-social"] .trpg-context p,
+  .folio[data-work="player-social"] .trpg-connection,
+  .folio[data-work="player-social"] .trpg-modes p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .folio[data-work="player-social"] .trpg-context p + p { margin-top: 3px !important; }
+  .folio[data-work="player-social"] .trpg-context b { margin-right: 7px; }
+  .folio[data-work="player-social"] .role-grid:has(.trpg-skill) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+  }
+  .folio[data-work="player-social"] .role-grid:has(.trpg-skill) button {
+    display: flex !important; flex-direction: column !important; align-items: flex-start !important;
+    justify-content: flex-start !important; gap: 3px !important; text-align: left !important;
+    padding: 10px 12px !important; height: auto !important;
+  }
+  .folio[data-work="player-social"] .role-grid .trpg-skill {
+    font-size: 15px !important; line-height: 1.45 !important; font-weight: 600 !important;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .folio[data-work="player-social"] .role-grid .trpg-sequence {
+    font-size: 13px !important; line-height: 1.45 !important;
+  }
+  .folio[data-work="player-social"] .trpg-modes {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px;
+  }
+  .folio[data-work="player-social"] .trpg-modes > div {
+    min-width: 0; padding: 4px 10px; border-left: 2px solid #cdb48e;
+  }
+  .folio[data-work="player-social"] .trpg-modes strong,
+  .folio[data-work="player-social"] .trpg-modes b { display: block; }
+  .folio[data-work="player-social"] .trpg-modes strong { font-size: 13px; color: #79634e; font-weight: 650; }
+  .folio[data-work="player-social"] .trpg-modes b { font-size: 16px; line-height: 1.35; margin: 3px 0; }
+  .folio[data-work="player-social"] .trpg-connection b { display: block; font-size: 16px; margin-bottom: 3px; }
+  .folio[data-work="player-social"] .trpg-evidence-title { margin: 2px 0 0 !important; font-size: 17px !important; line-height: 1.4 !important; }
+  .folio[data-work="player-social"] .record-content:has(.trpg-context) .session-grid { gap: 8px !important; }
+  .folio[data-work="player-social"] .record-content:has(.trpg-context) .session-grid img {
+    height: clamp(82px, 8vw, 132px) !important; width: 100% !important; object-fit: contain !important;
+  }
+  @media (max-width: 600px) {
+    .folio[data-work="player-social"] :is(.role-grid:has(.trpg-skill), .trpg-modes) { grid-template-columns: minmax(0,1fr) !important; }
+    .folio[data-work="player-social"] .record-content:has(.trpg-context) .session-grid img { height: auto !important; max-height: 180px !important; }
+  }
+}
+/* Use the existing left book area during TRPG; preserve raid's fixed introduction. */
+@layer v54-trpg {
+  .folio[data-work="player-social"] .fixed:has(.trpg-left) { align-self: start !important; }
+  .folio[data-work="player-social"] .trpg-left {
+    display: grid; gap: 10px; margin-top: 12px; min-width: 0;
+  }
+  .folio[data-work="player-social"] .trpg-left .trpg-modes {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px;
+  }
+  .folio[data-work="player-social"] .trpg-left .trpg-modes > div { padding: 3px 7px; }
+  .folio[data-work="player-social"] .trpg-left .trpg-modes b { font-size: 15px; }
+  @media (max-width:600px) {
+    .folio[data-work="player-social"] .trpg-left .trpg-modes { grid-template-columns: 1fr !important; }
+  }
+}
+@layer v54-trpg {
+  .folio[data-work="player-social"] .fixed:has(.trpg-left) > .links:empty { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  .folio[data-work="player-social"] .trpg-left { margin-top: 6px; gap: 8px; }
+}
