@@ -165,3 +165,31 @@
     html[data-v54-final] #main > #works .bp-strengths .bp-strength-link b { font-size: 12.5px !important; }
   }
 }
+
+/* V5.4-10 R4: handwritten navigation, always underlined. */
+@layer v54-editorial {
+  html[data-v54-final] #main > #philosophy .bp-phil-return {
+    width: max-content; max-width: 100%; min-height: 46px; padding: 4px 4px;
+    background: transparent !important; border: 0 !important; border-radius: 0;
+    box-shadow: none; justify-content: flex-start;
+    font-family: "BP Hand", "Nanum Pen Script", cursive !important;
+    color: #a8402a !important; font-size: 25px !important; font-weight: 400 !important;
+    line-height: 1.25; text-align: left;
+    text-decoration: underline !important; text-underline-offset: 4px;
+    text-decoration-thickness: 1.4px;
+  }
+  html[data-v54-final] #main > #philosophy .bp-phil-return:is(:hover,:focus-visible,:active) {
+    background: transparent !important; color: #7d291b !important;
+    text-decoration: underline !important;
+  }
+  @media (min-width:901px) {
+    html[data-v54-final] #main > #philosophy .bp-phil-return { top: 8px; left: 34px; }
+    html[data-v54-final] #main > #philosophy .bp-phil-case { padding-top: 58px !important; }
+  }
+  @media (max-width:900px) {
+    html[data-v54-final] #main > #philosophy .bp-phil-return { min-height: 48px; }
+  }
+}
+
+/* The original folded paper stays as a non-interactive decoration. */
+html body.book-v51 #main > #philosophy .bp-phil-curl-decoration { pointer-events: none; transition: none; cursor: default; }
