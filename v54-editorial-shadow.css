@@ -108,3 +108,72 @@
 @layer v54-editorial {
   .folio .record-inner > h2 { margin-bottom: 14px !important; }
 }
+
+/* V5.4-09 — scoped shadow-DOM refinements, E–H. */
+@layer v54-editorial {
+  .folio[data-work="story"] .relationship [data-edge-label] {
+    font-size: 13px !important; fill: #795e47 !important; font-weight: 500 !important;
+  }
+  .folio[data-work="story"] .relationship [data-edge-label="0"] { transform: translate(-4px,-3px); }
+  .folio[data-work="story"] .relationship [data-edge-label="1"] { transform: translate(4px,-3px); }
+  .folio[data-work="story"] .relationship [data-edge-label].related {
+    fill: #503c2e !important; font-weight: 700 !important;
+  }
+  .folio[data-work="player"] .mmo-grid.mmo-static .mmo-card small {
+    font-size: 13px !important; color: #503c2e !important; line-height: 1.4 !important;
+  }
+  /* Existing six-card plane, same palette and common seal; no new interaction. */
+  .folio[data-work="bot"] .voice-cast--profiles {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-auto-rows: minmax(min-content,1fr) !important; align-content: stretch;
+  }
+  .folio[data-work="bot"] .voice-cast--profiles .researcher-card {
+    display: grid !important; grid-template-rows: auto 1fr auto;
+    align-items: start !important; min-width: 0; gap: 2px !important;
+    padding: 4px 11px !important;
+  }
+  .folio[data-work="bot"] .researcher-head {
+    display: flex; align-items: center; gap: 8px; min-width: 0;
+  }
+  .folio[data-work="bot"] .researcher-head > img {
+    width: 36px !important; height: 36px !important; flex: none;
+  }
+  .folio[data-work="bot"] .researcher-head > div { min-width: 0; }
+  .folio[data-work="bot"] .researcher-head b {
+    display: block; font-size: 15.5px !important; line-height: 1.25 !important;
+    font-weight: 700 !important; color: #503c2e !important;
+  }
+  .folio[data-work="bot"] .researcher-head small {
+    display: block; font-size: 12px !important; line-height: 1.2 !important;
+    color: #635d50 !important;
+  }
+  .folio[data-work="bot"] .researcher-traits {
+    display: grid; grid-template-columns: 46px minmax(0,1fr);
+    align-content: start; margin: 0; gap: 1px 6px; min-width: 0;
+    font-size: 12.5px !important; line-height: 1.17 !important;
+  }
+  .folio[data-work="bot"] .researcher-traits :is(dt,dd) {
+    margin: 0; min-width: 0; font-size: inherit !important; line-height: inherit !important;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .folio[data-work="bot"] .researcher-traits dt { font-weight: 700; color: #4d695d; }
+  .folio[data-work="bot"] .researcher-traits dd { color: #503c2e; }
+  .folio[data-work="bot"] .researcher-keywords {
+    border-top: 1px solid #bdc8b9; padding-top: 2px; color: #4d695d;
+    font-size: 11.5px !important; line-height: 1.2 !important;
+    font-weight: 700; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  @media (min-width: 901px) and (max-height: 820px) {
+    .folio[data-work="bot"] .voice-cast--profiles .researcher-card { padding: 5px 8px !important; gap: 2px !important; }
+    .folio[data-work="bot"] .researcher-head > img { width: 32px !important; height: 32px !important; }
+    .folio[data-work="bot"] .researcher-traits { font-size: 12px !important; }
+  }
+  @media (max-width: 900px) {
+    .folio[data-work="bot"] .voice-cast--profiles {
+      grid-template-columns: minmax(0,1fr) !important; grid-auto-rows: auto !important;
+    }
+    .folio[data-work="bot"] .voice-cast--profiles .researcher-card { padding: 8px 11px !important; gap: 4px !important; }
+    .folio[data-work="bot"] .researcher-traits { font-size: 13px !important; line-height: 1.3 !important; }
+    .folio[data-work="bot"] .researcher-keywords { font-size: 12px !important; }
+  }
+}
