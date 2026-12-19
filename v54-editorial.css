@@ -81,3 +81,87 @@
     html[data-v54-final] body.book-v51 #main#main > #map .mh-indent { padding-left: 4em !important; }
   }
 }
+
+/* V5.4-09 — user-approved feedback finish. Only the final variant; A–D. */
+@layer v54-editorial {
+  /* A. Share the same responsive shell inset and footer geometry as the other pages. */
+  @media (min-width: 901px) {
+    html[data-v54-final] body.book-study.book-v51.v51-shell-repair:has(#map.stage-current) > .journey {
+      margin-bottom: var(--shell-edge-bottom) !important;
+      min-height: 54px !important;
+      padding: 6px 0 2px !important;
+    }
+    html[data-v54-final] body.book-study.book-v51.v51-shell-repair #main > #map .editorial-guide {
+      padding-bottom: 6px !important;
+    }
+  }
+  @media (min-width: 901px) and (max-height: 1010px) {
+    html[data-v54-final] body.book-study.book-v51.v51-shell-repair:has(#map.stage-current) > .journey {
+      min-height: 48px !important;
+      padding: 2px 0 !important;
+    }
+  }
+  @media (min-width: 901px) and (min-height: 1011px) {
+    html[data-v54-final] body.book-study.book-v51.v51-shell-repair:has(#map.stage-current) > .journey .nav-mid {
+      display: grid !important; gap: 2px !important;
+    }
+  }
+  /* B. Only job and field text, not the portrait, name, contact or other tabs. */
+  html[data-v54-final] #main > #identity .editorial-profile-name > :is(p,small) {
+    color: #503c2e !important;
+    font-weight: 500 !important;
+  }
+  /* C. Existing pale paper-button palette; preserve the corner fold and transition. */
+  html[data-v54-final] #main > #philosophy .bp-phil-return {
+    position: relative; align-self: flex-start; display: inline-flex !important;
+    align-items: center; justify-content: center; box-sizing: border-box;
+    min-height: 30px; padding: 3px 14px; color: #603d2a !important;
+    background: #fbf3e1 !important; border: 1px solid #bd9763 !important;
+    border-radius: 8px; box-shadow: 0 2px 0 #ded1b8;
+    font-size: 13px !important; font-weight: 700 !important; text-decoration: none;
+    white-space: nowrap; line-height: 1.3;
+  }
+  html[data-v54-final] #main > #philosophy .bp-phil-return:is(:hover,:focus-visible) {
+    background: #f3e3c0 !important;
+  }
+  html[data-v54-final] #main > #philosophy .bp-phil-return:focus-visible {
+    outline: 2px solid #824b35; outline-offset: 2px;
+  }
+  @media (min-width: 901px) {
+    html[data-v54-final] #main > #philosophy .bp-phil-return {
+      position: absolute; top: 5px; left: 34px; z-index: 4;
+      min-height: 28px;
+    }
+    html[data-v54-final] #main > #philosophy .bp-phil-case {
+      padding-top: max(40px, 2.2vw) !important;
+    }
+  }
+  @media (max-width: 900px), (pointer: coarse) {
+    html[data-v54-final] #main > #philosophy .bp-phil-return { min-height: 44px; }
+  }
+  @media (min-width: 901px) and (pointer: coarse) {
+    html[data-v54-final] #main > #philosophy .bp-phil-case { padding-top: 54px !important; }
+  }
+  /* D. The paper stays rotated and shadowed, but never rasterize the text with it. */
+  html[data-v54-final] #main > #works .bp-strengths {
+    isolation: isolate; position: relative; transform: none !important;
+    filter: none !important; background: none !important;
+  }
+  html[data-v54-final] #main > #works .bp-strengths::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url("assets/v53-phil/torn-memo.svg") center / 100% 100% no-repeat;
+    transform: rotate(-.6deg); filter: drop-shadow(0 3px 4px rgba(60,35,10,.22));
+  }
+  html[data-v54-final] #main > #works .bp-strengths::before {
+    z-index: 1; transform: rotate(-.6deg); pointer-events: none;
+  }
+  html[data-v54-final] #main > #works .bp-strengths .bp-strength-link b {
+    font-size: 14px !important; font-weight: 700 !important; color: #503c2e !important;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  html[data-v54-final] #main > #works .bp-strengths .bp-strength-link span { color: #503c2e !important; }
+  html[data-v54-final] #main > #works .bp-strengths .bp-strength-link:hover span { color: #8e2a18 !important; }
+  @media (max-height: 820px), (max-width: 1199px) {
+    html[data-v54-final] #main > #works .bp-strengths .bp-strength-link b { font-size: 12.5px !important; }
+  }
+}
