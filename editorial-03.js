@@ -132,6 +132,11 @@ export function mountPhilosophy(scene, openEssay) {
     const curl = link('', '#philosophy', 'bp-phil-curl');
     curl.append(make('span', '', '목록으로'));
     curl.setAttribute('aria-label', '접어서 네 가지 기획 관점으로 돌아가기');
+    if (!['baseline','a','b','c'].includes(new URLSearchParams(location.search).get('v54'))) {
+      const back = link('← 기획 관점 목록', '#philosophy', 'bp-phil-return');
+      back.setAttribute('aria-label', '기획 관점 목록으로 돌아가기');
+      side.prepend(back);
+    }
     detail.append(side, prose, curl);
     stage.append(detail);
     cases.push(detail);
@@ -187,7 +192,7 @@ export function mountPhilosophy(scene, openEssay) {
     setTimeout(finish, 450);
   }
   stage.addEventListener('click', event => {
-    if (event.target.closest('.bp-phil-curl')) { event.preventDefault(); foldBack(); }
+    if (event.target.closest('.bp-phil-curl, .bp-phil-return')) { event.preventDefault(); foldBack(); }
   });
   let wheel = 0, wheelTimer = 0;
   stage.addEventListener('wheel', event => {
