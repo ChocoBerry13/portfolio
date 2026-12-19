@@ -129,11 +129,16 @@ export function mountPhilosophy(scene, openEssay) {
     go.setAttribute('aria-label', goTo[0] + ' ' + goTo[1] + '(으)로 이동');
     related.append(go, essayButton(index, openEssay, '자기소개서 원문'));
     prose.append(flow, related);
-    const curl = link('', '#philosophy', 'bp-phil-curl');
-    curl.append(make('span', '', '목록으로'));
-    curl.setAttribute('aria-label', '접어서 네 가지 기획 관점으로 돌아가기');
-    if (!['baseline','a','b','c'].includes(new URLSearchParams(location.search).get('v54'))) {
-      const back = link('← 기획 관점 목록', '#philosophy', 'bp-phil-return');
+    const legacyReturn = ['baseline','a','b','c'].includes(new URLSearchParams(location.search).get('v54'));
+    const curl = legacyReturn
+      ? link('', '#philosophy', 'bp-phil-curl')
+      : make('span', 'bp-phil-curl bp-phil-curl-decoration');
+    if (legacyReturn) {
+      curl.append(make('span', '', '목록으로'));
+      curl.setAttribute('aria-label', '접어서 네 가지 기획 관점으로 돌아가기');
+    } else {
+      curl.setAttribute('aria-hidden', 'true');
+      const back = link('← 목록으로 돌아가기', '#philosophy', 'bp-phil-return');
       back.setAttribute('aria-label', '기획 관점 목록으로 돌아가기');
       side.prepend(back);
     }
@@ -192,7 +197,7 @@ export function mountPhilosophy(scene, openEssay) {
     setTimeout(finish, 450);
   }
   stage.addEventListener('click', event => {
-    if (event.target.closest('.bp-phil-curl, .bp-phil-return')) { event.preventDefault(); foldBack(); }
+    if (event.target.closest('a.bp-phil-curl, .bp-phil-return')) { event.preventDefault(); foldBack(); }
   });
   let wheel = 0, wheelTimer = 0;
   stage.addEventListener('wheel', event => {
