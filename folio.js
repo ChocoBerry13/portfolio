@@ -6,7 +6,7 @@ function bind(scene,setup,index,theme){
  const host=document.createElement('div');
  host.className='folio-host';
  const root=host.attachShadow({mode:'open'});
- root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><link rel="stylesheet" href="video-editorial-shadow.css"><link rel="stylesheet" href="book-pilot-shadow.css?v=read15">'+(!['baseline','a','b','c'].includes(new URLSearchParams(location.search).get('v54'))?'<link rel="stylesheet" href="v54-editorial-shadow.css?v=54-09"><link rel="stylesheet" href="v54-hand-shadow.css?v=54-08"><link rel="stylesheet" href="v54-trpg.css?v=54-08">':'')+'<div class="folio">'+layout+'</div>';
+ root.innerHTML='<link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="'+theme+'.css"><link rel="stylesheet" href="video-editorial-shadow.css"><link rel="stylesheet" href="book-pilot-shadow.css?v=read15">'+(!['baseline','a','b','c'].includes(new URLSearchParams(location.search).get('v54'))?'<link rel="stylesheet" href="v54-editorial-shadow.css?v=54-10"><link rel="stylesheet" href="v54-hand-shadow.css?v=54-08"><link rel="stylesheet" href="v54-trpg.css?v=54-08">':'')+'<div class="folio">'+layout+'</div>';
  splitMemoLines(root.querySelector('.memo'));
  section.append(host);
  const activate=setup(root,index);
@@ -33,7 +33,7 @@ function bind(scene,setup,index,theme){
  const sync=()=>activate(section.classList.contains('stage-current'));
  new MutationObserver(sync).observe(section,{attributes:true,attributeFilter:['class']});sync();
 }
-import setup0 from './creative-notes.js?v=54-09';
+import setup0 from './creative-notes.js?v=54-10';
 ['tarot', 'bot', 'story'].forEach((id,i)=>bind(id,setup0,i,'creative-notes'));
 import setup1 from './experience-notes.js?v=54-08';
 ['professional','player','player-social','archive'].forEach((id,i)=>bind(id,setup1,i,'experience-notes'));
