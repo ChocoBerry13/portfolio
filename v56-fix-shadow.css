@@ -1,0 +1,15 @@
+/* V5.6 시안 (2026-12-20) — Shadow DOM(창작·실무·게임 경험 기록) 전용. 되돌리기 = folio.js의 v56-fix-shadow.css 링크 제거 */
+
+/* 9-b (V10) 콘셉트 봇 > 03 기획 근거 > 연구소의 익명 기록: 연구원 카드 작은 글씨 확대 (10.5~11.5px → 12~12.5px) */
+/* v54-editorial-shadow.css가 @layer v54-editorial 안에서 !important로 지정하므로 같은 레이어 안에서 더 구체적인 선택자로 덮어씀 */
+@layer v54-editorial {
+  .folio[data-work="bot"] .voice-cast--stance .stance-heading > span { font-size: 12px !important; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-keywords .value-label { font-size: 12px !important; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-card small,
+  .folio[data-work="bot"] .voice-cast--stance .researcher-stance p { font-size: 12.5px !important; line-height: 1.4 !important; }
+}
+
+/* 10 (V08) 게임 경험 > 게임 분석: 카드 그림의 제목·로고가 잘리던 부분만 초점 이동 (프레임 크기 동일) */
+.folio .lens-grid button img[src*="game-ff14"] { object-position: 50% 0 !important; }
+.folio .lens-grid button img[src*="game-princess"] { object-position: 50% 0 !important; }
+.folio .lens-grid button img[src*="game-hades"] { object-position: 50% 100% !important; }
