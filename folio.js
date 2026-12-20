@@ -35,7 +35,7 @@ function bind(scene,setup,index,theme){
 }
 import setup0 from './creative-notes.js?v=56-01';
 ['tarot', 'bot', 'story'].forEach((id,i)=>bind(id,setup0,i,'creative-notes'));
-import setup1 from './experience-notes.js?v=54-08';
+import setup1 from './experience-notes.js?v=56-06';
 ['professional','player','player-social','archive'].forEach((id,i)=>bind(id,setup1,i,'experience-notes'));
 // 강조 쪽지 문구를 의미 단위 두 줄로 나눔(문구 불변, 줄 구분 span만 추가)
 function splitMemoLines(memo){
