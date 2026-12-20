@@ -28,5 +28,5 @@
 /* 9-a (V05) Who Am I 첨부 버튼 4개: 12px → 13px, 네 칸 같은 폭 (PC만, 모바일·태블릿은 기존 2×2 유지) */
 @media (min-width: 901px) {
   html body.book-v51 #main#main > section#who .links.record-materials { display: flex; flex-wrap: nowrap; }
-  html body.book-v51 #main#main > section#who .links.record-materials > .record-action { font-size: 13px !important; flex: 1 1 0; min-width: 0; padding-left: 6px !important; padding-right: 6px !important; }
+  html body.book-v51 #main#main > section#who .links.record-materials > .record-action { font-size: 13px !important; flex: 1 1 0; min-width: 0; padding-left: 22px !important; padding-right: 8px !important; white-space: nowrap; }
 }
