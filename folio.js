@@ -33,7 +33,7 @@ function bind(scene,setup,index,theme){
  const sync=()=>activate(section.classList.contains('stage-current'));
  new MutationObserver(sync).observe(section,{attributes:true,attributeFilter:['class']});sync();
 }
-import setup0 from './creative-notes.js?v=54-10';
+import setup0 from './creative-notes.js?v=56-01';
 ['tarot', 'bot', 'story'].forEach((id,i)=>bind(id,setup0,i,'creative-notes'));
 import setup1 from './experience-notes.js?v=54-08';
 ['professional','player','player-social','archive'].forEach((id,i)=>bind(id,setup1,i,'experience-notes'));

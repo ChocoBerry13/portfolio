@@ -1,0 +1,27 @@
+/* V5.6 시안 (2026-12-20, work/v56-*) — 기존 파일 수정 없이 이 파일 한 곳에서만 덮어씀. 되돌리기 = index.html의 v56-fix.css 링크 제거 */
+
+/* 1 (V01) FF14 NPC 설계: '아래 대사창을 눌러…' 안내가 의뢰서 느낌표 뒤로 들어가던 문제
+   → 퀘스트 일지와 의뢰서 사이 빈 칸(팝업 폭 25~52%)의 가운데에 두 줄로 배치 */
+@media (min-width: 1200px) and (min-height: 821px) {
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup > .bp-hint.is-inside {
+    left: 38.5% !important; right: auto !important; top: 12px !important;
+    max-width: 24%; white-space: normal; text-align: center; line-height: 1.25;
+    transform: translateX(-50%) rotate(-2deg) !important;
+  }
+  html body.book-v51 #main#main > #dawn .vn.dawn-popup > .bp-hint.is-inside::after { content: " \2193"; }
+}
+
+/* 3 (N2) 모바일 대표작: '작품을 골라 보세요' 스티커가 Who Am I 지표 문장(5인 팀·7일·3만 자)을 덮던 문제
+   → 모바일에서는 겹쳐 띄우지 않고 카드 아래 오른쪽에 한 줄로 둠 */
+@media (max-width: 900px) {
+  html body.book-v51 #main > #works .s03-work > .bp-hint.is-inside {
+    position: static !important; display: block; width: max-content; margin: 6px 0 0 auto;
+    transform: rotate(-2deg) !important;
+  }
+}
+
+/* 4 (N3) 프로필 '자기소개 및 포트폴리오 PDF' 버튼: 왼쪽 동그라미와 첫 글자가 붙던 문제 */
+@media (min-width: 901px) {
+  html body.book-v51 #main#main > section#identity a.doc-chip.essay-edge { padding-left: 30px !important; }
+}
+
