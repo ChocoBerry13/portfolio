@@ -1,12 +1,60 @@
 /* V5.6 시안 (2026-12-20) — Shadow DOM(창작·실무·게임 경험 기록) 전용. 되돌리기 = folio.js의 v56-fix-shadow.css 링크 제거 */
 
-/* 9-b (V10) 콘셉트 봇 > 03 기획 근거 > 연구소의 익명 기록: 연구원 카드 작은 글씨 확대 (10.5~11.5px → 12~12.5px) */
-/* v54-editorial-shadow.css가 @layer v54-editorial 안에서 !important로 지정하므로 같은 레이어 안에서 더 구체적인 선택자로 덮어씀 */
+/* 9-b (V10) 콘셉트 봇 > 03 기획 근거 > 연구소의 익명 기록: C+안 비교표 (사용자 선택 C안 + 디자인 강화) */
+/* v54-editorial-shadow.css가 @layer v54-editorial 안에서 !important로 지정하므로 같은 레이어 안에서 덮어씀 */
 @layer v54-editorial {
-  .folio[data-work="bot"] .voice-cast--stance .stance-heading > span { font-size: 12px !important; }
-  .folio[data-work="bot"] .voice-cast--stance .researcher-keywords .value-label { font-size: 12px !important; }
-  .folio[data-work="bot"] .voice-cast--stance .researcher-card small,
-  .folio[data-work="bot"] .voice-cast--stance .researcher-stance p { font-size: 12.5px !important; line-height: 1.4 !important; }
+/* C안 비교표: 6명을 한 줄씩 쌓아 조직·실험체·가치관을 같은 세로줄에서 비교 */
+.folio[data-work="bot"] .voice-cast--stance { grid-template-columns: 1fr !important; gap: 4px !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-card { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,2fr) minmax(0,1.15fr) !important; align-items: center; column-gap: 8px; padding: 5px 8px !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-head { min-width: 0; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-personality { display: none !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-identity b { font-size: 15px !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-identity small { font-size: 11.5px !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-attitudes { margin: 0 !important; width: 100% !important; grid-column: 2; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-head { grid-column: 1; display: flex !important; align-items: center; gap: 6px; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-keywords { grid-column: 3; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-identity small { display: block; white-space: normal; line-height: 1.25; }
+.folio[data-work="bot"] .voice-cast--stance .stance-heading > span { font-size: 12px !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-stance p { font-size: 12px !important; line-height: 1.35 !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-keywords { margin: 0 !important; border: 0 !important; padding: 0 !important; display: block !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-keywords .value-label { display: block; border: 0 !important; font-size: 11px !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-keywords .value-text { font-size: 13px !important; font-weight: 800; }
+}
+@layer v54-editorial {
+/* C+안: 비교표 유지 + 표 제목 띠, 행 줄무늬, 실험체 태도 색 띠, 태도 배지, 성격 태그 복원, 가치관 칸 구분선 */
+.folio[data-work="bot"] .voice-cast--stance { gap: 5px !important; padding-top: 0 !important; grid-template-rows: none !important; grid-auto-rows: auto !important; }
+.folio[data-work="bot"] .voice-cast--stance::before { content: "연구원 6인 비교  ·  조직에 대한 태도 / 실험체에 대한 태도 / 핵심 가치관"; display: block; padding: 5px 12px; background: #5a4330; color: #fbf3e2; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; border-radius: 4px 4px 0 0; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-card { grid-template-columns: minmax(0,1.05fr) minmax(0,2fr) minmax(0,1.1fr) !important; padding: 7px 10px 7px 9px !important; background: #fffaf0 !important; border: 1px solid #e3d5b8 !important; border-left: 6px solid #c8b68c !important; border-radius: 0 6px 6px 0 !important; box-shadow: 0 1px 0 rgba(90,67,48,.08); min-height: 0 !important; height: auto !important; align-items: center !important; grid-template-rows: auto !important; grid-template-areas: none !important; row-gap: 0 !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-card > * { grid-row: 1 !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-card:nth-of-type(even) { background: #f6eedc !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-card:has(.researcher-stance:nth-child(2)[data-tone="friendly"]) { border-left-color: #3e654e !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-card:has(.researcher-stance:nth-child(2)[data-tone="hostile"]) { border-left-color: #94462f !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-head { display: grid !important; grid-template-columns: 34px minmax(0,1fr); grid-template-areas: "img name" "img sub" "img tags"; column-gap: 7px; row-gap: 1px; align-items: center; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-head img { grid-area: img; width: 34px !important; height: 34px !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-identity { display: contents !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-identity b { grid-area: name; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-identity small { grid-area: sub; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-personality { grid-area: tags; display: flex !important; flex-wrap: wrap; justify-content: flex-start !important; gap: 3px; margin: 0 !important; padding: 0 !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-personality > span { font-size: 10px !important; padding: 0 5px !important; line-height: 1.4 !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-stance { background: #fffdf8 !important; border-radius: 4px; min-height: 0 !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-attitudes { align-self: center; }
+.folio[data-work="bot"] .voice-cast--stance .stance-heading > strong { font-size: 13px !important; color: #fffdf6 !important; background: var(--status-ink); padding: 0 8px; border-radius: 9px; line-height: 1.45; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-keywords { align-self: stretch; display: flex !important; flex-direction: column; justify-content: center; text-align: left !important; align-items: flex-start; padding-left: 10px !important; border-left: 2px dashed #c9b48a !important; background: transparent !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-keywords .value-label { color: #a8402a !important; font-weight: 800; font-size: 11px !important; }
+.folio[data-work="bot"] .voice-cast--stance .researcher-keywords .value-text { font-size: 13.5px !important; line-height: 1.35; color: #2e2015 !important; }
+}
+@layer v54-editorial {
+/* C+안 좁은 칸(600px 이하, 1024 2단 화면): 한 행을 이름 → 태도 2칸 → 가치관 순으로 쌓음 */
+@media (max-width: 600px), (min-width: 901px) and (max-width: 1199px) {
+  .folio[data-work="bot"] .voice-cast--stance::before { content: "연구원 6인 비교 · 조직 / 실험체 태도 · 가치관"; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-card { grid-template-columns: 1fr !important; row-gap: 6px !important; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-card > * { grid-row: auto !important; grid-column: 1 !important; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-head { grid-template-columns: 34px auto minmax(0,1fr); grid-template-areas: "img name tags" "img sub sub"; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-personality { justify-content: flex-end !important; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-attitudes { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 5px !important; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-keywords { flex-direction: row !important; align-items: baseline !important; justify-content: flex-start !important; gap: 8px; border-left: 0 !important; border-top: 2px dashed #c9b48a !important; padding: 5px 0 0 !important; }
+  .folio[data-work="bot"] .voice-cast--stance .researcher-keywords .value-label { flex: none; }
+}
 }
 
 /* 10 (V08) 게임 경험 > 게임 분석: 카드 그림의 제목·로고가 잘리던 부분만 초점 이동 (프레임 크기 동일) */

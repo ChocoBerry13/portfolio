@@ -43,3 +43,19 @@ html body.book-v51 #main > #dungeon > .edition-records { margin-top: 0 !importan
 html body.book-v51 #main#main > #works .s03-extra-grid > article.s03-extra { grid-template-rows: auto auto auto 1fr auto !important; align-content: start; row-gap: 10px; padding-top: 11px; }
 /* B1 보조: 카드 제목은 데이터의 줄바꿈 위치(쉼표 뒤)에서 두 줄로 */
 html body.book-v51 #main#main > #philosophy .bp-phil-card .bp-phil-headline { white-space: pre-line; }
+
+/* B1-2 (V5.6 3차): 기획 관점 카드 제목 — 1440 두 줄 유지, 큰 화면 확대 */
+@media (min-width: 1200px) and (min-height: 821px) {
+  #philosophy .bp-phil-cards .bp-phil-card .bp-phil-headline { font-size: clamp(17px, 1.32vw, 24px); }
+}
+
+/* B1-3 (V5.6 3차): 기획 관점 노란 메모 — 모바일·태블릿만 '기획자로서의 시야와 / 철학을 담은 네 가지 이야기' */
+@media (max-width: 900px) {
+  html body.book-v51 #main#main > #philosophy .v51-memo .v51-memo-line { display: inline; }
+  html body.book-v51 #main#main > #philosophy .v51-memo .v56-memo-mid::before { content: "\A"; white-space: pre; }
+}
+
+/* B3-2 (V5.6 3차): 사이드 제안서 설명문 — 가운데 정렬 대신 위쪽 고정, 표지와의 간격을 사이퍼즈 기준(약 29px)으로 통일 */
+@media (min-width: 901px) {
+  html body.book-v51 #main#main > #works .s03-extra-grid > article.s03-extra > .s03-extra-claim { align-self: start !important; margin-top: 19px !important; }
+}
