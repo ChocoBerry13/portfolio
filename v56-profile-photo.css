@@ -1,54 +1,57 @@
-/* V5.6 시안: 인사기록 카드 증명사진 확대 (2026-12-21, work/v56-profile-photo)
-   - 사진(테이프 붙인 폴라로이드)을 키우고 카드 위·왼쪽으로 넘치게 배치
-   - 카드 안 성명·직무·분야·연락처 열과 카드 머리 문구는 가리지 않음
-   - 601~900px는 기존 180px 사진을 유지 */
+/* V5.6 시안 B: 인사기록 카드 증명사진 확대 (2026-12-21, work/v56-profile-photo)
+   - 카드 높이는 기존 그대로, 사진만 카드 위·왼쪽·아래로 넘침
+   - 사진 높이는 카드 높이 + 위·아래 넘침 폭으로 정해져 아래 문구까지 내려가지 않음
+   - 카드 안 성명·직무·분야·연락처, 카드 머리 문구, 위 제목, 아래 손글씨 문구는 가리지 않음
+   - 601~900px는 기존 180px 사진 유지, 600px 이하는 카드 틀이 없어 흐름 안에서 확대 */
 
-@media (min-width: 901px), (max-width: 600px) {
+@media (min-width: 901px) {
   html body.book-v51 #main#main > #identity .editorial-portrait {
-    --pp-w: 160px;      /* 사진 틀 너비 */
-    --pp-out-x: 28px;   /* 카드 왼쪽 밖으로 나가는 폭 */
-    --pp-out-y: 10px;   /* 카드 위로 나가는 폭 */
-    grid-template-columns: calc(var(--pp-w) - var(--pp-out-x)) minmax(0, 1fr) !important;
-    align-items: start !important;
+    --pp-w: 148px;      /* 사진 틀 너비 */
+    --pp-x: 28px;       /* 카드 왼쪽 밖으로 나가는 폭 */
+    --pp-y: 12px;       /* 카드 위로 나가는 폭 */
+    --pp-pad: 18px;     /* 카드 왼쪽 안쪽 여백 */
+    --pp-b: 14px;       /* 카드 아래로 나가는 폭 (아래 손글씨 문구와 겹치지 않는 범위) */
+    grid-template-columns: calc(var(--pp-w) - var(--pp-x) - var(--pp-pad)) minmax(0, 1fr) !important;
     column-gap: 22px !important;
+    position: relative !important;
   }
   html body.book-v51 #main#main > #identity .editorial-portrait .photo {
-    width: var(--pp-w) !important; max-width: none !important; box-sizing: border-box;
-    align-self: start;
-    margin: calc(-1 * (var(--pp-out-y) + 26px)) 0 0 calc(-1 * (var(--pp-out-x) + 18px)) !important;
+    position: absolute !important; left: calc(-1 * var(--pp-x)); top: calc(-1 * var(--pp-y)); bottom: calc(-1 * var(--pp-b));
+    display: flex !important; flex-direction: column;
+    max-height: calc((var(--pp-w) - 20px) * 4 / 3 + 28px); /* 사진 비율이 3:4보다 길어지지 않게 */
+    width: var(--pp-w) !important; max-width: none !important; box-sizing: border-box; margin: 0 !important;
     z-index: 3; transform: rotate(-3deg);
     box-shadow: 0 8px 16px -6px rgba(60, 35, 10, .45) !important;
   }
   html body.book-v51 #main#main > #identity .editorial-portrait .photo img {
-    width: 100% !important; height: auto !important; max-height: none !important;
-    aspect-ratio: 3 / 4 !important; object-fit: cover !important; object-position: 50% 30%;
+    width: 100% !important; height: 100% !important; min-height: 0; flex: 1 1 auto; max-height: none !important;
+    aspect-ratio: auto !important; object-fit: cover !important; object-position: 50% 22%;
   }
+  html body.book-v51 #main#main > #identity .editorial-profile-name { grid-column: 2; }
   /* 테이프: 사진 크기에 맞춰 넓게 */
   html body.book-v51 #main#main > #identity .editorial-portrait .photo::before {
-    width: 78px !important; height: 22px !important; margin-left: -39px !important; top: -11px !important;
+    width: 76px !important; height: 22px !important; margin-left: -38px !important; top: -11px !important;
   }
-  /* 카드 머리 문구: 사진 오른쪽으로 옮겨 가려지지 않게 */
+  /* 카드 머리 문구: 사진 오른쪽으로 */
   html body.book-v51 #main#main > #identity .editorial-portrait::before {
-    left: calc(var(--pp-w) - var(--pp-out-x) + 18px + 22px) !important;
+    left: calc(var(--pp-w) - var(--pp-x) + 12px) !important;
   }
-  html body.book-v51 #main#main > #identity .editorial-profile-name { padding-top: 2px; }
 }
 
 /* 901~1199px, 낮은 화면: 기존 74px 제한을 풀고 중간 크기 */
 @media (min-width: 901px) and (max-width: 1199px), (min-width: 901px) and (max-height: 820px) {
-  html body.book-v51 #main#main > #identity .editorial-portrait { --pp-w: 132px; --pp-out-x: 26px; --pp-out-y: 4px; column-gap: 16px !important; }
-  html body.book-v51 #main#main > #identity .editorial-portrait .photo { margin-top: calc(-1 * (var(--pp-out-y) + 20px)) !important; margin-left: calc(-1 * (var(--pp-out-x) + 14px)) !important; }
-  html body.book-v51 #main#main > #identity .editorial-portrait::before { left: calc(var(--pp-w) - var(--pp-out-x) + 14px + 16px) !important; }
+  html body.book-v51 #main#main > #identity .editorial-portrait { --pp-w: 122px; --pp-x: 26px; --pp-y: 14px; --pp-pad: 14px; column-gap: 26px !important; }
 }
 
-/* 1600px 이상: 넓은 지면에 맞춰 더 크게 */
-@media (min-width: 1600px) and (min-height: 821px) {
-  html body.book-v51 #main#main > #identity .editorial-portrait { --pp-w: 184px; --pp-out-x: 32px; --pp-out-y: 0px; }
-}
 
 /* 모바일: 카드 틀이 없는 구간이므로 넘침 없이 사진만 확대 */
 @media (max-width: 600px) {
-  html body.book-v51 #main#main > #identity .editorial-portrait { --pp-w: 132px; --pp-out-x: 0px; --pp-out-y: 0px; column-gap: 14px !important; }
-  html body.book-v51 #main#main > #identity .editorial-portrait .photo { padding: 6px 6px 12px !important; margin: 4px 0 0 !important; }
-  html body.book-v51 #main#main > #identity .editorial-portrait::before { left: calc(var(--pp-w) - var(--pp-out-x) + 14px + 14px) !important; }
+  html body.book-v51 #main#main > #identity .editorial-portrait { grid-template-columns: 132px minmax(0, 1fr) !important; column-gap: 14px !important; }
+  html body.book-v51 #main#main > #identity .editorial-portrait .photo {
+    width: 132px !important; max-width: none !important; box-sizing: border-box; padding: 6px 6px 12px !important; margin: 4px 0 0 !important;
+    transform: rotate(-3deg); box-shadow: 0 8px 16px -6px rgba(60, 35, 10, .45) !important;
+  }
+  html body.book-v51 #main#main > #identity .editorial-portrait .photo img {
+    width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 3 / 4 !important; object-fit: cover !important;
+  }
 }
