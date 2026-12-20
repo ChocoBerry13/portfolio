@@ -34,3 +34,9 @@
 @media (min-width: 601px) and (max-width: 900px) {
   html body.book-v51 #main#main > #philosophy .bp-phil-cards > .bp-phil-card:nth-child(n+3) { margin-top: 14px; }
 }
+
+/* B2 던전밥: 오른쪽 기록 라벨·탭·제목 시작 높이를 다른 대표작(Who Am I·야옹이·FF14)과 맞춤 (기존 26px 내림 해제) */
+html body.book-v51 #main > #dungeon > .edition-records { margin-top: 0 !important; }
+
+/* B3 사이드 제안서 두 카드: 설명 길이 차이로 생기던 제목·그림 높이 차이 제거. 두 카드 모두 사이퍼즈 카드의 여백(위 11px, 줄 간격 10px)으로 고정, 버튼은 아래 끝에 정렬 */
+html body.book-v51 #main#main > #works .s03-extra-grid > article.s03-extra { grid-template-rows: auto auto auto 1fr auto !important; align-content: start; row-gap: 10px; padding-top: 11px; }
