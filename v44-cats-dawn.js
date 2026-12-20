@@ -71,7 +71,7 @@ bindGroup('[data-mile]', index => {
 
 $('#modes').innerHTML = D.modes.map((entry, i) => `
   <button type="button" class="mode" data-mode="${i}">
-    <img src="assets/cats-exhibit/${entry.key}.webp" alt="${esc(entry.name)} 시연 화면">
+    <img loading=lazy decoding=async src="assets/cats-exhibit/${entry.key}.webp" alt="${esc(entry.name)} 시연 화면">
     <b>${esc(entry.name)}</b><small>${esc(entry.short)}</small>
   </button>`
 ).join('');
@@ -105,7 +105,7 @@ bindGroup('[data-character]', index => {
   const note = $('#character-note');
   updateSelection('[data-character]', index);
   const sticker = index === 0 ? 'chaicha-masked' : 'kala-unmasked';
-  note.innerHTML = `<img src="assets/feedback-recovery/stage06/${sticker}-sticker.png" alt=""><div><b>${esc(name)}</b><span>${esc(role)}</span></div><p>${esc(body)}</p>`;
+  note.innerHTML = `<img loading=lazy decoding=async src="assets/feedback-recovery/stage06/${sticker}-sticker.png" alt=""><div><b>${esc(name)}</b><span>${esc(role)}</span></div><p>${esc(body)}</p>`;
   $('#character-dialogue').innerHTML = `<b>${esc(name)}</b><span>“${esc(line)}”</span>`;
   $('#character-dialogue').dataset.side = index === 0 ? 'left' : 'right';
   pulse(note);
@@ -134,8 +134,8 @@ bindGroup('[data-quest]', index => {
     <p>${esc(quest.desc)}</p>
     <div class="designflow"><b>본편 해금</b> → <b>인접 동선</b> → <b>상호작용</b> → <b>관계 변화 확인</b></div>
     <div class="quest-rewards">
-      <div><img class="reward-symbol" src="assets/genre/genre-reward.svg" alt=""><b>퀘스트 보상</b><p>${esc(quest.reward)}</p></div>
-      <div><img class="reward-symbol" src="assets/genre/genre-heart.svg" alt=""><b>보완되는 유저 경험</b><p>${esc(quest.experience)}</p></div>
+      <div><img loading=lazy decoding=async class="reward-symbol" src="assets/genre/genre-reward.svg" alt=""><b>퀘스트 보상</b><p>${esc(quest.reward)}</p></div>
+      <div><img loading=lazy decoding=async class="reward-symbol" src="assets/genre/genre-heart.svg" alt=""><b>보완되는 유저 경험</b><p>${esc(quest.experience)}</p></div>
     </div>
     <small class="caption">기획서 근거 · ${esc(quest.source)} / 유저 경험은 설계 의도${storyNote}</small>`;
   pulse(body);

@@ -85,7 +85,7 @@
 :is(.cd-scene,.cd-reader) .dawnintro h2 { font-size:clamp(20px,calc(2 * var(--vw, 1vw)),28px);letter-spacing:-.04em;line-height:1.3 }
 :is(.cd-scene,.cd-reader) .dawnintro p { font-size:13px }
 :is(.cd-scene,.cd-reader) .dawnintro b { display:block;color:var(--accent);font-size:13px;margin-bottom:3px }
-:is(.cd-scene,.cd-reader) .vn { height:clamp(290px,calc(49 * var(--vh, 1vh)),450px);position:relative;overflow:hidden;background:linear-gradient(0deg,#3b251966,#fff0),url(assets/dawn-exhibit/tuliyollal.jpg) center 50%/cover;border:4px solid #fff;box-shadow:0 3px 9px #6a4c3033;perspective:900px }
+:is(.cd-scene,.cd-reader) .vn { height:clamp(290px,calc(49 * var(--vh, 1vh)),450px);position:relative;overflow:hidden;background:linear-gradient(0deg,#3b251966,#fff0),url(assets/dawn-exhibit/tuliyollal.webp) center 50%/cover;border:4px solid #fff;box-shadow:0 3px 9px #6a4c3033;perspective:900px }
 :is(.cd-scene,.cd-reader) .standing { position:absolute;bottom:14%;height:87%;width:30%;padding:0;transform-origin:center bottom;z-index:1;transition:filter .2s,transform .25s }
 :is(.cd-scene,.cd-reader) .standing img { height:100%;width:100%;object-fit:contain;filter:drop-shadow(2px 4px 3px #0004) }
 :is(.cd-scene,.cd-reader) .standing.left { left:2% }
@@ -115,7 +115,7 @@
 :is(.cd-scene,.cd-reader) .questpoint em { font-size:13px;color:var(--accent);font-style:normal;font-weight:bold }
 :is(.cd-scene,.cd-reader) .questpoint:hover b, :is(.cd-scene,.cd-reader) .questpoint.active b { color:var(--accent) }
 :is(.cd-scene,.cd-reader) .questdetail { display:grid;grid-template-columns:.9fr 1.45fr;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:11px }
-:is(.cd-scene,.cd-reader) .questportrait { position:relative;height:clamp(220px,calc(35 * var(--vh, 1vh)),340px);background:linear-gradient(0deg,#32231755,transparent),url(assets/dawn-exhibit/tuliyollal.jpg) center/cover;overflow:hidden;box-shadow:0 3px 5px #0002;border:4px solid #fff }
+:is(.cd-scene,.cd-reader) .questportrait { position:relative;height:clamp(220px,calc(35 * var(--vh, 1vh)),340px);background:linear-gradient(0deg,#32231755,transparent),url(assets/dawn-exhibit/tuliyollal.webp) center/cover;overflow:hidden;box-shadow:0 3px 5px #0002;border:4px solid #fff }
 :is(.cd-scene,.cd-reader) .questportrait img { height:92%;width:100%;object-fit:contain;position:absolute;bottom:0;left:0;filter:drop-shadow(2px 3px 3px #0004) }
 :is(.cd-scene,.cd-reader) .questportrait .qquote { position:absolute;bottom:0;left:0;right:0;background:#302720e0;color:#fff6e6;padding:10px 12px;font-size:16px }
 :is(.cd-scene,.cd-reader) .qbody h3 { font-size:24px;margin:5px 0 }

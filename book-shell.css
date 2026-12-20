@@ -15,7 +15,7 @@ html body.book-study.book-v51.v51-shell-repair > .v51-shell-frame {
   grid-column:1;grid-row:2/4; align-self:stretch;justify-self:stretch;
   min-width:0;min-height:0;position:relative;z-index:0;pointer-events:none;
   border:solid transparent;border-width:var(--shell-edge-top) var(--shell-edge-x) var(--shell-edge-bottom);
-  border-image:url('assets/book51/book-frame.png') 64 96 75 96 stretch;
+  border-image:url('assets/book51/book-frame.webp') 64 96 75 96 stretch;
   background:#fffdf8 url('assets/book51/paper.webp') repeat padding-box;
   box-shadow:0 8px 24px #523b2525;
 }
@@ -91,7 +91,7 @@ html body.book-study.book-v51.v51-shell-repair #main .v51-titleband{
   align-items:center;min-width:0;width:100%;flex-shrink:0;
 }
 html body.book-study.book-v51.v51-shell-repair #main .v51-titleband > .book-ribbon{
-  background:url('assets/book51/ribbon.png') center/100% 100% no-repeat!important;
+  background:url('assets/book51/ribbon.webp') center/100% 100% no-repeat!important;
   width:100%!important;max-width:none!important;min-width:0;min-height:clamp(58px,calc(6.8 * var(--vh, 1vh)),76px)!important;
   padding:9px 17% 13px!important;justify-content:center!important;align-items:center!important;text-align:center!important;
   color:#fff7e8!important;line-height:1.2!important;gap:8px;overflow:visible;

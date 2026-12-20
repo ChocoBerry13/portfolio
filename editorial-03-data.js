@@ -64,7 +64,7 @@ export const stage03 = {
         "명세·협업",
         "검수·반영"
       ],
-      "imagePath": "assets/map-refined/work.png",
+      "imagePath": "assets/map-refined/work.webp",
       "alt": "실무 경험 스티커",
       "link": "#professional-pages-page-1"
     }

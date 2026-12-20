@@ -21,7 +21,7 @@ html body.book-study.book-v51 #main > :is(#map,#identity,#philosophy,#works).edi
   width: 100%;
   min-height: 58px;
   color: #fff8ec;
-  background: url("assets/book51/ribbon.png") center / 100% 100% no-repeat;
+  background: url("assets/book51/ribbon.webp") center / 100% 100% no-repeat;
   font-size: clamp(23px, calc(2.15 * var(--vw, 1vw)), 33px)!important;
 }
 html body.book-study.book-v51 #main > :is(#map,#identity,#philosophy,#works).editorial-ready .book-chapter-no { font-size: .9em; }

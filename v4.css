@@ -110,7 +110,7 @@ summary { min-height:44px; padding:.55rem 0; cursor:pointer; font-weight:750; co
 details > div { padding-bottom:.5rem; }
 .speech .answers { background:#2b2620; color:#fff9ee; }
 .speech .options, .speech .answers { margin-top:0; }
-.dawn-stage .options { background:linear-gradient(#17232928,#17232955),url(assets/tuliyollal.jpg) center/cover; padding:.5rem; }
+.dawn-stage .options { background:linear-gradient(#17232928,#17232955),url(assets/tuliyollal.webp) center/cover; padding:.5rem; }
 .dawn-stage .options button { color:#fffdf2; background:#302820a0; text-align:center; }
 .dawn-stage .options button[aria-pressed=true] { background:#302820ee; }
 .dawn-stage .options small { color:#fffbea; }

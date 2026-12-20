@@ -106,7 +106,7 @@ const janeSteps = [
 ];
 function openJane() {
   openDetail('사이퍼즈 · 잊혀진 제인 도우', '추가 기획 제안 / 캐릭터 콘셉트',
-    `<div class="detail-grid"><div><img src="assets/proposal-expansion/jane.webp" class="jane-art" alt="제인 도우 AI 보조 콘셉트 아트"><small>원안 외형 키워드 기반 AI 보조 콘셉트 아트</small>
+    `<div class="detail-grid"><div><img loading=lazy decoding=async src="assets/proposal-expansion/jane.webp" class="jane-art" alt="제인 도우 AI 보조 콘셉트 아트"><small>원안 외형 키워드 기반 AI 보조 콘셉트 아트</small>
     </div>
     <div><h3>필요한 역할에서 인물을 만들다.</h3>
     <p>2026년 4월 작성 당시의 전투 역할 분석을 바탕으로 피해 흡수·분산형 근거리 서포터를 제안했습니다.</p>
@@ -152,7 +152,7 @@ const fieldHubs = [
 ];
 function openField() {
   openDetail('FINAL FANTASY XIV · 신규 필드 및 퀘스트', '추가 기획 제안 / 세계관·공간 확장',
-    `<div class="detail-grid"><div><div class="compare" id="compare"><img src="assets/proposal-expansion/tropical.webp" alt="기존 열대 지역 개념 삽화"><img class="ice" src="assets/proposal-expansion/frozen.webp" alt="얼음 재해 이후 개념 삽화"><img class="field-hub-art" alt="" hidden></div>
+    `<div class="detail-grid"><div><div class="compare" id="compare"><img loading=lazy decoding=async src="assets/proposal-expansion/tropical.webp" alt="기존 열대 지역 개념 삽화"><img loading=lazy decoding=async class="ice" src="assets/proposal-expansion/frozen.webp" alt="얼음 재해 이후 개념 삽화"><img loading=lazy decoding=async class="field-hub-art" alt="" hidden></div>
     <div class="compare-label"><span>열대 지역</span><span>얼음 재해 이후</span></div>
     <input class="range" aria-label="환경 대비 슬라이더" type="range" min="0" max="100" value="50" id="compare-range"><small>가공본의 환경 대비 삽화 · 실제 게임 화면 아님</small>
     </div>
