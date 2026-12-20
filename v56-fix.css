@@ -24,3 +24,13 @@
 @media (min-width: 901px) {
   html body.book-v51 #main#main > section#identity a.doc-chip.essay-edge { padding-left: 30px !important; }
 }
+
+/* B1 기획 관점 4칸: 카드마다 제목·설명 길이가 달라도 그림 시작선을 같은 행끼리 맞춤 (subgrid)
+   적용: 2열 태블릿(601~900) + 4열 PC 중 높이 821 이상. 낮은 PC(높이 820 이하)는 그림이 더 작아져 제외 */
+@media (min-width: 601px) and (max-width: 900px), (min-width: 901px) and (min-height: 821px) {
+  html body.book-v51 #main#main > #philosophy .bp-phil-cards { grid-template-rows: none !important; grid-auto-rows: auto auto auto minmax(0, 1fr) auto; row-gap: 0; }
+  html body.book-v51 #main#main > #philosophy .bp-phil-cards > .bp-phil-card { display: grid !important; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  html body.book-v51 #main#main > #philosophy .bp-phil-cards > .bp-phil-card:nth-child(n+3) { margin-top: 14px; }
+}

@@ -1,4 +1,4 @@
-import { stage03, philosophyEssayHeads } from './editorial-03-data.js?v=copy15';
+import { stage03, philosophyEssayHeads } from './editorial-03-data.js?v=56-03';
 import { pageNumber } from './reading-order.js?v=instant15';
 import { works as recordWorks } from './editorial-records-data.js?v=copy15';
 

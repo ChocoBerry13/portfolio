@@ -1,4 +1,4 @@
-import { stage03 } from './editorial-03-data.js?v=copy15';
+import { stage03 } from './editorial-03-data.js?v=56-03';
 const find = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const assetBase = 'assets/proposal-expansion/';
@@ -59,9 +59,8 @@ showRoutine(pinnedRoutine);
 
 const aiDisclosure = "직접 작성한 문서형 기획 원안을 바탕으로, 전달력을 높이기 위해 AI를 활용하여 시각 자료와 프레젠테이션 형태로 재구성했습니다.";
 function docLinks(key) {
-  const [[label, final], [, original]] = documentLinks[key];
-  return `<div class="document-note"><a href="${final}" target="_blank" rel="noopener">${label} ↗</a>
-    <a class="original-doc" href="${original}" target="_blank" rel="noopener">가공 전 원안 ↗</a>
+  const [[label, final]] = documentLinks[key];
+  return `<div class="document-note"><a href="${final}" target="_blank" rel="noopener">${label} ↗</a>
     <div>${aiDisclosure} 추가 목업 및 상세화는 원안의 확정 구현 사양과 구분합니다.</div>
     <div>비공식 개인 기획 제안 · 실제 게임 구현 및 검증된 플레이테스트 결과 아님.</div></div>`;
 }
