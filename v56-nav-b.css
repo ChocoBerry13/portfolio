@@ -1,5 +1,0 @@
-/* 미연결 시안 파일. 사용자 선택 후 index.html의 v56-fix.css 링크 뒤에 하나만 연결 */
-/* 5-② (U01) 대표작 4편: 작품 안 '기록 다음' 버튼을 키워 책 '다음 작품' 버튼보다 먼저 보이게 함 */
-html body.book-v51 #main > :is(#who, #cats, #dawn, #dungeon) .record-nav .action:last-child,
-html body.book-v51 #main > :is(#who, #cats, #dawn, #dungeon) .record-nav > button:last-child { font-size: 15px !important; min-height: 54px !important; padding: 10px 32px 10px 24px !important; }
-html body.book-v51 #main > :is(#who, #cats, #dawn, #dungeon) .record-nav :is(.action, button):last-child b { font-size: 19px !important; }
