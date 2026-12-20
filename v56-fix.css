@@ -30,6 +30,7 @@
 @media (min-width: 601px) and (max-width: 900px), (min-width: 901px) and (min-height: 821px) {
   html body.book-v51 #main#main > #philosophy .bp-phil-cards { grid-template-rows: none !important; grid-auto-rows: auto auto auto minmax(0, 1fr) auto; row-gap: 0; }
   html body.book-v51 #main#main > #philosophy .bp-phil-cards > .bp-phil-card { display: grid !important; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; }
+  html body.book-v51 #main#main > #philosophy .bp-phil-cards > .bp-phil-card > .bp-phil-open { justify-self: end; }
 }
 @media (min-width: 601px) and (max-width: 900px) {
   html body.book-v51 #main#main > #philosophy .bp-phil-cards > .bp-phil-card:nth-child(n+3) { margin-top: 14px; }
@@ -40,3 +41,5 @@ html body.book-v51 #main > #dungeon > .edition-records { margin-top: 0 !importan
 
 /* B3 사이드 제안서 두 카드: 설명 길이 차이로 생기던 제목·그림 높이 차이 제거. 두 카드 모두 사이퍼즈 카드의 여백(위 11px, 줄 간격 10px)으로 고정, 버튼은 아래 끝에 정렬 */
 html body.book-v51 #main#main > #works .s03-extra-grid > article.s03-extra { grid-template-rows: auto auto auto 1fr auto !important; align-content: start; row-gap: 10px; padding-top: 11px; }
+/* B1 보조: 카드 제목은 데이터의 줄바꿈 위치(쉼표 뒤)에서 두 줄로 */
+html body.book-v51 #main#main > #philosophy .bp-phil-card .bp-phil-headline { white-space: pre-line; }
